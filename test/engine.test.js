@@ -74,3 +74,13 @@ test('每月分配不會輸給單純照換卡順序刷，總金額也對得上',
     assert.ok(r.out.reduce((t, x) => t + x.a, 0) <= a + 1);
   }
 });
+
+test('自己選付款方式：這類平常不能用的要能分辨', () => {
+  const ai = E.findCat('chatgpt');
+  assert.equal(E.payOk(ai, 'any'), true);
+  assert.equal(E.payOk(ai, 'card'), true);
+  assert.equal(E.payOk(ai, 'ap'), false, 'AI 訂閱平常只能輸卡號');
+  assert.equal(E.payOk(E.other, 'ap'), true);
+  assert.equal(best('sport', 'chatgpt', 600).v, 12, '幫我選只比較刷卡');
+  assert.equal(best('sport', 'app store', 600).v, 30, 'App 內訂閱算 App Store');
+});

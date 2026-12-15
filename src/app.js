@@ -75,6 +75,8 @@ function draw() {
     : !x ? `你的卡在這裡沒有回饋，${ALL[y.id].full}可以拿 ${n(y.v)} 元。`
     : d <= 0 ? `${sw || '刷'}${ALL[x.id].full}就好，這裡收錄的卡沒有更高的。`
     : `${sw || '先刷'}${ALL[x.id].full}。如果有${ALL[y.id].full}，這筆可以多拿 ${n(d)} 元${ALL[y.id].but ? '，但' + ALL[y.id].but : ''}。`;
+  // 選了這類平常不能用的付款方式：數字照算，但要講清楚，否則會比「幫我選」還高
+  if (!E.payOk(cat, pay)) $('say').textContent += `「${cat.name}」通常不能用「${PAY[pay]}」付，「幫我選付款方式」不會算這種。結帳頁真的有「${PAY[pay]}」才拿得到。`;
   $('log').hidden = !x || !x.bonus.length; $('log').textContent = `刷了，記下這 ${n(a)} 元`;
   const C = E.chain(M, c, pay), sp = E.split(C, a), gain = Math.round(sp.v) - (x ? x.v : 0);
   $('nx').hidden = !C.length; $('nxs').innerHTML = steps(C);

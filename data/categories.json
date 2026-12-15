@@ -43,7 +43,7 @@
   "tips":[["dawho","大戶卡以台幣請款算國內。"]]},
  {"id":"ai","name":"AI 訂閱（台幣）","group":"special","pays":["card"],
   "words":["claude","anthropic","chatgpt","openai","gemini","perplexity","notion","canva","cursor"],
-  "tips":[["dawho","若以美元請款，大戶卡改算國外 4.5%，另有 1.5% 手續費。"]]},
+  "tips":[["dawho","若以美元請款，大戶卡改算國外 4.5%，另有 1.5% 手續費。"],[null,"在 iPhone App 裡訂閱是 Apple 收款，類別要改選「App Store、遊戲」。"]]},
  {"id":"fxweb","name":"國外網站（外幣）","group":"special","pays":["card"],"foreignFee":true,
   "words":["tradingview","外幣","美金","美元","國外網站","amazon","latam"],
   "tips":[]},

@@ -60,6 +60,8 @@ function createEngine(cards, cats) {
     return { key, def: c, amount: val(c.amount, opt), left: Math.max(0, val(c.amount, opt) - ((ctx.used || {})[key] || 0)) };
   }
   const paysOf = cat => [...cat.pays, ...SPECIAL_PAYS.filter(p => !cat.pays.includes(p))];
+  // 使用者自己選的付款方式，是不是這類消費平常付得了的（「幫我選」只比較這些）
+  const payOk = (cat, pay) => !pay || pay === 'any' || paysOf(cat).includes(pay);
 
   function offers(card, ctx, pay) {
     const opt = { ...defaults(card), ...(ctx.opts || {})[card.id] }, out = [], x = { date: new Date(), ...ctx, q: norm(ctx.q) };
@@ -152,7 +154,7 @@ function createEngine(cards, cats) {
     return { v: total, out };
   }
 
-  return { cards, cats, byId, other, findCat, defaults, offers, value, best, rank, chain, split, plan, capInfo, val };
+  return { cards, cats, byId, other, findCat, payOk, defaults, offers, value, best, rank, chain, split, plan, capInfo, val };
 }
 
 // 標準單形法：max obj·x，rows·x ≤ b，x ≥ 0，b ≥ 0。用 Bland 規則避免繞圈
