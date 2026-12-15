@@ -36,7 +36,7 @@
   "unlimited": "切對方案 2%、3%：每月可刷到「信用額度＋50 萬元」，超過才剩 0.3%。",
   "rules": [
     {
-      "cats": ["easy", "tax"],
+      "cats": ["easy", "tax", "tel", "costco"],
       "base": 0,
       "note": "不給回饋",
       "only": true

@@ -9,7 +9,7 @@ const best = (id, q, a, pay = 'any', o) => E.best(E.byId[id], ctx(q, o), a, pay)
 test('常見消費的回饋', () => {
   assert.equal(best('ts', '海底撈', 2000).v, 200);
   assert.equal(best('ts', '海底撈', 2000).plan, 'Chill刷');
-  assert.equal(best('ts', '海底撈', 2000, 'any', { mall: true }).v, 66, '開在百貨裡不算 Chill刷');
+  assert.equal(best('ts', '海底撈', 2000, 'any', { mall: true }).v, 66, '透過商場收銀不算 Chill刷');
   assert.equal(best('sport', '巷口餐廳', 5000, 'ap').v, 250);
   assert.equal(best('sport', '巷口餐廳', 10000, 'ap').v, 450);
   assert.equal(best('sport', '巷口餐廳', 5000, 'line').v, 100);
@@ -36,6 +36,19 @@ test('機票依各銀行的航空公司名單計算', () => {
   assert.equal(best('ts', 'ANA', 50000, 'card', { cat: cats.find(c => c.id === 'fxweb') }).v, 1650, '外幣結帳算海外消費');
   assert.equal(E.findCat('達美樂').id, 'fast', '達美樂不是達美航空');
   for (const q of ['高鐵', 'Uber', '東京', 'Agoda']) assert.equal(best('cube', q, 1000, 'card').v, 30, q);
+});
+test('電信費和 Costco', () => {
+  for (const q of ['中華電信', '台哥大', '遠傳', '電話費']) for (const id of ['sport', 'dawho', 'cube', 'ts', 'j', 'u', 'costco']) assert.equal(best(id, q, 1000, 'card').v, 0, id + ' ' + q);
+  assert.equal(best('ileo', '中華電信', 1000, 'card').v, 20);
+  assert.equal(best('feib', '遠傳', 1000, 'card').v, 35);
+  assert.equal(best('feib', '中華電信', 1000, 'card').v, 0, '樂家+ 中華電信明列不回饋');
+  assert.equal(best('costco', 'Costco', 1000).v, 20);
+  assert.equal(best('costco', 'Costco 線上', 1000).v, 30);
+  assert.equal(best('costco', '好市多加油', 1000).v, 30);
+  assert.equal(best('costco', '巷口麵店', 1000).v, 10);
+  for (const id of ['sport', 'dawho', 'ts', 'cube', 'j', 'u', 'ctbclp']) assert.equal(best(id, 'Costco', 1000).v, 0, '台灣 Costco 只收富邦 Costco 卡：' + id);
+  assert.equal(best('ctbclp', '東京', 1000, 'card').v, 28);
+  assert.equal(best('ctbclp', '東京', 1000, 'line').v, 10, '國外條碼支付只有 1%');
 });
 test('限時活動到期後不算', () => {
   const late = { date: new Date(2027, 0, 5) };

@@ -67,7 +67,7 @@
   },
   "rules": [
     {
-      "cats": ["fast", "cvs", "pxmart", "tax"],
+      "cats": ["fast", "cvs", "pxmart", "tax", "tel", "costco"],
       "base": 0,
       "note": "這類不算一般消費",
       "only": true

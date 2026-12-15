@@ -46,7 +46,7 @@
       "only": true
     },
     {
-      "cats": ["fast", "cvs", "pxmart", "easy", "tax"],
+      "cats": ["fast", "cvs", "pxmart", "easy", "tax", "tel", "costco"],
       "base": 0,
       "note": "不給回饋",
       "only": true

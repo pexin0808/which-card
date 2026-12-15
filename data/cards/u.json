@@ -67,7 +67,7 @@
       "only": true
     },
     {
-      "cats": ["cvs", "pxmart", "easy", "tax", "ins"],
+      "cats": ["cvs", "pxmart", "easy", "tax", "ins", "tel", "costco"],
       "base": 0,
       "note": "規定未查到，先算 0",
       "only": true

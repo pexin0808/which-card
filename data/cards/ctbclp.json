@@ -1,0 +1,25 @@
+{
+  "id": "ctbclp",
+  "bank": "中國信託",
+  "name": "LINE Pay 卡",
+  "head": "國外實體 2.8%，國內 1%，都無上限",
+  "till": "2026/12/31",
+  "need": "綁定 LINE Pay（綁定就免年費）",
+  "base": 0.01,
+  "caps": {},
+  "unlimited": "國內外一般消費 1%、國外實體店 2.8% 都無上限。",
+  "rules": [
+    {
+      "cats": ["@abroad"],
+      "pay": ["ap", "card"],
+      "base": 0.028,
+      "note": "國外實體 1% + 1.8%",
+      "only": true
+    }
+  ],
+  "facts": ["回饋 LINE POINTS：國內外一般消費 1%，無上限。", "國外實體店 2.8%（1% + 加碼 1.8%），無上限。限面對面刷實體卡或 Apple Pay、Google Pay，網購、條碼支付和第三方支付只有 1%。", "Hotels.com 用中信指定網頁加優惠碼訂房 16%，每筆上限 1,800 點，每月限量，這裡沒有算。", "一卡通搭大眾運輸 1%（高鐵除外）。分期付款沒有回饋。", "點數效期 180 天，持續消費會延長。", "官網的不回饋清單頁面讀不到：超商、全聯、繳稅、電信費、保費這裡先算 0。", "活動寫到 2026/12/31，2027 年還沒公告。"],
+  "links": [
+    ["官網", "https://www.ctbcbank.com/content/dam/minisite/long/creditcard/LINEPay/index.html"],
+    ["回饋計劃", "https://www.ctbcbank.com/content/dam/minisite/long/creditcard/LINEPay/notice.html"]
+  ]
+}
