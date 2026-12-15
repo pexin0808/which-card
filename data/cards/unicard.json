@@ -1,0 +1,50 @@
+{
+  "id": "unicard",
+  "bank": "玉山",
+  "name": "Unicard",
+  "head": "百大通路 3.5%，升級 4.5%",
+  "till": "2026/12/31",
+  "need": "玉山帳戶自動扣繳、電子帳單",
+  "base": 0.01,
+  "caps": {
+    "c1": {
+      "base": 0.01,
+      "name": "百大通路任意選",
+      "rate": 0.025,
+      "amount": 1000,
+      "period": "month"
+    }
+  },
+  "rules": [
+    {
+      "stores": ["applestore", "apple直營", "蘋果直營", "錢櫃", "拓元"],
+      "bonus": [
+        [0.025, "c1"]
+      ],
+      "note": "百大通路任意選 +2.5%",
+      "only": true
+    },
+    {
+      "cats": ["@abroad", "delivery", "hyper", "dept", "jpbrand", "shop", "travel", "trans", "gas", "drug", "home"],
+      "notStores": ["阿根廷", "lopia", "台亞", "寶雅", "杏一", "大樹", "丁丁", "藥局", "ikea", "宜家"],
+      "bonus": [
+        [0.025, "c1"]
+      ],
+      "note": "百大通路任意選 +2.5%",
+      "only": true
+    },
+    {
+      "cats": ["@domestic"],
+      "pay": ["line", "jk"],
+      "bonus": [
+        [0.025, "c1"]
+      ],
+      "note": "LINE Pay、街口算百大通路 +2.5%",
+      "only": true
+    }
+  ],
+  "facts": ["這裡用免費的「任意選」計算：自選 8 家 3.5%，加碼每月上限 1,000 點。", "付 149 點升級「UP選」是 4.5%，加碼每月上限 5,000 點。一個月在百大通路刷超過約 14,900 元才划算。", "百大通路含 LINE Pay、街口、全支付、momo、蝦皮、百貨、家樂福、中油、高鐵、Uber、外送、訂房、航空，以及日韓泰等 18 國實體店。", "超商、全聯、繳稅不算。"],
+  "links": [
+    ["官方方案說明", "https://www.esunbank.com/zh-tw/about/faq/content?q=credit_card%2F139"]
+  ]
+}

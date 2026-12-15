@@ -1,0 +1,248 @@
+{
+  "id": "ts",
+  "bank": "台新",
+  "name": "@GoGo 卡",
+  "alias": "Richart",
+  "head": "Chill刷指定店 10%，台新 Pay 3.8%",
+  "till": "2027/12/31（Chill刷到 2026/12/31）",
+  "need": "台新帳戶扣繳，先切方案",
+  "base": 0.003,
+  "floor": true,
+  "options": [
+    {
+      "key": "level",
+      "label": "台新帳戶扣繳",
+      "type": "select",
+      "default": 2,
+      "choices": [
+        [1, "沒有（1.3%）"],
+        [2, "已設定（3.3% 起）"]
+      ]
+    },
+    {
+      "key": "coupon",
+      "label": "已領台新 LINE Pay 加碼券",
+      "type": "bool",
+      "default": false
+    }
+  ],
+  "caps": {
+    "coupon": {
+      "name": "LINE Pay 加碼券（要領券）",
+      "rate": 0.015,
+      "amount": 500,
+      "period": "month",
+      "base": 0.023,
+      "until": "2026-12-31",
+      "detail": "先切「Pay著刷」。"
+    }
+  },
+  "unlimited": "切對方案 3.3% 到 10%：每期可刷到「永久額度＋30 萬元」，超過才剩 0.3%。",
+  "rules": [
+    {
+      "cats": ["cvs"],
+      "notStores": ["萊爾富", "ok超商"],
+      "pay": ["tp"],
+      "base": {
+        "by": "level",
+        "values": {
+          "1": 0.013,
+          "2": 0.038
+        }
+      },
+      "max": 3000,
+      "plan": "Pay著刷",
+      "payNote": "單筆 3,000 元內",
+      "only": true
+    },
+    {
+      "stores": ["麥當勞", "新光三越", "康是美", "大樹", "ikea", "宜家"],
+      "notStores": ["萊爾富", "ok超商"],
+      "pay": ["tp"],
+      "base": {
+        "by": "level",
+        "values": {
+          "1": 0.013,
+          "2": 0.038
+        }
+      },
+      "plan": "Pay著刷"
+    },
+    {
+      "cats": ["cvs", "pxmart", "tax", "easy"],
+      "base": 0,
+      "note": "不給回饋",
+      "only": true
+    },
+    {
+      "cats": ["ins"],
+      "pay": ["ap", "card"],
+      "base": 0.013,
+      "note": "保費 1.3%，不用切方案",
+      "only": true
+    },
+    {
+      "cats": ["ins"],
+      "base": 0,
+      "note": "不給回饋",
+      "only": true
+    },
+    {
+      "stores": ["詹記", "萬客什鍋", "海底撈", "屋馬", "茶六", "新村站著吃", "燒肉政宗", "碳佐麻里", "雞湯大叔", "gonna", "/^brun(?!ch)/", "cafeacme", "antipodean", "貳樓", "樂子", "fakesober", "draftland", "臺虎", "台虎", "/^abv/", "bartcrc", "barhome", "phowa", "moonrock", "台灣代駕", "motodomo", "50嵐", "得正", "五桐號", "龜記", "ugtea", "叮哥", "cafe!n", "arabica", "composecoffee"],
+      "pay": ["ap", "card", "line", "tp"],
+      "until": "2026-12-31",
+      "noMall": true,
+      "base": {
+        "by": "level",
+        "values": {
+          "1": 0.013,
+          "2": 0.1
+        }
+      },
+      "plan": "Chill刷",
+      "note": "限獨立店或官網，開在百貨、商場裡的不算"
+    },
+    {
+      "stores": ["饗饗", "nagomi", "weverse", "kmonstar", "微樂客", "五大唱片", "仙女樹", "fanme", "巴哈姆特", "bookwalker", "animate", "kobo", "readmoo", "讀墨", "netflix", "disney", "愛爾達", "pinkoi", "好好生醫", "好在乎", "營養師輕食", "vitabox", "myprotein", "urmart", "anytime", "健身工廠", "worldgym", "超核心", "hypercore", "kxpilates", "虎鐵", "17fit", "adidas", "愛迪達", "newbalance", "puma", "onitsuka", "鬼塚虎", "nike", "hoka", "salomon", "lululemon"],
+      "pay": ["ap", "card", "line", "tp"],
+      "until": "2026-12-31",
+      "noMall": true,
+      "base": {
+        "by": "level",
+        "values": {
+          "1": 0.013,
+          "2": 0.05
+        }
+      },
+      "plan": "Chill刷",
+      "note": "限獨立店或官網，開在百貨、商場裡的不算"
+    },
+    {
+      "stores": ["applestore", "apple直營", "蘋果直營", "studioa", "straighta", "dji", "insta360", "gopro", "蝦皮", "shopee", "淘寶", "酷澎", "coupang", "ubereats"],
+      "pay": ["ap", "card", "line", "tp"],
+      "until": "2026-12-31",
+      "noMall": true,
+      "base": {
+        "by": "level",
+        "values": {
+          "1": 0.013,
+          "2": 0.033
+        }
+      },
+      "plan": "Chill刷",
+      "note": "限獨立店或官網，開在百貨、商場裡的不算"
+    },
+    {
+      "cats": ["dining", "delivery", "ktv"],
+      "pay": ["ap", "card"],
+      "base": {
+        "by": "level",
+        "values": {
+          "1": 0.013,
+          "2": 0.033
+        }
+      },
+      "plan": "好饗刷"
+    },
+    {
+      "cats": ["hyper", "drug", "trans", "gas"],
+      "notStores": ["台塑", "台亞", "福懋", "速邁樂"],
+      "pay": ["ap", "card"],
+      "base": {
+        "by": "level",
+        "values": {
+          "1": 0.013,
+          "2": 0.033
+        }
+      },
+      "plan": "天天刷"
+    },
+    {
+      "cats": ["dept", "jpbrand", "home"],
+      "stores": ["lululemon"],
+      "pay": ["ap", "card"],
+      "base": {
+        "by": "level",
+        "values": {
+          "1": 0.013,
+          "2": 0.033
+        }
+      },
+      "plan": "大筆刷"
+    },
+    {
+      "cats": ["shop", "app", "stream", "ai"],
+      "notStores": ["gemini", "cursor", "spotify", "youtube", "max", "appstore", "applecom", "apple.com", "icloud", "googleplay", "dazn", "kkbox", "kktv", "catchplay", "愛奇藝", "friday", "litv", "linetv", "twitch"],
+      "pay": ["ap", "card"],
+      "base": {
+        "by": "level",
+        "values": {
+          "1": 0.013,
+          "2": 0.033
+        }
+      },
+      "plan": "數趣刷"
+    },
+    {
+      "cats": ["fxweb", "travel", "@abroad"],
+      "pay": ["ap", "card"],
+      "base": {
+        "by": "level",
+        "values": {
+          "1": 0.013,
+          "2": 0.033
+        }
+      },
+      "plan": "玩旅刷"
+    },
+    {
+      "cats": ["shop", "travel"],
+      "pay": ["line"],
+      "if": {
+        "coupon": true,
+        "level": 2
+      },
+      "until": "2026-12-31",
+      "base": 0.023,
+      "bonus": [
+        [0.015, "coupon"]
+      ],
+      "plan": "Pay著刷",
+      "payNote": "結帳頁要有 LINE Pay",
+      "only": true
+    },
+    {
+      "notCats": ["fast", "@abroad"],
+      "pay": ["line"],
+      "if": {
+        "coupon": true,
+        "level": 2
+      },
+      "until": "2026-12-31",
+      "base": 0.023,
+      "bonus": [
+        [0.015, "coupon"]
+      ],
+      "plan": "Pay著刷",
+      "note": "已領加碼券 +1.5%"
+    },
+    {
+      "notCats": ["fast", "@abroad"],
+      "pay": ["line"],
+      "base": {
+        "by": "level",
+        "values": {
+          "1": 0.013,
+          "2": 0.023
+        }
+      },
+      "plan": "Pay著刷"
+    }
+  ],
+  "facts": ["在 Richart Life App 切方案，每天一次，當天都用同一個方案。", "Chill刷 10%，餐廳酒吧：海底撈、詹記、萬客什鍋、屋馬、茶六、新村站著吃、燒肉政宗、碳佐麻里、雞湯大叔、貳樓、樂子、臺虎精釀、ABV 等。", "Chill刷 10%，飲料咖啡：50嵐、得正、五桐號、龜記、UG TEA、叮哥茶飲、CAFE!N、%Arabica、COMPOSE COFFEE。", "Chill刷 5%：Netflix、Disney+、饗饗、NAGOMI、World Gym、健身工廠、Anytime Fitness、Nike、Adidas、New Balance、lululemon、樂天 Kobo、讀墨、Pinkoi 等。", "Chill刷收 Apple Pay、實體卡、LINE Pay、台新 Pay。只算獨立店面和品牌官網，開在百貨、商場、飯店裡，或透過外送、網購平台買的只有 0.3%。", "Pay著刷：台新 Pay 3.8%（7-11、全家、新光三越、康是美、IKEA、麥當勞等），LINE Pay 2.3%，領到加碼券再 +1.5%，每月上限 500 點。", "好饗刷 3.3%：全台餐飲、Uber Eats、foodpanda、KTV、售票。連鎖飲料店和速食店不算。", "天天刷 3.3%：藥妝、高鐵、台鐵、叫車、家樂福、中油直營、全國加油站、充電站。", "大筆刷 3.3%：百貨、IKEA、宜得利、UNIQLO、GU、ZARA。數趣刷 3.3%：網購、影音、Steam、Claude、ChatGPT。玩旅刷 3.3%：海外、訂房、航空。", "每期加碼消費以永久額度加 30 萬元為限，超過才剩 0.3%。", "假日刷：國定假日不限通路 2%。每筆無條件捨去。"],
+  "links": [
+    ["官網方案總覽", "https://mkp.taishinbank.com.tw/s/2025/RichartCard_2025/index.html"],
+    ["官網方案與通路", "https://www.taishinbank.com.tw/TSB/personal/credit/intro/overview/future/ab46dfa7-5d88-11f1-b50f-0050568c09e3"],
+    ["切換刷說明", "https://www.taishinbank.com.tw/TSB/personal/common/important-notice/TSBankImportantNotice-001508/"]
+  ]
+}

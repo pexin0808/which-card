@@ -1,0 +1,56 @@
+{
+  "id": "mysense",
+  "bank": "台中銀",
+  "name": "MySense 卡",
+  "head": "LINE Pay、街口、外送 10%，有門檻",
+  "till": "2027/1/5",
+  "need": "每期先在指定通路以外刷滿 2,000 元",
+  "but": "每期要先在別的地方刷滿 2,000 元，那部分沒有回饋",
+  "base": 0,
+  "caps": {
+    "c1": {
+      "base": 0,
+      "name": "LINE Pay、街口、外送",
+      "rate": 0.1,
+      "amount": 300,
+      "period": "month"
+    }
+  },
+  "rules": [
+    {
+      "stores": ["高鐵", "netflix", "disney", "spotify", "kkbox", "愛奇藝"],
+      "bonus": [
+        [0.1, "c1"]
+      ],
+      "note": "指定通路 10%",
+      "only": true
+    },
+    {
+      "cats": ["delivery"],
+      "bonus": [
+        [0.1, "c1"]
+      ],
+      "note": "指定通路 10%",
+      "only": true
+    },
+    {
+      "cats": ["dining", "delivery", "hyper", "dept", "jpbrand", "jpdrug", "drug", "trans", "gas", "home", "gym", "other", "sportb", "c3", "ktv", "movie", "fast"],
+      "pay": ["line", "jk"],
+      "bonus": [
+        [0.1, "c1"]
+      ],
+      "note": "LINE Pay、街口 10%",
+      "only": true
+    },
+    {
+      "cats": ["@abroad", "fxweb"],
+      "base": 0.015,
+      "note": "國外 1.5%",
+      "only": true
+    }
+  ],
+  "facts": ["指定通路 10%：LINE Pay、街口、Uber Eats、foodpanda、高鐵、Netflix、Disney+、Spotify、KKBOX、愛奇藝。每月上限 300 元，約刷 3,000 元。", "門檻：每期先在指定通路以外刷滿 2,000 元，這 2,000 元國內沒有回饋。", "連門檻一起算，刷 5,000 元拿 300 元，平均 6%。", "LINE TAXI 20%，每月上限約 200 元。國外 1.5%。", "數字來自多篇整理文章，沒有在銀行官網核對。"],
+  "links": [
+    ["整理文章", "https://creditcards.com.tw/creditcard/tcbbank-mysense-credit-card/"]
+  ]
+}

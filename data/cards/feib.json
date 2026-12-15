@@ -1,0 +1,46 @@
+{
+  "id": "feib",
+  "bank": "遠東",
+  "name": "樂家+卡",
+  "head": "餐廳、量販、藥局 4%",
+  "till": "2026/12/31",
+  "need": "遠銀帳戶扣繳，當期刷滿 3,000 元",
+  "base": 0.005,
+  "caps": {
+    "c1": {
+      "base": 0.005,
+      "name": "餐廳、量販、藥局",
+      "rate": 0.035,
+      "amount": 200,
+      "period": "bill"
+    }
+  },
+  "rules": [
+    {
+      "cats": ["dining", "hyper", "drug", "gym"],
+      "bonus": [
+        [0.035, "c1"]
+      ],
+      "note": "指定商店 +3.5%",
+      "only": true
+    },
+    {
+      "stores": ["/uber(?!eats)/", "大車隊", "愛買", "美廉社"],
+      "bonus": [
+        [0.035, "c1"]
+      ],
+      "note": "指定商店 +3.5%",
+      "only": true
+    },
+    {
+      "cats": ["@abroad", "fxweb"],
+      "base": 0.025,
+      "note": "海外 2.5%",
+      "only": true
+    }
+  ],
+  "facts": ["國內餐廳、超市量販、藥局、健身、Uber、大車隊等指定商店 4%。", "加碼每期上限 200 元，約刷 5,714 元就滿。", "寵物通路 10%。海外 2.5%，不含歐洲部分國家實體店。其他消費 0.5%。"],
+  "links": [
+    ["官網", "https://www.feib.com.tw/upload/creditcard/YACard/page2.html"]
+  ]
+}

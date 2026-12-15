@@ -1,0 +1,50 @@
+{
+  "id": "sp55688",
+  "bank": "永豐",
+  "name": "55688 聯名卡",
+  "head": "餐廳、高鐵、加油 4%",
+  "till": "2026/12/31",
+  "need": "永豐帳戶自動扣繳",
+  "base": 0.01,
+  "caps": {
+    "c1": {
+      "base": 0.01,
+      "name": "餐廳、高鐵、加油",
+      "rate": 0.03,
+      "amount": 200,
+      "period": "month"
+    }
+  },
+  "rules": [
+    {
+      "cats": ["gas"],
+      "notStores": ["台塑", "福懋", "速邁樂"],
+      "bonus": [
+        [0.03, "c1"]
+      ],
+      "note": "精選通路 +3%",
+      "only": true
+    },
+    {
+      "cats": ["dining"],
+      "bonus": [
+        [0.03, "c1"]
+      ],
+      "note": "精選通路 +3%",
+      "only": true
+    },
+    {
+      "stores": ["台鐵", "臺鐵", "高鐵"],
+      "bonus": [
+        [0.03, "c1"]
+      ],
+      "note": "精選通路 +3%",
+      "only": true
+    }
+  ],
+  "facts": ["台鐵、高鐵、中油、全國、台亞加油站、充電站 4%。國內餐廳 4% 是整理文章寫的。加碼每月上限 200 點，約刷 6,666 元。", "用 55688 App 叫車 8%，加碼每月上限 200 點。", "其他消費 1%，給 T Points，180 天內要用。"],
+  "links": [
+    ["官網", "https://bank.sinopac.com/sinopacBT/personal/credit-card/introduction/co-brand/taxicard.html"],
+    ["整理文章", "https://creditcards.com.tw/creditcard/2026-recommended-credit-card/"]
+  ]
+}

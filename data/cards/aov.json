@@ -1,0 +1,57 @@
+{
+  "id": "aov",
+  "bank": "星展",
+  "name": "傳說對決聯名卡",
+  "head": "娛樂、外送、蝦皮 10%",
+  "till": "2026/12/31",
+  "need": "星展帳戶自動扣繳",
+  "base": 0.01,
+  "caps": {
+    "c1": {
+      "base": 0.01,
+      "name": "精選通路和指定國家實體店",
+      "rate": 0.09,
+      "amount": 500,
+      "period": "month"
+    }
+  },
+  "rules": [
+    {
+      "stores": ["麥當勞", "肯德基", "摩斯", "拿坡里", "pizzahut", "必勝客"],
+      "base": 0,
+      "bonus": [
+        [0.09, "c1"]
+      ],
+      "note": "精選通路 9%",
+      "only": true
+    },
+    {
+      "stores": ["appstore", "applecom", "icloud", "googleplay", "garena", "gash", "mycard", "巴哈姆特", "nintendo", "任天堂", "switch", "playstation", "psn", "steam", "logitech", "三創", "寬宏", "kktix", "年代售票", "拓元", "youtube", "netflix", "disney", "twitch", "愛奇藝", "catchplay", "kktv", "litv", "spotify", "kkbox", "animate", "popmart", "蝦皮", "shopee", "淘寶", "ubereats", "foodpanda", "熊貓"],
+      "bonus": [
+        [0.09, "c1"]
+      ],
+      "note": "精選通路 +9%",
+      "only": true
+    },
+    {
+      "cats": ["delivery"],
+      "bonus": [
+        [0.09, "c1"]
+      ],
+      "note": "精選通路 +9%",
+      "only": true
+    },
+    {
+      "cats": ["@abroad"],
+      "bonus": [
+        [0.04, "c1"]
+      ],
+      "note": "日韓泰新美歐實體 +4%",
+      "only": true
+    }
+  ],
+  "facts": ["精選通路 10%，影音遊戲：Netflix、Disney+、YouTube Premium、Spotify、KKBOX、愛奇藝、Steam、App Store、Google Play、Nintendo、PlayStation、巴哈姆特、MyCard。", "精選通路 10%，生活售票：蝦皮、淘寶、Uber Eats、foodpanda、拓元、KKTIX、寬宏、年代、Animate、POP MART、三創。", "麥當勞、肯德基、摩斯、拿坡里、必勝客走小額支付，只有加碼的 9%。漢堡王不在名單。", "加碼每月上限 500 點，大約刷 5,555 元就滿。帳單要出現店名才算。", "日韓泰、新加坡、美洲、歐洲實體店 5%。國內外其他消費 1%。", "威秀影城週一到週四 2D 6 折，其他時段 8 到 85 折。"],
+  "links": [
+    ["官網", "https://www.dbs.com.tw/personal-zh/cards/dbs-aov/index.html"]
+  ]
+}

@@ -1,0 +1,141 @@
+{
+  "id": "dawho",
+  "bank": "永豐",
+  "name": "大戶卡",
+  "head": "不挑通路，國內 3.5%、國外 4.5%",
+  "till": "2027/6/30",
+  "need": "大戶等級、DAWHO 帳戶扣繳、電子帳單",
+  "base": 0.01,
+  "options": [
+    {
+      "key": "level",
+      "label": "DAWHO 等級",
+      "type": "select",
+      "default": 1,
+      "choices": [
+        [0, "大大"],
+        [1, "大戶"],
+        [2, "大戶 Plus"]
+      ]
+    }
+  ],
+  "caps": {
+    "bonus": {
+      "name": "一般消費",
+      "rate": {
+        "by": "level",
+        "values": {
+          "0": 0,
+          "1": 0.025,
+          "2": 0.04
+        }
+      },
+      "amount": {
+        "by": "level",
+        "values": {
+          "0": 0,
+          "1": 400,
+          "2": 1000
+        }
+      },
+      "period": "bill",
+      "base": 0.01,
+      "detail": "國內外共用同一個上限。國外外幣基本是 2%，滿了之後也剩 2%。"
+    },
+    "easy": {
+      "name": "悠遊卡自動加值",
+      "rate": {
+        "by": "level",
+        "values": {
+          "0": 0,
+          "1": 0.03,
+          "2": 0.05
+        }
+      },
+      "amount": {
+        "by": "level",
+        "values": {
+          "0": 0,
+          "1": 100,
+          "2": 500
+        }
+      },
+      "period": "bill",
+      "base": 0,
+      "detail": "和一般消費的上限分開算。"
+    }
+  },
+  "rules": [
+    {
+      "cats": ["fast", "cvs", "pxmart", "tax"],
+      "base": 0,
+      "note": "這類不算一般消費",
+      "only": true
+    },
+    {
+      "cats": ["easy"],
+      "base": 0,
+      "bonus": [
+        [
+          {
+            "by": "level",
+            "values": {
+              "0": 0,
+              "1": 0.03,
+              "2": 0.05
+            }
+          },
+          "easy"
+        ]
+      ],
+      "note": "自動加值回饋",
+      "only": true
+    },
+    {
+      "cats": ["ins"],
+      "note": "保費只有基本 1%",
+      "only": true
+    },
+    {
+      "cats": ["@abroad", "fxweb"],
+      "base": 0.02,
+      "bonus": [
+        [
+          {
+            "by": "level",
+            "values": {
+              "0": 0,
+              "1": 0.025,
+              "2": 0.04
+            }
+          },
+          "bonus"
+        ]
+      ],
+      "note": "國外 2%，再加等級加碼",
+      "only": true
+    },
+    {
+      "bonus": [
+        [
+          {
+            "by": "level",
+            "values": {
+              "0": 0,
+              "1": 0.025,
+              "2": 0.04
+            }
+          },
+          "bonus"
+        ]
+      ],
+      "note": "國內 1%，再加等級加碼",
+      "only": true
+    }
+  ],
+  "facts": ["Apple Pay、LINE Pay、實體卡都可以。", "加碼 2.5% 每期上限 400 元，約刷 16,000 元。超過後國內 1%、國外 2%。", "升到大戶 Plus：加碼變 4%，每期上限 1,000 元，約刷 25,000 元。條件是月平均財富 100 萬元，再加當月換匯滿 5,000 元或台股成交一筆。", "國外 4.5% 限外幣請款，另有約 1.5% 手續費。", "悠遊卡自動加值 3%，每期上限 100 元。", "超商、全聯、小額支付平台的店通常沒有回饋。分期沒有回饋。"],
+  "links": [
+    ["官網回饋規則", "https://bank.sinopac.com/sinopacBT/personal/credit-card/introduction/bankcard/DAWHO.html"],
+    ["DAWHO 等級與回饋", "https://dawho.tw/about/card/"]
+  ]
+}

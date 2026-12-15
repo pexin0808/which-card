@@ -1,0 +1,49 @@
+{
+  "id": "bt21",
+  "bank": "兆豐",
+  "name": "宇宙明星 BT21 卡",
+  "head": "行動支付 3%，國外 4%",
+  "till": "2026/12/31",
+  "need": "電子帳單、自動扣繳",
+  "base": 0.01,
+  "caps": {
+    "c1": {
+      "base": 0.01,
+      "name": "行動支付",
+      "rate": 0.02,
+      "amount": 200,
+      "period": "bill"
+    }
+  },
+  "rules": [
+    {
+      "cats": ["@domestic"],
+      "pay": ["ap", "line", "jk"],
+      "bonus": [
+        [0.02, "c1"]
+      ],
+      "note": "行動支付 +2%",
+      "only": true
+    },
+    {
+      "cats": ["@abroad"],
+      "pay": ["ap"],
+      "base": 0.02,
+      "bonus": [
+        [0.02, "c1"]
+      ],
+      "note": "國外 2%，行動支付 +2%",
+      "only": true
+    },
+    {
+      "cats": ["@abroad", "fxweb"],
+      "base": 0.02,
+      "note": "國外 2%",
+      "only": true
+    }
+  ],
+  "facts": ["國內用 Apple Pay、Google Pay、LINE Pay、街口 3%。國外用行動支付 4%。加碼共用每期上限 200 元，約刷 10,000 元。", "自由選再 +1%（到 12/31，每月登錄限 2,500 名）：旅遊、百貨、網購、指定支付選一類，每月上限 200 元。這裡沒有算。", "國內 1%、國外 2%，歐洲經濟區和英國不算。"],
+  "links": [
+    ["官網", "https://www.megabank.com.tw/personal/credit-card/card/overview/bt21creditcard"]
+  ]
+}

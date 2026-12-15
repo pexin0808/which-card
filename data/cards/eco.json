@@ -1,0 +1,39 @@
+{
+  "id": "eco",
+  "bank": "星展",
+  "name": "eco 永續卡",
+  "head": "日韓歐美實體 5%",
+  "till": "2026/12/31",
+  "need": "無",
+  "base": 0.01,
+  "caps": {
+    "c1": {
+      "base": 0.01,
+      "name": "日韓歐美實體",
+      "rate": 0.04,
+      "amount": 600,
+      "period": "bill"
+    }
+  },
+  "rules": [
+    {
+      "cats": ["@abroad"],
+      "bonus": [
+        [0.04, "c1"]
+      ],
+      "note": "指定國家實體 +4%",
+      "only": true
+    },
+    {
+      "cats": ["cvs"],
+      "pay": ["jk"],
+      "note": "超商街口 1%",
+      "only": true
+    }
+  ],
+  "facts": ["指定國家實體店 5%：日本、韓國、泰國、新加坡、美洲、歐洲，實體卡或 Apple Pay 都算。加碼每期上限 600 點，約刷 15,000 元。", "海外餐廳再加 10%（到 12/31，要登錄）：每日一筆，單日上限 300 元，每月上限 1,000 元。這裡沒有算。", "星願集刷再加最高 2%（到 12/31，要登錄）：每月每 5 筆滿 888 元算一組。這裡沒有算。", "國內餐廳活動最高 12%（到 12/31，要登錄且限量）：每月 3 筆、每筆滿 888 元。", "Tesla 充電、Gogoro 電池資費 10%。國內 1% 無上限。"],
+  "links": [
+    ["12 月活動總覽", "https://www.dbs.com.tw/personal-zh/cards/offers/cardguide/index.html"],
+    ["官網", "https://www.dbs.com.tw/personal-zh/cards/dbs_eco/index.html"]
+  ]
+}

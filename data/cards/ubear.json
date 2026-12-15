@@ -1,0 +1,49 @@
+{
+  "id": "ubear",
+  "bank": "玉山",
+  "name": "U Bear 卡",
+  "head": "Netflix、ChatGPT、Steam 10%",
+  "till": "2027/2/28",
+  "need": "玉山帳戶自動扣繳、電子帳單",
+  "base": 0.01,
+  "caps": {
+    "c1": {
+      "base": 0,
+      "name": "指定訂閱平台",
+      "rate": 0.1,
+      "amount": 100,
+      "period": "month"
+    },
+    "c2": {
+      "base": 0.01,
+      "name": "網購",
+      "rate": 0.02,
+      "amount": 150,
+      "period": "month"
+    }
+  },
+  "rules": [
+    {
+      "stores": ["netflix", "chatgpt", "openai", "gemini", "steam", "nintendo", "任天堂", "switch", "playstation", "psn"],
+      "base": 0,
+      "bonus": [
+        [0.1, "c1"]
+      ],
+      "note": "指定訂閱平台 10%",
+      "only": true
+    },
+    {
+      "cats": ["shop"],
+      "bonus": [
+        [0.02, "c2"]
+      ],
+      "note": "網購 +2%",
+      "only": true
+    }
+  ],
+  "facts": ["Netflix、ChatGPT、Gemini、Steam、Nintendo、PlayStation 10%，每月上限 100 元，約刷 1,000 元就滿。", "網購 3%，加碼每期上限 150 元。", "整理文章提到：中油Pay 加油最高 6%（到 12/31）；7-11 用 icash Pay 6%，每月 15 日 10:00 登錄，上限 200 點。這裡沒有算。", "其他消費 1%。Claude 不在指定平台名單。"],
+  "links": [
+    ["官網", "https://esunbank.com/zh-tw/personal/credit-card/intro/bank-card/u-bear?amp=&tabid=tab02"],
+    ["官方問答", "https://www.esunbank.com/zh-tw/about/faq/content?q=credit_card%2F141"]
+  ]
+}

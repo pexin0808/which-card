@@ -1,0 +1,34 @@
+{
+  "id": "eslite",
+  "bank": "凱基",
+  "name": "誠品聯名卡",
+  "head": "國內不挑通路 2.3%",
+  "till": "2026/12/31",
+  "need": "凱基帳戶自動扣繳",
+  "base": 0,
+  "caps": {
+    "c1": {
+      "base": 0,
+      "name": "國內不挑通路",
+      "rate": 0.023,
+      "amount": 460,
+      "period": "bill"
+    }
+  },
+  "rules": [
+    {
+      "cats": ["@domestic", "stream", "app", "ai"],
+      "base": 0,
+      "bonus": [
+        [0.023, "c1"]
+      ],
+      "note": "一般消費 2.3%",
+      "only": true
+    }
+  ],
+  "facts": ["國內一般消費 2.3%，每期約刷 20,000 元以內。", "點數要 500 元為單位兌換。", "排除項目沒有逐一查證。"],
+  "links": [
+    ["官網", "https://www.kgibank.com.tw/webpages/eslite-credit-card/index.html?entry=OS9000815"],
+    ["整理文章", "https://www.beurlife.com/2026/12/best_credit_card_cashback-2027.html"]
+  ]
+}

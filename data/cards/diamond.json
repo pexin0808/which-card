@@ -1,0 +1,49 @@
+{
+  "id": "diamond",
+  "bank": "滙豐",
+  "name": "匯鑽卡",
+  "head": "街口、momo、影音 3%",
+  "till": "2027/6/30",
+  "need": "無",
+  "base": 0.01,
+  "caps": {
+    "c1": {
+      "base": 0.01,
+      "name": "街口、momo、影音",
+      "rate": 0.02,
+      "amount": 1333,
+      "period": "bill"
+    }
+  },
+  "rules": [
+    {
+      "cats": ["@domestic", "cvs", "fast"],
+      "pay": ["jk"],
+      "bonus": [
+        [0.02, "c1"]
+      ],
+      "note": "街口支付 3%",
+      "only": true
+    },
+    {
+      "stores": ["netflix", "disney", "youtube", "spotify", "ebay"],
+      "bonus": [
+        [0.02, "c1"]
+      ],
+      "note": "指定通路 3%",
+      "only": true
+    },
+    {
+      "stores": ["/momo(?!paradise)/", "ubereats", "agoda", "booking", "nintendo", "任天堂", "switch", "amazon"],
+      "bonus": [
+        [0.02, "c1"]
+      ],
+      "note": "指定通路 3%",
+      "only": true
+    }
+  ],
+  "facts": ["街口支付、PayPal、momo、Uber Eats、Netflix、Disney+、YouTube、Spotify、Nintendo、Agoda、Booking 等 21 家 3%，每期上限 2,000 點。", "累積 5,000 點，而且滙豐往來資產滿 30 萬元，點數可翻倍成 6%，一年最多兩次。這裡以 3% 計算。", "其他消費 1%。"],
+  "links": [
+    ["官網", "https://www.hsbc.com.tw/credit-cards/products/cashback-titanium/"]
+  ]
+}

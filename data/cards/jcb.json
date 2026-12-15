@@ -1,0 +1,48 @@
+{
+  "id": "jcb",
+  "bank": "永豐",
+  "name": "現金回饋 JCB 卡",
+  "head": "特選網購 4%",
+  "till": "2027/3/31",
+  "need": "永豐帳戶自動扣繳",
+  "base": 0.01,
+  "caps": {
+    "c1": {
+      "base": 0.01,
+      "name": "特選網購",
+      "rate": 0.03,
+      "amount": 300,
+      "period": "bill"
+    }
+  },
+  "rules": [
+    {
+      "cats": ["shop"],
+      "bonus": [
+        [0.03, "c1"]
+      ],
+      "note": "特選通路 +3%",
+      "only": true
+    },
+    {
+      "cats": ["fxweb"],
+      "base": 0.02,
+      "bonus": [
+        [0.03, "c1"]
+      ],
+      "note": "國外特選網購 5%",
+      "only": true
+    },
+    {
+      "cats": ["@abroad"],
+      "base": 0.02,
+      "note": "國外 2%",
+      "only": true
+    }
+  ],
+  "facts": ["新申辦限定：街口、Apple Pay、Google Pay、Uber Eats、foodpanda 最高 10%，到 2027/3/31。要登錄，加碼每期上限新戶 150 元。", "特選網購國內 4%、國外 5%。加碼每期上限 300 元，約刷 10,000 元。", "其他消費國內 1%、國外 2%。", "特選通路名單請到官網確認。"],
+  "links": [
+    ["新申辦活動", "https://bank.sinopac.com/sinopacBT/webevents/2010_JCARD/index.html"],
+    ["整理文章", "https://www.beurlife.com/2026/12/best_credit_card_cashback-2027.html"]
+  ]
+}

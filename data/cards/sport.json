@@ -1,0 +1,99 @@
+{
+  "id": "sport",
+  "bank": "永豐",
+  "name": "SPORT 卡",
+  "head": "Apple Pay 每月前 5,000 元 5%",
+  "till": "2026/12/31",
+  "need": "每月 10,000 大卡或圓滿畫圈 10 次、永豐帳戶扣繳、電子帳單",
+  "base": 0.01,
+  "options": [
+    {
+      "key": "goal",
+      "label": "每月達成運動目標，並用永豐帳戶扣繳",
+      "type": "bool",
+      "default": true
+    }
+  ],
+  "caps": {
+    "run": {
+      "name": "運動達標加碼",
+      "rate": 0.01,
+      "amount": 50,
+      "period": "month",
+      "hide": true
+    },
+    "pay": {
+      "name": "Apple Pay 和指定店",
+      "rate": 0.03,
+      "amount": 300,
+      "period": "month",
+      "plus": ["run"],
+      "base": 0.01,
+      "detail": "前 5,000 元 5%，5,001 到 10,000 元 4%。"
+    }
+  },
+  "rules": [
+    {
+      "cats": ["fast", "cvs", "pxmart", "easy", "tax"],
+      "base": 0,
+      "note": "這類不算一般消費",
+      "only": true
+    },
+    {
+      "cats": ["ins"],
+      "note": "保費只有基本 1%",
+      "only": true
+    },
+    {
+      "cats": ["gym", "drug", "app"],
+      "stores": ["dazn", "world gym", "健身工廠", "anytime", "curves", "超核心", "摩曼頓", "喬山", "屈臣氏", "康是美", "寶雅", "杏一", "大樹", "丁丁"],
+      "pay": ["ap", "card"],
+      "if": {
+        "goal": true
+      },
+      "bonus": [
+        [0.01, "run"],
+        [0.03, "pay"]
+      ],
+      "note": "指定通路 +3%，運動達標 +1%"
+    },
+    {
+      "cats": ["shop", "travel"],
+      "pay": ["ap"],
+      "if": {
+        "goal": true
+      },
+      "bonus": [
+        [0.01, "run"],
+        [0.03, "pay"]
+      ],
+      "note": "Apple Pay +3%，運動達標 +1%",
+      "payNote": "結帳頁要有 Apple Pay"
+    },
+    {
+      "pay": ["ap"],
+      "if": {
+        "goal": true
+      },
+      "bonus": [
+        [0.01, "run"],
+        [0.03, "pay"]
+      ],
+      "note": "Apple Pay +3%，運動達標 +1%"
+    },
+    {
+      "if": {
+        "goal": true
+      },
+      "bonus": [
+        [0.01, "run"]
+      ],
+      "note": "沒用 Apple Pay，少了 3%。運動達標 +1%"
+    }
+  ],
+  "facts": ["每月前 5,000 元 5%，5,001 到 10,000 元 4%，之後 1%。按日曆月計算。", "組成：基本 1%，運動達標 +1%（上限 50 點），指定支付或通路 +3%（上限 300 點）。", "只認 Apple Pay、Google Pay、Samsung Pay、Garmin Pay。LINE Pay 不算。", "刷實體卡也有加碼的店：屈臣氏、康是美、寶雅、杏一、大樹、丁丁、World Gym、健身工廠、Anytime Fitness、Curves、超核心、摩曼頓、運動中心、App Store、Google Play、Steam、PlayStation、Nintendo、DAZN。", "超商、全聯、小額支付平台的店通常沒有回饋。", "1 點折 1 元，每 100 點折抵一次，次次月入帳。"],
+  "links": [
+    ["官網回饋規則", "https://bank.sinopac.com/sinopacBT/personal/credit-card/introduction/bankcard/sportcard.html"],
+    ["活動頁", "https://bank.sinopac.com/sinopacBT/webevents/2008_SportCard2/index.html"]
+  ]
+}

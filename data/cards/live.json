@@ -1,0 +1,60 @@
+{
+  "id": "live",
+  "bank": "滙豐",
+  "name": "Live+ 現金回饋卡",
+  "head": "餐飲、百貨、購物 4.88%",
+  "till": "2027/3/31",
+  "need": "滙豐帳戶自動扣繳",
+  "base": 0.0088,
+  "caps": {
+    "c1": {
+      "base": 0.0088,
+      "name": "餐飲、購物、娛樂",
+      "rate": 0.03,
+      "amount": 888,
+      "period": "bill"
+    },
+    "c2": {
+      "base": 0.0088,
+      "name": "自動扣繳加碼",
+      "rate": 0.01,
+      "amount": 200,
+      "period": "bill"
+    }
+  },
+  "rules": [
+    {
+      "cats": ["dining", "fast", "dept", "movie"],
+      "pay": ["card"],
+      "bonus": [
+        [0.03, "c1"],
+        [0.01, "c2"]
+      ],
+      "note": "指定通路 +3%，自動扣繳 +1%",
+      "only": true
+    },
+    {
+      "stores": ["蝦皮", "shopee", "酷澎", "coupang", "pchome", "amazon", "friday", "gomaji", "寶雅", "無印", "ikea", "宜家"],
+      "pay": ["card"],
+      "bonus": [
+        [0.03, "c1"],
+        [0.01, "c2"]
+      ],
+      "note": "指定通路 +3%，自動扣繳 +1%",
+      "only": true
+    },
+    {
+      "cats": ["@abroad", "@domestic", "stream", "app", "ai", "fxweb", "fast", "fan"],
+      "bonus": [
+        [0.01, "c2"]
+      ],
+      "note": "自動扣繳 +1%",
+      "only": true
+    }
+  ],
+  "facts": ["餐飲、購物、娛樂 4.88%：基本 0.88%，通路 +3%（每期上限 888），自動扣繳 +1%（每期上限 200）。", "餐飲含王品、鼎泰豐、海底撈、麥當勞、星巴克、必勝客、IKEA、百貨美食街。不含 Uber Eats、foodpanda。", "購物含百貨、Outlet、蝦皮、酷澎、PChome、Amazon、寶雅、無印良品。官網沒有列 momo。", "娛樂含電影院和主題樂園。", "請直接刷實體卡。Apple Pay、LINE Pay、街口可能拿不到加碼。", "日本、新加坡、越南等國的餐廳再 +1%。", "同一套辦法已公告延長到 2027/3/31。"],
+  "links": [
+    ["官網", "https://www.hsbc.com.tw/credit-cards/products/liveplus/"],
+    ["第四季活動辦法", "https://www.hsbc.com.tw/content/dam/hsbc/tw/docs/credit-cards/live-plus/cashback-cash-points-method.pdf"]
+  ]
+}

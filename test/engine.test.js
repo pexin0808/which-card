@@ -1,0 +1,53 @@
+// 回饋計算測試：node --test
+const test = require('node:test'), assert = require('node:assert');
+const { createEngine } = require('../src/engine.js'), { load } = require('../build.js');
+const { cards, cats, site } = load(), E = createEngine(cards, cats), DAY = new Date(2026, 11, 15);
+const ctx = (q, o = {}) => ({ cat: E.findCat(q) || E.other, q, date: DAY, ...o });
+const best = (id, q, a, pay = 'any', o) => E.best(E.byId[id], ctx(q, o), a, pay);
+
+// 這些數字是 2026 年 12 月的規則。規則真的改了才改這裡，不要為了讓測試通過而改。
+test('常見消費的回饋', () => {
+  assert.equal(best('ts', '海底撈', 2000).v, 200);
+  assert.equal(best('ts', '海底撈', 2000).plan, 'Chill刷');
+  assert.equal(best('ts', '海底撈', 2000, 'any', { mall: true }).v, 66, '開在百貨裡不算 Chill刷');
+  assert.equal(best('sport', '巷口餐廳', 5000, 'ap').v, 250);
+  assert.equal(best('sport', '巷口餐廳', 10000, 'ap').v, 450);
+  assert.equal(best('sport', '巷口餐廳', 5000, 'line').v, 100);
+  assert.equal(best('dawho', '巷口餐廳', 16000).v, 560);
+  assert.equal(best('dawho', '東京', 16000).v, 720);
+  assert.equal(best('u', '7-11', 500).v, 50);
+  assert.equal(best('u', '7-11', 5000).v, 100, 'OPEN錢包每月上限 100 點');
+  assert.equal(best('cube', '蝦皮', 1000).plan, '玩數位');
+  assert.equal(best('aov', 'Uber Eats', 500).v, 50);
+});
+test('店名不會比對錯', () => {
+  assert.equal(E.findCat('Uber Eats').id, 'delivery');
+  assert.equal(E.findCat('日本全家').id, 'jphot');
+  assert.equal(E.findCat('全家').id, 'cvs');
+  assert.notEqual(E.findCat('guess')?.id, 'jpbrand');
+  assert.equal(best('ts', 'Brunch', 1000).plan, '好饗刷', 'Brunch 不是 BRUN不然');
+});
+test('限時活動到期後不算', () => {
+  const late = { date: new Date(2027, 0, 5) };
+  assert.equal(best('ts', '海底撈', 2000, 'any', late).v, 66);
+  assert.equal(best('u', '7-11', 500, 'any', late).v, 0);
+});
+test('已刷金額會扣掉額度', () => {
+  const C = E.chain(['sport', 'dawho', 'ts'], ctx('巷口餐廳', { used: { 'sport.run': 50, 'sport.pay': 240 } }));
+  assert.deepEqual(C.map(t => [t.id, Math.round(t.room)]), [['sport', 2000], ['dawho', 16000], ['ts', Infinity]]);
+});
+test('換卡順序：回饋率一路往下，最後一張不限', () => {
+  const ids = cards.map(c => c.id);
+  for (const [nm, q] of site.relay) for (const set of [ids, ids.slice(0, 6), ids.slice(6)]) {
+    const C = E.chain(set, ctx(q));
+    for (let i = 1; i < C.length; i++) assert.ok(C[i].r <= C[i - 1].r + 1e-9, nm);
+  }
+});
+test('每月分配不會輸給單純照換卡順序刷，總金額也對得上', () => {
+  const ids = cards.map(c => c.id);
+  for (const set of [ids, ids.slice(0, 6), ids.slice(6, 14)]) for (const [nm, q] of site.relay) for (const a of [3000, 30000]) {
+    const it = [{ cat: ctx(q).cat, q, a }], r = E.plan(set, it, { date: DAY }), s = E.split(E.chain(set, ctx(q)), a).v;
+    assert.ok(r.v >= s - .5, `${nm} ${a}：分配 ${r.v}，換卡順序 ${s}`);
+    assert.ok(r.out.reduce((t, x) => t + x.a, 0) <= a + 1);
+  }
+});

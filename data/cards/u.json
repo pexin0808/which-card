@@ -1,0 +1,192 @@
+{
+  "id": "u",
+  "bank": "聯邦",
+  "name": "吉鶴卡",
+  "head": "日系名店 5%，7-11 綁 OPEN錢包 10%",
+  "till": "2026/12/31",
+  "need": "名店加碼請刷實體卡",
+  "base": 0.01,
+  "options": [
+    {
+      "key": "reg",
+      "label": "已登錄吉鶴日本 Apple Pay 加碼",
+      "type": "bool",
+      "default": false
+    }
+  ],
+  "caps": {
+    "jpb": {
+      "name": "UNIQLO、大創等日系名店",
+      "rate": 0.04,
+      "amount": 500,
+      "period": "month",
+      "base": 0.01,
+      "until": "2026-12-31",
+      "detail": "刷實體卡。"
+    },
+    "@ubot-op": {
+      "name": "7-11 OPEN錢包",
+      "rate": 0.1,
+      "amount": 100,
+      "period": "month",
+      "base": 0,
+      "until": "2026-12-31",
+      "detail": "單筆滿 100 元。聯邦的卡共用，全行額度用完會提早結束。"
+    },
+    "ap": {
+      "name": "日本實體店 Apple Pay（要登錄）",
+      "rate": 0.015,
+      "amount": 600,
+      "period": "month",
+      "base": 0.025,
+      "until": "2026-12-31",
+      "detail": "單筆滿台幣 100 元，QUICPay 不算。"
+    },
+    "hot": {
+      "name": "日本熱門店加碼",
+      "rate": 0.03,
+      "amount": 600,
+      "period": "once",
+      "base": 0.025,
+      "until": "2026-12-31",
+      "detail": "7/1 到 12/31 合計，不會每月重算。"
+    }
+  },
+  "unlimited": "日幣 2.5%、國內 1%：沒有上限。",
+  "rules": [
+    {
+      "stores": ["/^(711|7eleven|小七|統一超商)/"],
+      "pay": ["op"],
+      "until": "2026-12-31",
+      "base": 0,
+      "bonus": [
+        [0.1, "@ubot-op", 100]
+      ],
+      "note": "OPENPOINT App 的 OPEN錢包綁這張卡",
+      "payNote": "單筆滿 100 元",
+      "only": true
+    },
+    {
+      "cats": ["cvs", "pxmart", "easy", "tax", "ins"],
+      "base": 0,
+      "note": "規定未查到，先算 0",
+      "only": true
+    },
+    {
+      "stores": ["燒肉smile"],
+      "pay": ["card"],
+      "until": "2026-12-31",
+      "flat": [1200, 120],
+      "weekdays": [1, 2, 3, 4, 5],
+      "note": "滿 1,200 元出示實體卡現折 120 元，限週一到週五",
+      "only": true
+    },
+    {
+      "stores": ["定食8", "天吉屋", "吉天", "yayoi", "彌生軒", "勝博殿", "美登利", "欣葉", "涮乃葉", "涮之華", "momoparadise", "千葉火鍋", "嵐山", "bellini", "molino", "金子半之助"],
+      "pay": ["card"],
+      "until": "2026-12-31",
+      "flat": [1000, 100],
+      "weekdays": [1, 2, 3, 4, 5],
+      "note": "滿 1,000 元出示實體卡現折 100 元，限週一到週五",
+      "only": true
+    },
+    {
+      "stores": ["浜町", "大河屋"],
+      "pay": ["card"],
+      "until": "2026-12-31",
+      "flat": [800, 80],
+      "weekdays": [1, 2, 3, 4, 5],
+      "note": "滿 800 元出示實體卡現折 80 元，限週一到週五",
+      "only": true
+    },
+    {
+      "stores": ["吉豚屋"],
+      "pay": ["card"],
+      "until": "2026-12-31",
+      "flat": [600, 60],
+      "weekdays": [1, 2, 3, 4, 5],
+      "note": "滿 600 元出示實體卡現折 60 元，限週一到週五",
+      "only": true
+    },
+    {
+      "stores": ["一風堂"],
+      "pay": ["card"],
+      "until": "2026-12-31",
+      "flat": [600, 50],
+      "weekdays": [1, 2, 3, 4, 5],
+      "note": "滿 600 元出示實體卡現折 50 元，限週一到週五",
+      "only": true
+    },
+    {
+      "stores": ["樂麵屋", "凪", "nagi", "屯京", "麵屋武藏"],
+      "pay": ["card"],
+      "until": "2026-12-31",
+      "flat": [500, 50],
+      "weekdays": [1, 2, 3, 4, 5],
+      "note": "滿 500 元出示實體卡現折 50 元，限週一到週五",
+      "only": true
+    },
+    {
+      "cats": ["jpbrand", "jpdrug"],
+      "pay": ["card"],
+      "until": "2026-12-31",
+      "bonus": [
+        [0.04, "jpb"]
+      ],
+      "note": "日系名店 +4%",
+      "only": true
+    },
+    {
+      "cats": ["jphot"],
+      "pay": ["ap"],
+      "if": {
+        "reg": true
+      },
+      "until": "2026-12-31",
+      "base": 0.025,
+      "bonus": [
+        [0.03, "hot"],
+        [0.015, "ap", 100]
+      ],
+      "note": "日幣 2.5%，熱門店 +3%，已登錄 +1.5%",
+      "only": true
+    },
+    {
+      "cats": ["jphot"],
+      "pay": ["ap", "card"],
+      "until": "2026-12-31",
+      "base": 0.025,
+      "bonus": [
+        [0.03, "hot"]
+      ],
+      "note": "日幣 2.5%，熱門店 +3%",
+      "only": true
+    },
+    {
+      "cats": ["jp"],
+      "pay": ["ap"],
+      "if": {
+        "reg": true
+      },
+      "until": "2026-12-31",
+      "base": 0.025,
+      "bonus": [
+        [0.015, "ap", 100]
+      ],
+      "note": "日幣 2.5%，已登錄 +1.5%",
+      "only": true
+    },
+    {
+      "cats": ["jp", "jphot"],
+      "base": 0.025,
+      "note": "日幣 2.5%，登錄後 Apple Pay 可再 +1.5%",
+      "only": true
+    }
+  ],
+  "facts": ["國內 1%、日幣 2.5%，都無上限。", "7-11 用 OPEN錢包綁這張卡 10%（到 12/31）：單筆滿 100 元，每月上限 100 點，約刷 1,000 元。全行每月 48 萬點，用完就沒有。", "Uber Eats、foodpanda 再 3%：每月 10 日 15:00 登錄，限 6,000 名，上限 200 元。", "有整理文章說週六在屈臣氏 10%，沒有在官網核對。", "UNIQLO、GU（限指定門市）、大創、松本清、札幌藥妝、蔦屋等再 +4%，每月上限 500 元。", "日本實體店 Apple Pay 單筆滿 100 元，登錄後 +1.5%，每月上限 600 元。", "日本 7-11、全家、LAWSON、唐吉訶德、BIC CAMERA、友都八喜、高島屋等 11 家再 +3%，活動期間上限 600 元。", "日系餐廳現折約 10%（到 12/31，週一到週五出示實體卡）：勝博殿、定食8、涮乃葉、Mo-Mo-Paradise、千葉火鍋滿 1,000 折 100；一風堂滿 600 折 50。", "新戶日本實體店再 +3%，活動期間上限 600 元。"],
+  "links": [
+    ["官網活動頁", "https://activity.ubot.com.tw/2026JiHoCard/index.htm"],
+    ["日系名店與餐廳活動", "https://activity.ubot.com.tw/2026JiHoCard/domestic.htm"],
+    ["卡片權益說明", "https://card.ubot.com.tw/ecard_source/html/CardDetail/cardDetail202.htm"]
+  ]
+}
