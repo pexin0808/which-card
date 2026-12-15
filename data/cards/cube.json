@@ -139,7 +139,7 @@
       "plan": "樂饗購"
     },
     {
-      "cats": ["travel", "trans", "@abroad"],
+      "cats": ["trans", "@abroad"],
       "notStores": ["台鐵", "臺鐵"],
       "pay": ["ap", "card"],
       "base": {
@@ -151,6 +151,28 @@
         }
       },
       "plan": "趣旅行"
+    },
+    {
+      "cats": ["travel"],
+      "notStores": ["/^(?!.*(中華|長榮|星宇|虎航|國泰|樂桃|阿聯酋|酷航|捷星|日本|ana|全日空|亞洲|聯合|新加坡|越捷|大韓|達美|土耳其|卡達|法國)).+航空/", "華信", "立榮", "/(?<!國)泰航/", "港航", "越航", "菲航", "馬航", "獅航", "韓亞", "香港快運"],
+      "pay": ["ap", "card"],
+      "base": {
+        "by": "level",
+        "values": {
+          "1": 0.02,
+          "2": 0.03,
+          "3": 0.033
+        }
+      },
+      "plan": "趣旅行"
+    },
+    {
+      "cats": ["travel"],
+      "stores": ["/^(?!.*(中華|長榮|星宇|虎航|國泰|樂桃|阿聯酋|酷航|捷星|日本|ana|全日空|亞洲|聯合|新加坡|越捷|大韓|達美|土耳其|卡達|法國)).+航空/", "華信", "立榮", "/(?<!國)泰航/", "港航", "越航", "菲航", "馬航", "獅航", "韓亞", "香港快運"],
+      "both": true,
+      "pay": ["ap", "card"],
+      "base": 0.003,
+      "note": "不在國泰指定航空名單"
     },
     {
       "cats": ["cvs", "pxmart", "hyper", "gas"],
@@ -173,8 +195,9 @@
       "plan": "全支付"
     }
   ],
-  "facts": ["玩數位 3%：蝦皮、momo、PChome、酷澎、Apple 媒體服務、Google Play、Netflix、Disney+、Spotify、ChatGPT、Claude。", "樂饗購 3%：國內餐飲、百貨、外送、麥當勞、康是美、屈臣氏。", "趣旅行 3%：海外實體、訂房、航空、旅行社、高鐵、Uber、國內飯店。", "集精選 2%：7-11、全家、全聯、家樂福、LOPIA、中油、IKEA。台塑家、全支付各 2%。", "每月指定消費以信用額度加 50 萬元為限，超過才剩 0.3%。", "Level 2 的條件各篇文章寫法不同，請在 CUBE App 確認你現在是不是 Level 2。Level 1 是 2%。", "每天能切一次。LINE Pay、街口不算指定通路。", "7-11 用 OPEN錢包 10%（限 CUBE 萬事達卡），單筆滿 300 元，每月上限 80 點。12 月名額已滿。", "慶生月 10%（到 12/31，限當月壽星）：壽司郎、屋馬、茶六、詹記、鼎王、錢櫃、好樂迪、PlayStation、Nintendo 等。", "JCB冬日遊（12/1 到 12/31，限 CUBE JCB 卡）：橘色涮涮屋等 8%，爭鮮、錢都等 5%，壽司郎、摩斯、SOGO 3.5%。", "2027 年 1 月 1 日起，玩數位、趣旅行、集精選、全支付的通路會換。"],
+  "facts": ["玩數位 3%：蝦皮、momo、PChome、酷澎、Apple 媒體服務、Google Play、Netflix、Disney+、Spotify、ChatGPT、Claude。", "樂饗購 3%：國內餐飲、百貨、外送、麥當勞、康是美、屈臣氏。", "趣旅行 3%：海外實體、訂房、航空、旅行社、高鐵、Uber、國內飯店。", "趣旅行的航空公司：華航、長榮、星宇、虎航、國泰航空、樂桃、阿聯酋、酷航、捷星、日航、ANA、亞航、聯合、新航、越捷、大韓、達美、土耳其、卡達、法航，限臨櫃、官網或航空公司 App。華信、立榮不在名單。", "集精選 2%：7-11、全家、全聯、家樂福、LOPIA、中油、IKEA。台塑家、全支付各 2%。", "每月指定消費以信用額度加 50 萬元為限，超過才剩 0.3%。", "Level 2 的條件各篇文章寫法不同，請在 CUBE App 確認你現在是不是 Level 2。Level 1 是 2%。", "每天能切一次。LINE Pay、街口不算指定通路。", "7-11 用 OPEN錢包 10%（限 CUBE 萬事達卡），單筆滿 300 元，每月上限 80 點。12 月名額已滿。", "慶生月 10%（到 12/31，限當月壽星）：壽司郎、屋馬、茶六、詹記、鼎王、錢櫃、好樂迪、PlayStation、Nintendo 等。", "JCB冬日遊（12/1 到 12/31，限 CUBE JCB 卡）：橘色涮涮屋等 8%，爭鮮、錢都等 5%，壽司郎、摩斯、SOGO 3.5%。", "2027 年 1 月 1 日起，玩數位、趣旅行、集精選、全支付的通路會換。"],
   "links": [
-    ["官網回饋規則", "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube"]
+    ["官網回饋規則", "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube"],
+    ["官網方案與指定通路", "https://www.cathay-cube.com.tw/cathaybk/personal/product/credit-card/cards/cube-list"]
   ]
 }

@@ -184,7 +184,7 @@
       "plan": "數趣刷"
     },
     {
-      "cats": ["fxweb", "travel", "@abroad"],
+      "cats": ["fxweb", "@abroad"],
       "pay": ["ap", "card"],
       "base": {
         "by": "level",
@@ -194,6 +194,27 @@
         }
       },
       "plan": "玩旅刷"
+    },
+    {
+      "cats": ["travel"],
+      "notStores": ["/^(?!.*(中華|長榮|星宇|虎航|國泰|華信|立榮|樂桃|阿聯酋|亞洲|酷航|捷星|新加坡|日本|越捷)).+航空/", "ana", "全日空", "大韓", "法航", "/(?<!國)泰航/", "港航", "越航", "菲航", "馬航", "獅航", "韓亞", "香港快運"],
+      "pay": ["ap", "card"],
+      "base": {
+        "by": "level",
+        "values": {
+          "1": 0.013,
+          "2": 0.033
+        }
+      },
+      "plan": "玩旅刷"
+    },
+    {
+      "cats": ["travel"],
+      "stores": ["/^(?!.*(中華|長榮|星宇|虎航|國泰|華信|立榮|樂桃|阿聯酋|亞洲|酷航|捷星|新加坡|日本|越捷)).+航空/", "ana", "全日空", "大韓", "法航", "/(?<!國)泰航/", "港航", "越航", "菲航", "馬航", "獅航", "韓亞", "香港快運"],
+      "both": true,
+      "pay": ["ap", "card"],
+      "base": 0.003,
+      "note": "不在台新指定航空名單"
     },
     {
       "cats": ["shop", "travel"],
@@ -239,7 +260,7 @@
       "plan": "Pay著刷"
     }
   ],
-  "facts": ["在 Richart Life App 切方案，每天一次，當天都用同一個方案。", "Chill刷 10%，餐廳酒吧：海底撈、詹記、萬客什鍋、屋馬、茶六、新村站著吃、燒肉政宗、碳佐麻里、雞湯大叔、貳樓、樂子、臺虎精釀、ABV 等。", "Chill刷 10%，飲料咖啡：50嵐、得正、五桐號、龜記、UG TEA、叮哥茶飲、CAFE!N、%Arabica、COMPOSE COFFEE。", "Chill刷 5%：Netflix、Disney+、饗饗、NAGOMI、World Gym、健身工廠、Anytime Fitness、Nike、Adidas、New Balance、lululemon、樂天 Kobo、讀墨、Pinkoi 等。", "Chill刷收 Apple Pay、實體卡、LINE Pay、台新 Pay。只算獨立店面和品牌官網，開在百貨、商場、飯店裡，或透過外送、網購平台買的只有 0.3%。", "Pay著刷：台新 Pay 3.8%（7-11、全家、新光三越、康是美、IKEA、麥當勞等），LINE Pay 2.3%，領到加碼券再 +1.5%，每月上限 500 點。", "好饗刷 3.3%：全台餐飲、Uber Eats、foodpanda、KTV、售票。連鎖飲料店和速食店不算。", "天天刷 3.3%：藥妝、高鐵、台鐵、叫車、家樂福、中油直營、全國加油站、充電站。", "大筆刷 3.3%：百貨、IKEA、宜得利、UNIQLO、GU、ZARA。數趣刷 3.3%：網購、影音、Steam、Claude、ChatGPT。玩旅刷 3.3%：海外、訂房、航空。", "每期加碼消費以永久額度加 30 萬元為限，超過才剩 0.3%。", "假日刷：國定假日不限通路 2%。每筆無條件捨去。"],
+  "facts": ["在 Richart Life App 切方案，每天一次，當天都用同一個方案。", "Chill刷 10%，餐廳酒吧：海底撈、詹記、萬客什鍋、屋馬、茶六、新村站著吃、燒肉政宗、碳佐麻里、雞湯大叔、貳樓、樂子、臺虎精釀、ABV 等。", "Chill刷 10%，飲料咖啡：50嵐、得正、五桐號、龜記、UG TEA、叮哥茶飲、CAFE!N、%Arabica、COMPOSE COFFEE。", "Chill刷 5%：Netflix、Disney+、饗饗、NAGOMI、World Gym、健身工廠、Anytime Fitness、Nike、Adidas、New Balance、lululemon、樂天 Kobo、讀墨、Pinkoi 等。", "Chill刷收 Apple Pay、實體卡、LINE Pay、台新 Pay。只算獨立店面和品牌官網，開在百貨、商場、飯店裡，或透過外送、網購平台買的只有 0.3%。", "Pay著刷：台新 Pay 3.8%（7-11、全家、新光三越、康是美、IKEA、麥當勞等），LINE Pay 2.3%，領到加碼券再 +1.5%，每月上限 500 點。", "好饗刷 3.3%：全台餐飲、Uber Eats、foodpanda、KTV、售票。連鎖飲料店和速食店不算。", "天天刷 3.3%：藥妝、高鐵、台鐵、叫車、家樂福、中油直營、全國加油站、充電站。", "大筆刷 3.3%：百貨、IKEA、宜得利、UNIQLO、GU、ZARA。數趣刷 3.3%：網購、影音、Steam、Claude、ChatGPT。玩旅刷 3.3%：海外、訂房、航空。", "玩旅刷的航空公司：華航、長榮、星宇、虎航、國泰航空、華信、立榮、樂桃、阿聯酋、亞航、酷航、捷星、新航、日航、越捷，限官網或實體櫃檯。ANA、大韓、聯合、達美等不在名單，台幣結帳只有 0.3%，外幣結帳才算海外消費。", "每期加碼消費以永久額度加 30 萬元為限，超過才剩 0.3%。", "假日刷：國定假日不限通路 2%。每筆無條件捨去。"],
   "links": [
     ["官網方案總覽", "https://mkp.taishinbank.com.tw/s/2025/RichartCard_2025/index.html"],
     ["官網方案與通路", "https://www.taishinbank.com.tw/TSB/personal/credit/intro/overview/future/ab46dfa7-5d88-11f1-b50f-0050568c09e3"],

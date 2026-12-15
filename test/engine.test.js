@@ -27,6 +27,16 @@ test('店名不會比對錯', () => {
   assert.notEqual(E.findCat('guess')?.id, 'jpbrand');
   assert.equal(best('ts', 'Brunch', 1000).plan, '好饗刷', 'Brunch 不是 BRUN不然');
 });
+test('機票依各銀行的航空公司名單計算', () => {
+  const v = (id, q) => best(id, q, 50000, 'card').v;
+  for (const q of ['機票', '中華航空', '長榮航空', '星宇航空', '台灣虎航', '國泰航空', '樂桃航空', '阿聯酋航空', '酷航', '捷星', '日本航空', '亞洲航空', '新加坡航空', '越捷航空']) assert.deepEqual([v('ts', q), v('cube', q)], [1650, 1500], q);
+  for (const q of ['ANA', 'ana 全日空', '全日空', '聯合航空', '大韓航空', '達美航空', '土耳其航空', '卡達航空', '法國航空', '法航']) assert.deepEqual([v('ts', q), v('cube', q)], [150, 1500], q);
+  for (const q of ['華信航空', '立榮航空', '立榮']) assert.deepEqual([v('ts', q), v('cube', q)], [1650, 150], q);
+  for (const q of ['泰國航空', '越南航空', '香港快運']) assert.deepEqual([v('ts', q), v('cube', q)], [150, 150], q);
+  assert.equal(best('ts', 'ANA', 50000, 'card', { cat: cats.find(c => c.id === 'fxweb') }).v, 1650, '外幣結帳算海外消費');
+  assert.equal(E.findCat('達美樂').id, 'fast', '達美樂不是達美航空');
+  for (const q of ['高鐵', 'Uber', '東京', 'Agoda']) assert.equal(best('cube', q, 1000, 'card').v, 30, q);
+});
 test('限時活動到期後不算', () => {
   const late = { date: new Date(2027, 0, 5) };
   assert.equal(best('ts', '海底撈', 2000, 'any', late).v, 66);
