@@ -15,8 +15,10 @@ test('常見消費的回饋', () => {
   assert.equal(best('sport', '巷口餐廳', 5000, 'line').v, 100);
   assert.equal(best('dawho', '巷口餐廳', 16000).v, 560);
   assert.equal(best('dawho', '東京', 16000).v, 720);
-  assert.equal(best('u', '7-11', 500).v, 50);
-  assert.equal(best('u', '7-11', 5000).v, 100, 'OPEN錢包每月上限 100 點');
+  const nov = { date: new Date(2026, 10, 15) };
+  assert.equal(best('u', '7-11', 500, 'any', nov).v, 50);
+  assert.equal(best('u', '7-11', 5000, 'any', nov).v, 100, 'OPEN錢包每月上限 100 點');
+  assert.equal(best('u', '7-11', 500).v, 0, '12 月名額已滿');
   assert.equal(best('cube', '蝦皮', 1000).plan, '玩數位');
   assert.equal(best('aov', 'Uber Eats', 500).v, 50);
 });
@@ -83,4 +85,22 @@ test('自己選付款方式：這類平常不能用的要能分辨', () => {
   assert.equal(E.payOk(E.other, 'ap'), true);
   assert.equal(best('sport', 'chatgpt', 600).v, 12, '幫我選只比較刷卡');
   assert.equal(best('sport', 'app store', 600).v, 30, 'App 內訂閱算 App Store');
+});
+test('CUBE 2027 年 1 月換通路', () => {
+  const jan = { date: new Date(2027, 0, 5) }, jul = { date: new Date(2027, 6, 5) };
+  assert.equal(best('cube', '7-11', 1000).plan, '集精選');
+  assert.deepEqual([best('cube', '7-11', 1000, 'any', jan).v, best('cube', '7-11', 1000, 'any', jan).plan], [20, '台塑家']);
+  assert.equal(best('cube', '全聯', 1000).plan, '集精選');
+  assert.equal(best('cube', '全聯', 1000, 'any', jan).plan, '全支付');
+  assert.equal(best('cube', '全聯', 1000, 'px', jan).v, 20);
+  assert.equal(best('cube', '全聯', 1000, 'ap', jan).v, 0, '2027 年起全聯直接刷 Apple Pay 沒有 2%');
+  assert.equal(best('cube', '大全聯', 1000, 'ap').v, 0, '大全聯要用全支付付款');
+  assert.equal(best('cube', '大全聯', 1000).v, 20);
+  for (const q of ['淘寶', 'Airbnb', 'iRent', 'IKEA', '家樂福']) assert.equal(best('cube', q, 1000, 'card', jan).v, 3, q);
+  for (const q of ['momo', '高鐵', '長榮航空']) assert.equal(best('cube', q, 1000, 'card', jan).v, 30, q);
+  assert.equal(best('cube', 'momo', 1000, 'card', jul).v, 3, '6/30 之後的規則還沒公告');
+});
+test('不在台新名單的店只有一般回饋', () => {
+  for (const q of ['美麗華', '環球購物中心', '星聚點', 'iRent', '和運', '格上']) assert.equal(best('ts', q, 1000, 'card').v, 3, q);
+  for (const q of ['新光三越', 'SOGO', '錢櫃', 'yoxi', 'NET']) assert.equal(best('ts', q, 1000, 'card').v, 33, q);
 });

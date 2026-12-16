@@ -67,7 +67,7 @@
 | `cats` | 適用類別，代號在 `data/categories.json`。`@domestic` 是一般國內類別，`@abroad` 是國外實體店 |
 | `stores` | 適用店名，有包含就算，英文用小寫。和 `cats` 符合其中一個就行；要兩個都符合就加 `"both": true` |
 | `notCats`、`notStores` | 排除的類別、店名 |
-| `pay` | 限付款方式：`ap` Apple Pay、`card` 實體卡或輸卡號、`line` LINE Pay、`jk` 街口、`tp` 台新 Pay、`ic` icash Pay、`op` OPEN錢包。後三種沒寫就不算 |
+| `pay` | 限付款方式：`ap` Apple Pay、`card` 實體卡或輸卡號、`line` LINE Pay、`jk` 街口、`tp` 台新 Pay、`ic` icash Pay、`op` OPEN錢包、`px` 全支付。後四種沒寫就不算 |
 | `base` | 這條規則的基本回饋率，沒寫就用卡片的 `base` |
 | `bonus` | `[加碼率, 上限名稱, 單筆最低金額]`，最低金額可以不寫 |
 | `until`、`from` | 到哪天為止、從哪天開始，過期自動不算 |

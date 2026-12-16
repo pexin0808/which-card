@@ -14,7 +14,7 @@
       "period": "month",
       "base": 0,
       "until": "2026-12-31",
-      "detail": "單筆滿 100 元。聯邦的卡共用，全行額度用完會提早結束。"
+      "detail": "單筆滿 100 元。聯邦的卡共用，全行額度用完會提早結束。12 月名額已滿。"
     },
     "c2": {
       "base": 0.01,
@@ -34,10 +34,11 @@
       ],
       "note": "OPEN錢包綁聯邦卡 10%",
       "only": true,
-      "until": "2026-12-31"
+      "until": "2026-12-31",
+      "soldOut": ["2026-12"]
     },
     {
-      "stores": ["/momo(?!paradise)/", "pchome", "淘寶", "蝦皮", "shopee", "酷澎", "coupang", "拓元", "kktix", "netflix", "disney", "catchplay", "spotify", "linetv", "kktv", "kkbox", "愛爾達", "steam", "playstation", "psn", "nintendo", "任天堂", "switch", "garena", "mycard"],
+      "stores": ["/momo(?!paradise)/", "pchome", "淘寶", "蝦皮", "shopee", "酷澎", "coupang", "拓元", "kktix", "netflix", "disney", "catchplay", "spotify", "linetv", "kktv", "kkbox", "愛爾達", "steam", "playstation", "psn", "nintendo", "任天堂", "switch", "garena", "mycard", "blizzard", "暴雪"],
       "bonus": [
         [0.03, "c2"]
       ],
@@ -49,9 +50,20 @@
       "base": 0.025,
       "note": "國外 2.5%",
       "only": true
+    },
+    {
+      "cats": ["ins"],
+      "note": "保費 1%",
+      "only": true
+    },
+    {
+      "cats": ["fast"],
+      "base": 0,
+      "note": "小額支付平台的店不給回饋",
+      "only": true
     }
   ],
-  "facts": ["指定通路 4%：momo、PChome、蝦皮、淘寶、酷澎、拓元、KKTIX、Netflix、Disney+、Spotify、KKBOX、Steam、PlayStation、Nintendo 等。", "加碼每月上限 300 元，約刷 10,000 元。YouTube、App Store、Google Play 不在名單。", "7-11 用 OPEN錢包綁卡 10%，單筆滿 100 元，每月上限 100 點，到 12/31。聯邦的卡共用同一個上限。", "萊爾富最高現折 10%；美廉社、小北百貨最高 8%，每月上限 150 元。都到 12/31。", "Uber Eats、foodpanda 登錄後 3%，每月上限 200 元。", "國內 1%、國外 2.5%、保費 1%，都無上限。"],
+  "facts": ["指定通路 4%：momo、PChome、蝦皮、淘寶、酷澎、拓元、KKTIX、Netflix、Disney+、Spotify、KKBOX、Steam、PlayStation、Nintendo 等。", "加碼每月上限 300 元，約刷 10,000 元。YouTube、App Store、Google Play 不在名單。", "7-11 用 OPEN錢包綁卡 10%，單筆滿 100 元，每月上限 100 點，到 12/31。聯邦的卡共用同一個上限，12 月名額已滿。", "萊爾富最高現折 10%。小北百貨 8%、美廉社 5%：每月 20 日 11:00 登錄，限 5,000 名，合計每月上限 150 元。都到 12/31。", "Uber Eats、foodpanda 登錄後 3%，每月上限 200 元。", "國內 1%、國外 2.5%、保費 1%，都無上限。"],
   "links": [
     ["官網", "https://activity.ubot.com.tw/LINEBankCard/index.htm"]
   ]

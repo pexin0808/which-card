@@ -2,7 +2,7 @@
 const test = require('node:test'), assert = require('node:assert');
 const { load } = require('../build.js');
 const { cards, cats, site } = load();
-const PAYS = ['ap', 'card', 'line', 'jk', 'tp', 'ic', 'op'], PERIODS = ['month', 'bill', 'quarter', 'once', 'unknown'], DATE = /^\d{4}-\d{2}-\d{2}$/;
+const PAYS = ['ap', 'card', 'line', 'jk', 'tp', 'ic', 'op', 'px'], PERIODS = ['month', 'bill', 'quarter', 'once', 'unknown'], DATE = /^\d{4}-\d{2}-\d{2}$/;
 const CARD = ['id', 'bank', 'name', 'alias', 'head', 'till', 'need', 'but', 'base', 'floor', 'options', 'caps', 'unlimited', 'rules', 'facts', 'links', 'file'];
 const RULE = ['cats', 'notCats', 'stores', 'notStores', 'both', 'pay', 'if', 'from', 'until', 'soldOut', 'evenDay', 'weekdays', 'noMall', 'base', 'bonus', 'flat', 'max', 'plan', 'note', 'payNote', 'only'];
 const catIds = new Set([...cats.map(c => c.id), ...cats.map(c => '@' + c.group)]);

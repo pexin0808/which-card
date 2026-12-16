@@ -1,6 +1,6 @@
 // 回饋計算引擎。只讀 data/ 裡的資料，不寫死任何一張卡。
 // 名詞：offer＝某張卡在某種付款方式下的一種回饋（基本 base＋有上限的加碼 bonus）。
-const SPECIAL_PAYS = ['tp', 'ic', 'op'];
+const SPECIAL_PAYS = ['tp', 'ic', 'op', 'px'];
 const norm = s => String(s || '').toLowerCase().replace(/[\s_\-]/g, '');
 const pad = n => String(n).padStart(2, '0');
 const isoDay = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;

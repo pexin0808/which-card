@@ -2,9 +2,9 @@
   "id": "u",
   "bank": "聯邦",
   "name": "吉鶴卡",
-  "head": "日系名店 5%，7-11 綁 OPEN錢包 10%",
+  "head": "日系名店 5%，日幣 2.5%",
   "till": "2026/12/31",
-  "need": "名店加碼請刷實體卡",
+  "need": "名店加碼刷實體卡或感應，LINE Pay、街口不算",
   "base": 0.01,
   "options": [
     {
@@ -22,7 +22,7 @@
       "period": "month",
       "base": 0.01,
       "until": "2026-12-31",
-      "detail": "刷實體卡。"
+      "detail": "刷實體卡或感應都算，LINE Pay、街口不算。"
     },
     "@ubot-op": {
       "name": "7-11 OPEN錢包",
@@ -31,7 +31,7 @@
       "period": "month",
       "base": 0,
       "until": "2026-12-31",
-      "detail": "單筆滿 100 元。聯邦的卡共用，全行額度用完會提早結束。"
+      "detail": "單筆滿 100 元。聯邦的卡共用，全行額度用完會提早結束。12 月名額已滿。"
     },
     "ap": {
       "name": "日本實體店 Apple Pay（要登錄）",
@@ -64,7 +64,8 @@
       ],
       "note": "OPENPOINT App 的 OPEN錢包綁這張卡",
       "payNote": "單筆滿 100 元",
-      "only": true
+      "only": true,
+      "soldOut": ["2026-12"]
     },
     {
       "cats": ["cvs", "pxmart", "easy", "tax", "ins", "tel", "costco"],
@@ -82,12 +83,21 @@
       "only": true
     },
     {
-      "stores": ["定食8", "天吉屋", "吉天", "yayoi", "彌生軒", "勝博殿", "美登利", "欣葉", "涮乃葉", "涮之華", "momoparadise", "千葉火鍋", "嵐山", "bellini", "molino", "金子半之助"],
+      "stores": ["定食8", "天吉屋", "吉天", "yayoi", "彌生軒", "勝博殿", "美登利", "欣葉", "涮乃葉", "涮之華", "momoparadise", "千葉火鍋", "嵐山", "bellini", "molino"],
       "pay": ["card"],
       "until": "2026-12-31",
       "flat": [1000, 100],
       "weekdays": [1, 2, 3, 4, 5],
       "note": "滿 1,000 元出示實體卡現折 100 元，限週一到週五",
+      "only": true
+    },
+    {
+      "stores": ["金子半之助"],
+      "pay": ["card"],
+      "until": "2026-12-31",
+      "flat": [1000, 100],
+      "weekdays": [1, 2, 3, 4],
+      "note": "滿 1,000 元出示實體卡現折 100 元，限週一到週四",
       "only": true
     },
     {
@@ -128,7 +138,8 @@
     },
     {
       "cats": ["jpbrand", "jpdrug"],
-      "pay": ["card"],
+      "stores": ["global work", "niko and", "lowrys farm", "lakole", "studio clip", "repipi", "/^hare/", "/^heather/", "pageboy", "rageblue", "lepsim", "jeanasis"],
+      "pay": ["card", "ap"],
       "until": "2026-12-31",
       "bonus": [
         [0.04, "jpb"]
@@ -183,10 +194,12 @@
       "only": true
     }
   ],
-  "facts": ["國內 1%、日幣 2.5%，都無上限。", "7-11 用 OPEN錢包綁這張卡 10%（到 12/31）：單筆滿 100 元，每月上限 100 點，約刷 1,000 元。全行每月 48 萬點，用完就沒有。", "Uber Eats、foodpanda 再 3%：每月 10 日 15:00 登錄，限 6,000 名，上限 200 元。", "有整理文章說週六在屈臣氏 10%，沒有在官網核對。", "UNIQLO、GU（限指定門市）、大創、松本清、札幌藥妝、蔦屋等再 +4%，每月上限 500 元。", "日本實體店 Apple Pay 單筆滿 100 元，登錄後 +1.5%，每月上限 600 元。", "日本 7-11、全家、LAWSON、唐吉訶德、BIC CAMERA、友都八喜、高島屋等 11 家再 +3%，活動期間上限 600 元。", "日系餐廳現折約 10%（到 12/31，週一到週五出示實體卡）：勝博殿、定食8、涮乃葉、Mo-Mo-Paradise、千葉火鍋滿 1,000 折 100；一風堂滿 600 折 50。", "新戶日本實體店再 +3%，活動期間上限 600 元。"],
+  "facts": ["國內 1%、日幣 2.5%，都無上限。", "7-11 用 OPEN錢包綁這張卡 10%（到 12/31）：單筆滿 100 元，每月上限 100 點，全行每月 48 萬點。12 月名額已滿。", "Uber Eats、foodpanda 再 3%：每月 10 日 15:00 登錄，限 6,000 名，上限 200 元。", "屈臣氏單筆滿 888 元：週六 10%，其他日子 5%（到 12/31）。每月 5 日 14:00 登錄，限 6,000 名，每月上限 120 元。這裡沒有算。", "康是美門市週三單筆滿 988 元送 100 元折價券，每張卡每個週三最多 200 元（到 12/31）。這裡沒有算。", "5 週年加碼 2%（到 2027/3/31）：當月國內刷滿 20,000 元，而且當月有登錄，每月上限 600 元。每月 15 日 10:00 登錄，限 20,000 名。這裡沒有算。", "小北百貨 8%、美廉社 5%（到 12/31）：每月 20 日 11:00 登錄，限 5,000 名，合計每月上限 150 元。這裡沒有算。", "日系名店 +4%，每月上限 500 元：UNIQLO 和 GU（限指定門市和網路商店）、大創、Standard Products、THREEPPY、松本清、札幌藥妝、三友、日藥本舖、蔦屋、思夢樂、GLOBAL WORK、niko and … 等。大創的店中店和網購、日藥本舖百貨店不算。", "日本實體店用 Apple Pay、Google Pay 單筆滿 100 元，登錄後 +1.5%，每月上限 600 元。前一個月帳單滿 30,000 元再 +1%，每月上限 200 元。", "日本交通卡 Suica、PASMO、ICOCA 儲值 1.5%：每月 15 日 10:00 登錄，限 10,000 名。", "日本、韓國、泰國、美國、加拿大、墨西哥實體店，當月刷滿 15,000 元後，超過的部分 +3%，每月上限 1,000 元，要登錄而且限量。這裡沒有算。", "日本 7-11、全家、LAWSON、唐吉訶德、BIC CAMERA、友都八喜、高島屋等 11 家再 +3%，活動期間上限 600 元。", "日系餐廳現折約 10%（到 12/31，週一到週五出示實體卡）：勝博殿、定食8、涮乃葉、Mo-Mo-Paradise、千葉火鍋滿 1,000 折 100；一風堂滿 600 折 50。金子半之助只到週四。", "新戶日本實體店再 +3%，活動期間上限 600 元。"],
   "links": [
     ["官網活動頁", "https://activity.ubot.com.tw/2026JiHoCard/index.htm"],
     ["日系名店與餐廳活動", "https://activity.ubot.com.tw/2026JiHoCard/domestic.htm"],
-    ["卡片權益說明", "https://card.ubot.com.tw/ecard_source/html/CardDetail/cardDetail202.htm"]
+    ["卡片權益說明", "https://card.ubot.com.tw/ecard_source/html/CardDetail/cardDetail202.htm"],
+    ["藥妝活動", "https://activity.ubot.com.tw/aws_act/2026/202607drugstore/index.htm?p=cosmed"],
+    ["5 週年活動", "https://activity.ubot.com.tw/aws_act/2026/JiHoCard_Anniversary/index.htm"]
   ]
 }

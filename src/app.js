@@ -1,7 +1,7 @@
 // 畫面。資料在 DATA（data/ 的內容），計算在 engine.js，這裡只負責顯示和記住使用者的設定。
 const $ = i => document.getElementById(i), esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const n = v => Math.round(v).toLocaleString(), pc = p => p.toFixed(1).replace('.0', '') + '%', num = v => Math.max(0, parseInt(String(v).replace(/[^\d]/g, ''), 10) || 0);
-const PAY = { ap: 'Apple Pay', card: '實體卡或輸卡號', line: 'LINE Pay', jk: '街口支付', tp: '台新 Pay', ic: 'icash Pay', op: 'OPEN錢包' };
+const PAY = { ap: 'Apple Pay', card: '實體卡或輸卡號', line: 'LINE Pay', jk: '街口支付', tp: '台新 Pay', ic: 'icash Pay', op: 'OPEN錢包', px: '全支付' };
 const PERIOD = [['month', '每月 1 日重算'], ['bill', '每期帳單重算'], ['quarter', '每季重算'], ['once', '整個活動只有一次'], ['unknown', '官網沒寫多久重算']];
 const { cards, cats, site } = DATA, E = createEngine(cards, cats), ALL = E.byId, now = new Date(), today = isoDay(now);
 for (const c of cards) { // 沒有畫圖案的新卡，用名稱算出一個固定底色
@@ -188,7 +188,7 @@ function drawCompare() {
 // ---- 固定內容、事件、換頁
 $('cat').innerHTML = cats.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
 $('chips').innerHTML = site.chips.map(x => `<button type="button">${x}</button>`).join('');
-$('pay').innerHTML = [['any', '幫我選付款方式'], ['ap', 'Apple Pay'], ['card', '實體卡'], ['line', 'LINE Pay'], ['jk', '街口'], ['tp', '台新 Pay'], ['op', 'OPEN錢包'], ['ic', 'icash Pay']].map(([k, t]) => `<button type="button" data-p="${k}" aria-pressed="${k === 'any'}">${t}</button>`).join('');
+$('pay').innerHTML = [['any', '幫我選付款方式'], ['ap', 'Apple Pay'], ['card', '實體卡'], ['line', 'LINE Pay'], ['jk', '街口'], ['tp', '台新 Pay'], ['op', 'OPEN錢包'], ['ic', 'icash Pay'], ['px', '全支付']].map(([k, t]) => `<button type="button" data-p="${k}" aria-pressed="${k === 'any'}">${t}</button>`).join('');
 $('nl').innerHTML = site.news.map(([d, x]) => `<div><dt>${d.replace(/-/g, '/')}</dt><dd>${esc(x)}</dd></div>`).join('');
 $('chg').innerHTML = site.changes.map(x => `<li>${esc(x)}</li>`).join('');
 $('ck').textContent = `規則查證日 ${site.checked.replace(/-/g, '/')}，收錄 ${cards.length} 張卡。`;
