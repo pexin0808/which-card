@@ -26,7 +26,7 @@
       "only": true
     },
     {
-      "stores": ["netflix", "disney", "youtube", "spotify", "ebay"],
+      "stores": ["netflix", "disney", "youtube", "spotify", "ebay", "asos", "farfetch", "gmarket"],
       "bonus": [
         [0.02, "c1"]
       ],

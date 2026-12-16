@@ -104,3 +104,20 @@ test('不在台新名單的店只有一般回饋', () => {
   for (const q of ['美麗華', '環球購物中心', '星聚點', 'iRent', '和運', '格上']) assert.equal(best('ts', q, 1000, 'card').v, 3, q);
   for (const q of ['新光三越', 'SOGO', '錢櫃', 'yoxi', 'NET']) assert.equal(best('ts', q, 1000, 'card').v, 33, q);
 });
+test('百貨、旅行社、小吃連鎖依各銀行名單計算', () => {
+  for (const q of ['遠東巨城', '南紡購物中心', '中友百貨', '華泰名品城']) assert.deepEqual([best('cube', q, 1000, 'card').v, best('ts', q, 1000, 'card').v], [30, 33], q);
+  for (const q of ['台茂購物中心', '大江國際購物中心', '大江', 'CITYLINK', '秀泰生活', '大葉高島屋', '太平洋百貨']) assert.deepEqual([best('cube', q, 1000, 'card').v, best('ts', q, 1000, 'card').v], [30, 3], q);
+  for (const q of ['易遊網', '東南旅遊', '五福旅遊', '山富旅遊']) assert.deepEqual([best('cube', q, 1000, 'card').v, best('ts', q, 1000, 'card').v], [30, 33], q);
+  for (const q of ['喜鴻假期', 'Hotels.com']) assert.deepEqual([best('cube', q, 1000, 'card').v, best('ts', q, 1000, 'card').v], [3, 33], q);
+  for (const q of ['拉亞漢堡', 'SUBWAY', '黑沃咖啡']) assert.deepEqual([best('cube', q, 1000, 'card').v, best('sport', q, 1000).v, best('dawho', q, 1000).v], [30, 0, 0], q);
+  for (const q of ['LINE GO', '大買家', '佑全']) assert.deepEqual([best('ts', q, 1000, 'card').v, best('cube', q, 1000, 'card').v], [33, 3], q);
+  for (const q of ['U-POWER', 'EVOASIS', '車麻吉']) assert.equal(best('cube', q, 1000, 'card').v, 20, q);
+  assert.equal(best('sp55688', '麥當勞', 1000).v, 0, '小額支付平台不算一般消費');
+  assert.equal(E.findCat('NET').id, 'other', 'NET 不是 Netflix');
+});
+test('國外的店不會算成台灣的店，歐洲實體店依各卡規定', () => {
+  for (const q of ['日本UNIQLO', '日本松本清', '大國藥妝', '日本無印良品']) { assert.equal(E.findCat(q).id, 'jp', q); assert.equal(best('kuma', q, 1000, 'card').v, 85, q); }
+  for (const [q, id] of [['日本全家', 'jphot'], ['日本環球影城', 'jphot'], ['日本航空', 'travel'], ['大葉高島屋', 'dept'], ['台灣唐吉訶德', 'hyper'], ['法國航空', 'travel'], ['法國', 'abroad'], ['德國', 'abroad']]) assert.equal(E.findCat(q).id, id, q);
+  for (const id of ['j', 'u', 'linebank']) for (const q of ['歐洲', '法國', '德國']) assert.equal(best(id, q, 1000, 'card').v, 0, id + ' ' + q);
+  for (const id of ['aov', 'eco']) assert.deepEqual([best(id, '香港', 1000, 'card').v, best(id, '美國', 1000, 'card').v], [10, 50], id);
+});

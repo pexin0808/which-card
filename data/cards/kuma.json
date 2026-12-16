@@ -17,8 +17,19 @@
   },
   "rules": [
     {
+      "cats": ["jp"],
+      "stores": ["松本清", "大國", "無印", "uniqlo", "優衣庫", "gu", "/^日本松屋$/", "一蘭", "壽司郎", "藏壽司", "牛角", "鳥貴族", "敘敘苑", "lalaport", "三井", "montbell", "jr", "哈利波特"],
+      "both": true,
+      "base": 0.025,
+      "bonus": [
+        [0.06, "c1"]
+      ],
+      "note": "日本指定商店 +6%",
+      "only": true
+    },
+    {
       "cats": ["jphot"],
-      "notStores": ["711", "全家", "familymart", "lawson", "羅森", "高島屋", "永旺", "aeon"],
+      "notStores": ["711", "全家", "familymart", "lawson", "羅森", "高島屋", "永旺", "aeon", "三越"],
       "base": 0.025,
       "bonus": [
         [0.06, "c1"]

@@ -17,6 +17,12 @@
   },
   "rules": [
     {
+      "cats": ["fast"],
+      "base": 0,
+      "note": "小額支付平台的店不算一般消費",
+      "only": true
+    },
+    {
       "cats": ["gas"],
       "notStores": ["台塑", "福懋", "速邁樂"],
       "bonus": [
@@ -45,7 +51,7 @@
       "only": true
     }
   ],
-  "facts": ["台鐵、高鐵、中油、全國、台亞加油站、充電站、國內餐廳、foodpanda 4%。加碼每月上限 200 點，約刷 6,666 元。餐廳用第三方支付，或開在百貨、商場、飯店裡的不算。", "用 55688 App 綁卡付車資 8%，加碼每月上限 200 點。要在 App 裡設定永豐卡，手動輸入卡號的不算。", "其他消費 1%，給 T Points，180 天內要用。"],
+  "facts": ["台鐵、高鐵、中油、全國、台亞加油站、充電站、國內餐廳、foodpanda 4%。加碼每月上限 200 點，約刷 6,666 元。餐廳用第三方支付，或開在百貨、商場、飯店裡的不算。", "用 55688 App 綁卡付車資 8%，加碼每月上限 200 點。要在 App 裡設定永豐卡，手動輸入卡號的不算。", "其他消費 1%，給 T Points，180 天內要用。", "超商、全聯、連鎖速食和手搖等小額支付平台的店沒有回饋。"],
   "links": [
     ["官網", "https://bank.sinopac.com/sinopacBT/personal/credit-card/introduction/co-brand/taxicard.html"],
     ["整理文章", "https://creditcards.com.tw/creditcard/2026-recommended-credit-card/"]

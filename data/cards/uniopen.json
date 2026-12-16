@@ -49,7 +49,7 @@
       "only": true
     },
     {
-      "stores": ["博客來", "yahoo", "21風味館", "misterdonut", "coldstone", "聖娜", "mia", "聖德科斯", "foodomo", "黑貓"],
+      "stores": ["博客來", "yahoo", "21風味館", "misterdonut", "coldstone", "聖娜", "mia", "聖德科斯", "foodomo", "黑貓", "夢時代", "dream plaza", "mia c'bon", "being spa", "unikcy", "duskin"],
       "bonus": [
         [0.02, "c1"]
       ],
