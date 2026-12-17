@@ -121,3 +121,27 @@ test('國外的店不會算成台灣的店，歐洲實體店依各卡規定', ()
   for (const id of ['j', 'u', 'linebank']) for (const q of ['歐洲', '法國', '德國']) assert.equal(best(id, q, 1000, 'card').v, 0, id + ' ' + q);
   for (const id of ['aov', 'eco']) assert.deepEqual([best(id, '香港', 1000, 'card').v, best(id, '美國', 1000, 'card').v], [10, 50], id);
 });
+
+test('吉鶴日本超商：Apple Pay 的登錄和帳單滿額加碼', () => {
+  const u = o => ({ opts: { u: o } });
+  assert.equal(best('u', '日本超商', 2000, 'card').v, 110, '實體卡：日幣 2.5% + 熱門店 3%');
+  assert.equal(best('u', '日本超商', 2000, 'any', u({ reg: true })).v, 140);
+  assert.equal(best('u', '日本超商', 2000, 'any', u({ bill: true })).v, 130, '帳單滿 3 萬的 1% 不用登錄');
+  assert.equal(best('u', '日本超商', 2000, 'any', u({ reg: true, bill: true })).v, 160);
+  assert.equal(best('u', '日本超商', 2000, 'card', u({ reg: true, bill: true })).v, 110, '刷實體卡沒有行動支付加碼');
+});
+
+test('永豐幣倍卡和聯邦 M 卡', () => {
+  assert.equal(best('dual', '東京', 10000).v, 600, '國外 2% + 精選通路 4%');
+  assert.equal(best('dual', '東京', 10000, 'any', { opts: { dual: { task: false } } }).v, 200);
+  assert.equal(best('dual', '東京', 10000, 'ap', { opts: { dual: { newap: true } } }).v, 800);
+  assert.equal(best('dual', '日本超商', 1000).v, 0, '官網排除連鎖超商，先算 0');
+  assert.equal(best('dual', '巷口麵店', 1000).v, 10);
+  assert.equal(best('dual', '全聯', 1000).v, 0);
+  assert.equal(best('ubotm', '台鐵', 1000).v, 60);
+  assert.equal(best('ubotm', '台鐵', 10000).v, 400, '6% 每月上限 300 元，之後 1%');
+  assert.equal(best('ubotm', '高鐵', 1000).v, 10, '高鐵不在 6% 名單');
+  assert.equal(best('ubotm', 'uber eats', 1000).v, 10);
+  assert.equal(best('ubotm', '東京', 1000).v, 30);
+  assert.equal(best('ubotm', '巷口麵店', 1000, 'any', { opts: { ubotm: { ebill: false } } }).v, 5);
+});

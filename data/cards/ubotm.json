@@ -1,0 +1,90 @@
+{
+  "id": "ubotm",
+  "bank": "聯邦",
+  "name": "M卡（幸福M卡）",
+  "head": "交通旅遊 6%（每月上限 300 元），國外實體 3%",
+  "till": "2026/12/31",
+  "need": "電子帳單（沒有的話國內 0.5%、國外 1.5%）",
+  "base": 0.01,
+  "options": [
+    {
+      "key": "ebill",
+      "label": "已申辦電子帳單（Email、簡訊或 LINE 帳單）",
+      "type": "bool",
+      "default": true
+    }
+  ],
+  "caps": {
+    "go": {
+      "name": "指定交通、旅遊",
+      "rate": 0.05,
+      "amount": 300,
+      "period": "month",
+      "base": 0.01,
+      "until": "2026-12-31",
+      "detail": "台鐵、指定客運和計程車、租車、航空、訂房網、旅遊平台、指定旅行社共用。高鐵不算。"
+    }
+  },
+  "unlimited": "國內 1%、國外實體 3%、國外網購 1.5%：沒有上限。",
+  "rules": [
+    {
+      "cats": ["cvs", "pxmart", "easy", "tax", "tel", "costco"],
+      "base": 0,
+      "note": "規定未查到，先算 0",
+      "only": true
+    },
+    {
+      "cats": ["@abroad"],
+      "if": {
+        "ebill": false
+      },
+      "base": 0.015,
+      "note": "沒有電子帳單，國外只有 1.5%",
+      "only": true
+    },
+    {
+      "if": {
+        "ebill": false
+      },
+      "base": 0.005,
+      "note": "沒有電子帳單，國內只有 0.5%",
+      "only": true
+    },
+    {
+      "cats": ["ins"],
+      "base": 0.012,
+      "note": "保費 1.2%，和保費分期擇一",
+      "only": true
+    },
+    {
+      "cats": ["travel"],
+      "stores": ["台鐵", "臺鐵", "國光客運", "統聯", "和欣", "葛瑪蘭", "uber", "line go", "linego", "yoxi", "大車隊", "大都會", "和運", "格上", "聯邦租車", "klook", "kkday", "funnow", "萬達通", "eztravel", "易遊網", "asiayo", "山富", "五福旅遊", "東南旅遊", "鳳凰旅遊", "康福"],
+      "notStores": ["uber eats", "ubereats", "高鐵"],
+      "pay": ["card"],
+      "until": "2026-12-31",
+      "bonus": [
+        [0.05, "go"]
+      ],
+      "note": "指定交通旅遊 6%（行動支付算不算，官網沒寫）",
+      "only": true
+    },
+    {
+      "cats": ["@abroad"],
+      "base": 0.03,
+      "note": "國外實體 3%",
+      "only": true
+    },
+    {
+      "cats": ["fxweb"],
+      "base": 0.015,
+      "note": "國外網購 1.5%",
+      "only": true
+    }
+  ],
+  "facts": ["2025 年改版後官網卡名是「聯邦M卡」，Mastercard。", "有電子帳單：國內 1%、國外實體 3%、國外網購 1.5%，都沒有上限。沒有電子帳單：國內 0.5%、國外 1.5%。", "指定交通旅遊 6%（到 2026/12/31），每月上限 300 元，刷 5,000 元拿滿，不用登錄：台鐵；國光、統聯、和欣、葛瑪蘭客運；Uber、LINE GO、yoxi、台灣大車隊、大都會計程車；聯邦、和運、格上租車；國內外航空；Booking、Agoda、Hotels.com、Expedia、Trip.com、AsiaYo、ezTravel、Airbnb、國內飯店；Klook、KKday、FunNow、萬達通；東南、山富、五福、雄獅、鳳凰、可樂旅遊。", "高鐵、Uber Eats 不算 6%。用 Apple Pay、LINE Pay 算不算，官網沒寫，這裡只算刷卡。", "國內保費 1.2%，整個活動上限 1 萬元，和保費 0 利率分期擇一。", "同月在三種以上交通旅遊場景刷滿 5,000 元送 250 元（到 12/31），每月限量 1,000 份，活動期間最多 2 份。這裡沒有算。", "日本、韓國、泰國、美國、加拿大、墨西哥實體店，當月刷滿 15,000 元後超過的部分 +3%，每月上限 1,000 元，要登錄而且限量。這裡沒有算。", "Mastercard Travel Rewards（到 12/31）：日本唐吉訶德、松本清、三越伊勢丹，韓國 OLIVE YOUNG、新羅免稅店等指定店單筆滿額回饋約 10%，要先到 MTR 網站啟用。這裡沒有算。", "歐洲部分國家的實體店可能不算，官網前後寫法不一致。", "年費 1,000 元，首年免，電子帳單或年刷 6 萬元或 6 次免年費。2027 年的回饋官網還沒公告。"],
+  "links": [
+    ["官網活動頁", "https://activity.ubot.com.tw/2026Mcard/index.htm"],
+    ["海外指定國家加碼", "https://activity.ubot.com.tw/aws_act/2026/20260607overseas/index.htm"],
+    ["一般消費定義", "https://card.ubot.com.tw/AnnounceDescription/nofeedback"]
+  ]
+}
