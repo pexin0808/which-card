@@ -4,7 +4,7 @@
   "tips":[["cube","CUBE 的餐飲不含餐券。週四單筆滿 2,000 元另有下次可用的 5% 券，最高 100 點，商場內餐廳可能不算。"]]},
  {"id":"fast","name":"速食、手搖、咖啡連鎖","group":"special","pays":["ap","card","line","jk","tp"],
   "words":["麥當勞","肯德基","摩斯","漢堡王","星巴克","路易莎","50嵐","手搖","飲料","可不可","速食","達美樂","必勝客","得正","五桐號","龜記","ug tea","叮哥","cafe!n","arabica","compose coffee","麻古","cama","拉亞","黑沃","subway"],
-  "tips":[[null,"這類店常走「小額支付平台」請款，很多卡不給回饋，永豐和富邦 J 這裡算 0。"],["ts","麥當勞用台新 Pay 並切「Pay著刷」是 3.8%。"]]},
+  "tips":[[null,"這類店常走「小額支付平台」請款，很多卡不給回饋，永豐、富邦 J 和玉山 Unicard 這裡算 0，用 LINE Pay 付也一樣。"],["ts","麥當勞用台新 Pay 並切「Pay著刷」是 3.8%。"]]},
  {"id":"delivery","name":"外送","group":"domestic","pays":["ap","card","line","jk","tp"],
   "words":["foodpanda","熊貓","ubereats","uber eats","外送"],
   "tips":[["sport","要在 App 結帳時選 Apple Pay，SPORT 才有加碼，直接存卡號沒有。"],["u","吉鶴登錄後外送另有 3%，每月 10 日 15:00 開放，限 6,000 名，上限 200 元，這裡沒有算。"]]},

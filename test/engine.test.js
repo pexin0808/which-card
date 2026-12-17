@@ -145,3 +145,9 @@ test('永豐幣倍卡和聯邦 M 卡', () => {
   assert.equal(best('ubotm', '東京', 1000).v, 30);
   assert.equal(best('ubotm', '巷口麵店', 1000, 'any', { opts: { ubotm: { ebill: false } } }).v, 5);
 });
+
+test('玉山 Unicard 在小額支付平台的店沒有回饋', () => {
+  assert.equal(best('unicard', '麥當勞', 1000).v, 0);
+  assert.equal(best('unicard', '麥當勞', 1000, 'line').v, 0, '用 LINE Pay 也不算');
+  assert.equal(best('unicard', '巷口麵店', 1000, 'line').v, 35, '一般店家用 LINE Pay 3.5%');
+});
