@@ -175,3 +175,14 @@ test('全聯週三玉山日', () => {
   assert.equal(best('unicard', '全聯', 1000, 'ap', wed).v, 0, '要用全支付或 PX Pay');
   assert.equal(best('unicard', '全聯', 1000, 'px', { date: new Date(2027, 0, 6) }).v, 0, '2027 年沒有');
 });
+
+test('12/18 照官網補上的店家', () => {
+  assert.equal(best('ts', '茶之魔手', 1000).v, 100, '台新官網：名稱下架但仍照 Chill刷 回饋');
+  assert.equal(best('ts', '八曜和茶', 1000).plan, 'Chill刷');
+  assert.equal(E.findCat('茶之魔手').id, 'fast');
+  assert.equal(best('sp55688', '裕電', 1000).v, 40, '55688 指定充電站 4%');
+  assert.equal(best('sp55688', 'EVALUE', 1000).v, 40);
+  assert.equal(best('uniopen', '統一生機', 1000).v, 30, '統一集團 3%');
+  assert.equal(best('diamond', 'Selfridges', 1000).v, 30, '匯鑽指定國外網購 3%');
+  assert.equal(best('diamond', 'PayPal', 1000).v, 30);
+});

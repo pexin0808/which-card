@@ -32,6 +32,14 @@
       "only": true
     },
     {
+      "stores": ["裕電", "全國特急電", "特爾電力", "evalue", "sharkparking", "蝦趴", "tesla充電", "特斯拉充電"],
+      "bonus": [
+        [0.03, "c1"]
+      ],
+      "note": "指定充電站 +3%",
+      "only": true
+    },
+    {
       "cats": ["dining"],
       "bonus": [
         [0.03, "c1"]
@@ -51,7 +59,7 @@
       "only": true
     }
   ],
-  "facts": ["台鐵、高鐵、中油、全國、台亞加油站、充電站、國內餐廳、foodpanda 4%。加碼每月上限 200 點，約刷 6,666 元。餐廳用第三方支付，或開在百貨、商場、飯店裡的不算。", "用 55688 App 綁卡付車資 8%，加碼每月上限 200 點。要在 App 裡設定永豐卡，手動輸入卡號的不算。", "其他消費 1%，給 T Points，180 天內要用。", "超商、全聯、連鎖速食和手搖等小額支付平台的店沒有回饋。"],
+  "facts": ["台鐵、高鐵、中油、全國、台亞加油站、國內餐廳、foodpanda，和 Tesla、裕電俥電、全國特急電、特爾電力、EVALUE、蝦趴等指定充電站 4%。加碼每月上限 200 點，約刷 6,666 元。餐廳用第三方支付，或開在百貨、商場、飯店裡的不算。", "用 55688 App 即時綁卡付車資 8%，每月上限 200 點，不另給 1%。手動輸入卡號，或綁 Apple Pay 等行動支付付款的不算。", "其他消費 1%，給 T Points，180 天內要用。", "超商、全聯、連鎖速食和手搖等小額支付平台的店沒有回饋。", "2027 年的規則還沒查到，這是 2026 年的。"],
   "links": [
     ["官網", "https://bank.sinopac.com/sinopacBT/personal/credit-card/introduction/co-brand/taxicard.html"],
     ["整理文章", "https://creditcards.com.tw/creditcard/2026-recommended-credit-card/"]

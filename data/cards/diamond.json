@@ -26,7 +26,7 @@
       "only": true
     },
     {
-      "stores": ["netflix", "disney", "youtube", "spotify", "ebay", "asos", "farfetch", "gmarket"],
+      "stores": ["netflix", "disney", "youtube", "spotify", "ebay", "asos", "farfetch", "gmarket", "selfridges", "shopbop", "mytheresa", "dokodemo", "paypal"],
       "bonus": [
         [0.02, "c1"]
       ],
@@ -42,7 +42,7 @@
       "only": true
     }
   ],
-  "facts": ["街口支付、PayPal、momo、Uber Eats、Netflix、Disney+、YouTube、Spotify、Nintendo、Agoda、Booking 等 21 家 3%，每期上限 2,000 點。", "累積 5,000 點，而且滙豐往來資產滿 30 萬元，點數可翻倍成 6%，一年最多兩次。這裡以 3% 計算。", "其他消費 1%。", "7-11 用 icash Pay 綁滙豐卡 10%（到 12/31）：單筆滿 150 元，每月上限 100 點，全行每月 10 萬點，用完就沒有。這裡沒有算。"],
+  "facts": ["街口支付、PayPal、momo、Uber Eats、Netflix、Disney+、YouTube、Spotify、Nintendo、Agoda、Booking，和 Amazon、ASOS、HERMES、SELFRIDGES、Shopbop、MYTHERESA、eBay、Farfetch、GMARKET、DOKODEMO 等國外網購，共 21 家 3%，每期上限 2,000 點。要直接刷這張卡，透過其他第三方支付只有 1%。", "累積 5,000 點，而且滙豐往來資產滿 30 萬元，點數可翻倍成 6%，一年最多兩次。這裡以 3% 計算。", "其他消費 1%。", "7-11 用 icash Pay 綁滙豐卡 10%（到 12/31）：單筆滿 150 元，每月上限 100 點，全行每月 10 萬點，用完就沒有。這裡沒有算。"],
   "links": [
     ["官網", "https://www.hsbc.com.tw/credit-cards/products/cashback-titanium/"]
   ]
