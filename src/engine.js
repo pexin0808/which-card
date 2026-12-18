@@ -60,6 +60,12 @@ function createEngine(cards, cats) {
     return { key, def: c, amount: val(c.amount, opt), left: Math.max(0, val(c.amount, opt) - ((ctx.used || {})[key] || 0)) };
   }
   const paysOf = cat => [...cat.pays, ...SPECIAL_PAYS.filter(p => !cat.pays.includes(p))];
+  // 今天這筆符合的限量活動。送完就沒有，所以只提醒，不算進金額和排名
+  const promosOf = ({ cat, q, date }, a, pay) => (cat.promos || []).filter(p => {
+    const day = isoDay(date);
+    return day >= p.from && day <= p.until && p.weekdays.includes(date.getDay()) && a >= p.min && (!pay || pay === 'any' || p.pays.includes(pay)) && !anyHit(p.notStores || [], norm(q));
+  });
+  const promoLine = (p, card) => p.banks.includes(card.bank) ? p.bankLine?.[card.bank] || p.line : '';
   // 使用者自己選的付款方式，是不是這類消費平常付得了的（「幫我選」只比較這些）
   const payOk = (cat, pay) => !pay || pay === 'any' || paysOf(cat).includes(pay);
 
@@ -154,7 +160,7 @@ function createEngine(cards, cats) {
     return { v: total, out };
   }
 
-  return { cards, cats, byId, other, findCat, payOk, defaults, offers, value, best, rank, chain, split, plan, capInfo, val };
+  return { cards, cats, byId, other, findCat, payOk, promosOf, promoLine, defaults, offers, value, best, rank, chain, split, plan, capInfo, val };
 }
 
 // 標準單形法：max obj·x，rows·x ≤ b，x ≥ 0，b ≥ 0。用 Bland 規則避免繞圈

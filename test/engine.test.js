@@ -186,3 +186,20 @@ test('12/18 照官網補上的店家', () => {
   assert.equal(best('diamond', 'Selfridges', 1000).v, 30, '匯鑽指定國外網購 3%');
   assert.equal(best('diamond', 'PayPal', 1000).v, 30);
 });
+
+test('全聯週末卡友日提醒', () => {
+  const at = (q, d, a, pay) => E.promosOf({ ...ctx(q), date: d }, a, pay), sat = new Date(2026, 11, 19), sun = new Date(2026, 11, 27);
+  assert.equal(at('全聯', sat, 1200, 'px').length, 1);
+  assert.equal(at('全聯', sun, 2000, 'any').length, 1);
+  assert.equal(at('全聯', sat, 1199, 'px').length, 0, '沒滿 1,200 元');
+  assert.equal(at('全聯', new Date(2026, 11, 18), 2000, 'px').length, 0, '平日');
+  assert.equal(at('全聯', new Date(2027, 0, 2), 2000, 'px').length, 0, '活動結束');
+  assert.equal(at('全聯', sat, 2000, 'ap').length, 0, '要用全支付或 PX Pay');
+  assert.equal(at('大全聯', sat, 2000, 'px').length, 0, '官網只寫全聯');
+  assert.equal(at('7-11', sat, 2000, 'px').length, 0);
+  const [p] = at('全聯', sat, 2000, 'px');
+  assert.match(E.promoLine(p, E.byId.ts), /36 全點/);
+  assert.match(E.promoLine(p, E.byId.sport), /360 福利點/);
+  assert.equal(E.promoLine(p, E.byId.feib), '', '遠東沒有參加');
+  assert.equal(best('cube', '全聯', 2000, 'px', { date: sat }).v, 40, '限量活動不算進金額');
+});

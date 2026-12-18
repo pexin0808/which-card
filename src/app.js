@@ -50,7 +50,7 @@ const go = id => `data-go="card-${id}"`;
 const payText = r => { if (r.anyPay) return '付款方式不限'; const L = r.same && r.same.length ? r.same : [r.pay], t = L.map(p => L.length > 1 ? PAY[p].replace('或輸卡號', '') : PAY[p]).join('、'); return (/^[A-Zi]/.test(t) ? '用 ' : '用') + t; };
 const planText = r => r.plan ? `先切「${r.plan}」` : '';
 const why = r => [planText(r), r.payNote, r.note].filter(Boolean).join('，');
-const line = r => `<button type="button" class="li${r.v ? '' : ' z'}" ${go(r.id)}>${mf(r.id)}<b>${ALL[r.id].full}</b><strong>${r.v ? n(r.v) + ' 元' : '0'}</strong><small>${r.v ? pc(r.p) + '，' + payText(r) + '。' : ''}${esc(why(r))}</small></button>`;
+const line = (r, P = []) => { const pm = P.map(p => E.promoLine(p, ALL[r.id])).filter(Boolean); return `<button type="button" class="li${r.v || pm.length ? '' : ' z'}" ${go(r.id)}>${mf(r.id)}<b>${ALL[r.id].full}</b><strong>${r.v ? n(r.v) + ' 元' : '0'}</strong><small>${r.v ? pc(r.p) + '，' + payText(r) + '。' : ''}${esc(why(r))}</small>${pm.map(t => `<small class="pm">${esc(t)}</small>`).join('')}</button>`; };
 const steps = C => { const seen = {}; return C.map(s => { const c = ALL[s.id], x = seen[s.id]; seen[s.id] = 1; const w = [s.anyPay ? '' : payText(s).replace(/^用 ?/, ''), planText(s), s.payNote].filter(Boolean).join('，') || '付款方式不限'; return `<li style="--c:${c.col}"><b>${pc(s.r * 100)}</b><em>${s.room === Infinity ? '不限' : (x ? '再刷 ' : '刷 ') + n(s.room) + ' 元'}</em><span>${c.full}<small>${esc(w)}</small></span></li>`; }).join(''); };
 
 // ---- 查一筆
@@ -81,12 +81,13 @@ function draw() {
   const C = E.chain(M, c, pay), sp = E.split(C, a), gain = Math.round(sp.v) - (x ? x.v : 0);
   $('nx').hidden = !C.length; $('nxs').innerHTML = steps(C);
   $('nxt').textContent = C.length < 2 ? (C[0] && C[0].room === Infinity ? '這張在這裡幾乎刷不滿，不用換。' : '') : sp.n > 1 && gain >= 1 ? `這筆 ${n(a)} 元如果能分開刷，照這個順序共拿 ${n(sp.v)} 元，比只刷一張多 ${n(gain)} 元。` : Object.keys(S.used).length ? '已經扣掉你記下的已刷金額。' : '';
-  $('lA').innerHTML = A.map(line).join('') || '<p>還沒有選卡。</p>'; $('lB').innerHTML = B.slice(0, 6).map(line).join('') || '<p>沒有查到有回饋的卡。</p>';
+  const P = E.promosOf(c, a, pay);
+  $('lA').innerHTML = A.map(r => line(r, P)).join('') || '<p>還沒有選卡。</p>'; $('lB').innerHTML = B.slice(0, 6).map(r => line(r, P)).join('') || '<p>沒有查到有回饋的卡。</p>';
   const T = cat.tips.filter(([id]) => !id || own(id)).map(t => t[1]);
   if (miss) T.unshift('沒有收錄這家店，先當一般國內店家算，可以自己改類別。');
   if (cat.foreignFee) T.push('國外交易另收約 1.5% 手續費，這裡沒有扣。');
   if (y && ALL[y.id].need !== '無') T.push(`${ALL[y.id].full}的條件：${ALL[y.id].need}。`);
-  $('tips').innerHTML = T.map(t => `<p>${esc(t)}</p>`).join(''); $('tip').hidden = !T.length;
+  $('tips').innerHTML = P.map(p => `<p>${esc(p.tip)}<a href="${esc(p.link[1])}" target="_blank" rel="noopener">${esc(p.link[0])}</a></p>`).join('') + T.map(t => `<p>${esc(t)}</p>`).join(''); $('tip').hidden = !T.length && !P.length;
 }
 $('log').addEventListener('click', () => {
   const a = num($('a').value);

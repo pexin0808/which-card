@@ -32,5 +32,6 @@ for (const c of cards) test(`${c.bank} ${c.name}`, () => {
   });
 });
 test('類別', () => { assert.equal(new Set(cats.map(c => c.id)).size, cats.length); assert.ok(cats.some(c => c.id === 'other')); const ids = new Set(cards.map(c => c.id)); for (const c of cats) for (const [id] of c.tips) assert.ok(!id || ids.has(id), `${c.name} 的提醒用到不存在的卡 ${id}`); });
+test('限量活動提醒', () => { for (const c of cats) for (const p of c.promos || []) { for (const k of ['from', 'until']) assert.match(p[k], DATE); assert.ok(p.from <= p.until && p.min >= 0 && p.banks.length && p.line && p.tip, c.name); assert.ok(p.weekdays.every(d => d >= 0 && d <= 6)); for (const x of p.pays) assert.ok(PAYS.includes(x)); for (const b of Object.keys(p.bankLine || {})) assert.ok(p.banks.includes(b), b); assert.match(p.link[1], /^https:\/\//); } });
 test('共用上限在每張卡寫的內容要一樣', () => { const m = {}; for (const c of cards) for (const k in c.caps) if (k[0] === '@') { const v = JSON.stringify([c.caps[k].amount, c.caps[k].rate, c.caps[k].period, c.caps[k].until]); m[k] ??= v; assert.equal(v, m[k], `${c.id} 的 ${k}`); } });
 test('網站設定', () => { assert.match(site.checked, DATE); for (const [d, t] of site.news) { assert.match(d, DATE); assert.ok(t); } assert.ok(site.news.length <= 8, '最近更新最多留 8 筆'); });
