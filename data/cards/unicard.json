@@ -40,17 +40,29 @@
       "only": true
     },
     {
+      "cats": ["pxmart"],
+      "pay": ["px"],
+      "base": 0,
+      "flat": [1000, 100],
+      "weekdays": [3],
+      "until": "2026-12-31",
+      "note": "全聯週三玉山日，單筆滿 1,000 元送 100 點，其他天沒有",
+      "payNote": "先在玉山 Wallet 領一次券，PX Pay 也可以",
+      "only": true
+    },
+    {
       "cats": ["@domestic"],
-      "pay": ["line", "jk"],
+      "pay": ["line", "jk", "px", "ic"],
       "bonus": [
         [0.025, "c1"]
       ],
-      "note": "LINE Pay、街口算百大通路 +2.5%",
+      "note": "LINE Pay、街口、全支付、icash Pay 算百大通路 +2.5%",
       "only": true
     }
   ],
-  "facts": ["這裡用免費的「任意選」計算：自選 8 家 3.5%，加碼每月上限 1,000 點。預設的「簡單選」是百大通路都 3%，上限一樣。", "付 149 點升級「UP選」是 4.5%，加碼每月上限 5,000 點。上個月刷滿 30,000 元，而且平均資產滿 30 萬元，可以免費升級。", "百大通路：LINE Pay、街口、全支付、悠遊付、icash Pay，momo、蝦皮、淘寶、酷澎，新光三越、SOGO、遠百、微風、台北101、誠品、LaLaport、三井、華泰，萬家福（家樂福）、屈臣氏、康是美、杏一、特力屋、HOLA、UNIQLO、NET，Uber Eats、foodpanda，中油直營、台鐵、高鐵、Uber、台灣大車隊，以及日韓泰等 18 國實體店。", "不在名單：PChome、寶雅、IKEA、宜得利、漢神巨蛋、京站、Airbnb、星宇、國泰航空、yoxi、iRent。這些店改用 LINE Pay 或街口付也算百大通路。", "超商、全聯、繳稅不算。麥當勞、手搖飲這類走小額支付平台的店（玉山公告舉例連鎖速食店）也不算一般消費，綁 LINE Pay 等行動支付付款一樣沒有回饋。"],
+  "facts": ["這裡用免費的「任意選」計算：自選 8 家 3.5%，加碼每月上限 1,000 點。預設的「簡單選」是百大通路都 3%，上限一樣。", "付 149 點升級「UP選」是 4.5%，加碼每月上限 5,000 點。上個月刷滿 30,000 元，而且平均資產滿 30 萬元，可以免費升級。", "百大通路：LINE Pay、街口、全支付、悠遊付、icash Pay，momo、蝦皮、淘寶、酷澎，新光三越、SOGO、遠百、微風、台北101、誠品、LaLaport、三井、華泰，萬家福（家樂福）、屈臣氏、康是美、杏一、特力屋、HOLA、UNIQLO、NET，Uber Eats、foodpanda，中油直營、台鐵、高鐵、Uber、台灣大車隊，以及日韓泰等 18 國實體店。", "不在名單：PChome、寶雅、IKEA、宜得利、漢神巨蛋、京站、Airbnb、星宇、國泰航空、yoxi、iRent。這些店改用 LINE Pay、街口或全支付付也算百大通路。", "全聯週三玉山日（到 2026/12/31）：在全聯、大全聯門市用全支付或 PX Pay 綁這張卡，單筆滿 1,000 元送 100 點，每週三上限 100 點。要先在玉山 Wallet 領券，領一次就好。", "超商、全聯、繳稅不算。麥當勞、手搖飲這類走小額支付平台的店（玉山公告舉例連鎖速食店）也不算一般消費，綁 LINE Pay 等行動支付付款一樣沒有回饋。"],
   "links": [
+    ["全聯週三玉山日", "https://www.pxmart.com.tw/campaign/pxpay-card/2026%20%20%E5%85%A8%E8%81%AF%20%E9%80%B1%E4%B8%89%20%E7%8E%89%E5%B1%B1%E6%97%A5"],
     ["官網百大通路名單", "https://www.esunbank.com/zh-tw/personal/credit-card/intro/bank-card/unicard"],
     ["官方方案說明", "https://www.esunbank.com/zh-tw/about/faq/content?q=credit_card%2F139"],
     ["一般消費不含項目公告", "https://event.esunbank.com.tw/credit/notice/index.html"]

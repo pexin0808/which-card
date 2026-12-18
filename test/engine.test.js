@@ -151,3 +151,27 @@ test('玉山 Unicard 在小額支付平台的店沒有回饋', () => {
   assert.equal(best('unicard', '麥當勞', 1000, 'line').v, 0, '用 LINE Pay 也不算');
   assert.equal(best('unicard', '巷口麵店', 1000, 'line').v, 35, '一般店家用 LINE Pay 3.5%');
 });
+
+test('用全支付付款', () => {
+  for (const q of ['全聯', '大全聯']) {
+    const r = best('cube', q, 2000, 'px');
+    assert.equal(r.v, 40, q);
+    assert.equal(r.plan, '全支付');
+  }
+  assert.equal(best('cube', '巷口麵店', 1000, 'px').v, 20);
+  assert.equal(best('cube', '麥當勞', 1000, 'px').v, 0, '小額支付平台的店不算');
+  assert.equal(best('cube', 'momo', 1000, 'px').v, 0, '全支付方案限出示付款碼或掃碼');
+  assert.equal(best('jcb', '巷口麵店', 1000, 'px').v, 40);
+  assert.equal(best('unicard', '巷口麵店', 1000, 'px').v, 35);
+  assert.equal(best('ubear', '巷口麵店', 1000, 'px').v, 30);
+  for (const id of ['jcb', 'unicard', 'ubear']) assert.equal(best(id, '全聯', 2000, 'px').v, 0, id);
+});
+
+test('全聯週三玉山日', () => {
+  const wed = { date: new Date(2026, 11, 23) };
+  assert.equal(best('unicard', '全聯', 1000, 'px', wed).v, 100);
+  assert.equal(best('unicard', '全聯', 2000, 'px', wed).v, 100, '每週三上限 100 點');
+  assert.equal(best('unicard', '全聯', 999, 'px', wed).v, 0);
+  assert.equal(best('unicard', '全聯', 1000, 'ap', wed).v, 0, '要用全支付或 PX Pay');
+  assert.equal(best('unicard', '全聯', 1000, 'px', { date: new Date(2027, 0, 6) }).v, 0, '2027 年沒有');
+});

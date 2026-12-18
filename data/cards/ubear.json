@@ -34,11 +34,11 @@
     },
     {
       "cats": ["@domestic"],
-      "pay": ["line", "jk"],
+      "pay": ["line", "jk", "px"],
       "bonus": [
         [0.02, "c2"]
       ],
-      "note": "LINE Pay、街口 +2%",
+      "note": "LINE Pay、街口、全支付 +2%",
       "only": true
     },
     {
