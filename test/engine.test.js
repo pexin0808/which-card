@@ -100,6 +100,14 @@ test('CUBE 2027 年 1 月換通路', () => {
   for (const q of ['momo', '高鐵', '長榮航空']) assert.equal(best('cube', q, 1000, 'card', jan).v, 30, q);
   assert.equal(best('cube', 'momo', 1000, 'card', jul).v, 3, '6/30 之後的規則還沒公告');
 });
+test('CUBE 2027 年國內飯店只剩指定集團', () => {
+  const jan = { date: new Date(2027, 0, 5) };
+  for (const q of ['飯店', '福容大飯店', '圓山飯店']) assert.deepEqual([best('cube', q, 1000, 'card').v, best('cube', q, 1000, 'card', jan).v], [30, 3], q);
+  for (const q of ['和逸飯店', '煙波大飯店', '晶華酒店', '台北萬豪酒店', '君品酒店', '長榮桂冠酒店', '礁溪老爺酒店', '東橫INN', '東京飯店', '訂房', 'Agoda', '永利旅行社']) assert.deepEqual([best('cube', q, 1000, 'card').v, best('cube', q, 1000, 'card', jan).v], [30, 30], q);
+  for (const q of ['燦星旅遊', '長汎假期', '理想旅遊', 'Booking.com']) assert.deepEqual([best('cube', q, 1000, 'card').v, best('cube', q, 1000, 'card', jan).v], [30, 3], q);
+  for (const q of ['HBO Max', '小樹購', '六扇門']) assert.deepEqual([best('cube', q, 1000, 'card').v, best('cube', q, 1000, 'card', jan).v], [30, 30], q);
+  assert.deepEqual([best('cube', 'Suica', 1000, 'ap', jan).v, best('cube', 'Suica', 1000, 'card', jan).v], [30, 3], 'Suica 要在 Apple 錢包加值');
+});
 test('不在台新名單的店只有一般回饋', () => {
   for (const q of ['美麗華', '環球購物中心', '星聚點', 'iRent', '和運', '格上']) assert.equal(best('ts', q, 1000, 'card').v, 3, q);
   for (const q of ['新光三越', 'SOGO', '錢櫃', 'yoxi', 'NET']) assert.equal(best('ts', q, 1000, 'card').v, 33, q);
