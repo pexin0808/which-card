@@ -190,6 +190,8 @@ test('12/18 照官網補上的店家', () => {
   assert.equal(E.findCat('茶之魔手').id, 'fast');
   assert.equal(best('sp55688', '裕電', 1000).v, 40, '55688 指定充電站 4%');
   assert.equal(best('sp55688', 'EVALUE', 1000).v, 40);
+  for (const q of ['BEGIN', 'BEGIN 充電']) assert.equal(best('sp55688', q, 1000).v, 40, q);
+  assert.equal(best('sp55688', 'Beginner 咖啡', 1000).v, 10, '不是 BEGIN 充電站');
   assert.equal(best('uniopen', '統一生機', 1000).v, 30, '統一集團 3%');
   assert.equal(best('diamond', 'Selfridges', 1000).v, 30, '匯鑽指定國外網購 3%');
   assert.equal(best('diamond', 'PayPal', 1000).v, 30);
