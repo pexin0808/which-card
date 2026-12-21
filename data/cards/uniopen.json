@@ -49,7 +49,7 @@
       "only": true
     },
     {
-      "stores": ["博客來", "yahoo", "21風味館", "misterdonut", "coldstone", "聖娜", "mia", "聖德科斯", "foodomo", "黑貓", "夢時代", "dream plaza", "mia c'bon", "being spa", "unikcy", "duskin", "21plus", "統一生機", "統一渡假村", "w飯店", "友友旅行社", "cupicho", "玲廊滿藝", "統一夢公園"],
+      "stores": ["博客來", "yahoo", "21風味館", "misterdonut", "coldstone", "聖娜", "mia", "聖德科斯", "foodomo", "黑貓", "夢時代", "dream plaza", "mia c'bon", "being spa", "unikcy", "duskin", "21plus", "統一生機", "統一渡假村", "w飯店", "友友旅行社", "cupicho", "玲廊滿藝", "統一夢公園", "ibon售票", "時代寓所", "太子文旅"],
       "bonus": [
         [0.02, "c1"]
       ],

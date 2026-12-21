@@ -213,3 +213,19 @@ test('全聯週末卡友日提醒', () => {
   assert.equal(E.promoLine(p, E.byId.feib), '', '遠東沒有參加');
   assert.equal(best('cube', '全聯', 2000, 'px', { date: sat }).v, 40, '限量活動不算進金額');
 });
+
+test('12/21 照官網修正的規則', () => {
+  for (const q of ['晶華酒店', '台北君悅酒店', '煙波大飯店', '礁溪老爺酒店', '捷絲旅']) assert.deepEqual([best('ts', q, 1000, 'card').v, best('ts', q, 1000, 'card').plan], [33, '好饗刷'], q);
+  for (const q of ['福容大飯店', '圓山飯店', '飯店']) assert.equal(best('ts', q, 1000, 'card').v, 3, q + ' 不在台新指定飯店名單');
+  for (const q of ['Agoda', '訂房', 'Agoda 飯店', '東京飯店', '機票', '雄獅旅行社']) assert.equal(best('ts', q, 1000, 'card').v, 33, q);
+  assert.equal(best('unicard', '福容大飯店', 1000, 'card').v, 10, '國內飯店不在百大名單');
+  assert.equal(best('unicard', 'Booking.com', 1000, 'card').v, 35);
+  const jcb = { opts: { cube: { jcb: true } } };
+  for (const [q, v] of [['東京', 30], ['日本全家', 30], ['BicCamera', 35], ['日本UNIQLO', 50], ['台灣唐吉訶德', 50]]) assert.equal(best('cube', q, 1000, 'card', jcb).v, v, 'JCB冬日遊 ' + q);
+  assert.equal(best('aov', '東京', 12500, 'card', { used: { 'aov.c1': 500 } }).v, 625, '精選通路刷滿，國外的上限另外算');
+  assert.equal(best('eslite', '巷口麵店', 20000).v, 460);
+  assert.equal(best('eslite', '巷口麵店', 30000).v, 490, '超過上限後還有 0.3%');
+  assert.deepEqual([best('sp55688', '巷口餐廳', 1000, 'card').v, best('sp55688', '巷口餐廳', 1000, 'ap').v, best('sp55688', 'foodpanda', 1000, 'ap').v], [40, 10, 40], '餐廳用行動支付不算');
+  assert.equal(best('dual', 'AsiaYo', 1000).v, 50);
+  assert.equal(best('kuma', '日本東橫INN', 1000, 'card').v, 85);
+});

@@ -26,7 +26,7 @@
       "only": true
     },
     {
-      "stores": ["netflix", "disney", "youtube", "spotify", "ebay", "asos", "farfetch", "gmarket", "selfridges", "shopbop", "mytheresa", "dokodemo", "paypal"],
+      "stores": ["netflix", "disney", "youtube", "spotify", "ebay", "asos", "hermes", "farfetch", "gmarket", "selfridges", "shopbop", "mytheresa", "dokodemo", "paypal"],
       "bonus": [
         [0.02, "c1"]
       ],
