@@ -181,7 +181,7 @@ function drawCompare() {
   }
   $('vd').innerHTML = !M.length ? '<h1>先選你有的卡</h1><p>選好之後，這裡會告訴你補哪張最有差。</p><div class="btns"><a class="btn hot" href="#pick">選我有的卡</a></div>' : pick.length ? `<h1>如果要再辦一張，${ALL[pick[0].id].full}補得最多</h1><p>依各通路比你現在高多少排序，第二張之後只算前面還沒補到的通路。</p><div class="two">${pick.map(p => `<div>${face(ALL[p.id], 'button', 'type="button" ' + go(p.id))}<h3>${p.W.slice(0, 3).map(w => `${w.t} ${pc(w.b.p)}`).join('、')}</h3><p>條件：${ALL[p.id].need}。適用到 ${ALL[p.id].till}。</p></div>`).join('')}</div>` : '<h1>你手上的卡已經夠強，不用再辦</h1>';
   const hard = O.filter(c => c.but).map(c => c.full);
-  $('cmn').textContent = `額度都從零開始算，不算新戶禮和要搶登錄的活動。只和這裡收錄的 ${O.length} 張比，不是全市場。${hard.length ? hard.join('、') + ' 有消費門檻，沒有放進來。' : ''}`;
+  $('cmn').textContent = `額度都從零開始算，不算新戶禮和要搶登錄的活動。只和這裡收錄的 ${O.length} 張比，不是全市場。${hard.length ? hard.join('、') + ' 有年費或申辦限制，沒有放進來。' : ''}`;
   const cell = (x, l) => `<span data-l="${l}">${x && x.v ? `<strong>${pc(x.p)}</strong> ${ALL[x.id].name}<small>${payText(x)}</small>` : '沒有回饋'}</span>`;
   $('crs').innerHTML = '<div class="cr hd"><span>通路</span><span>我手上最好的</span><span>市面最高的</span><span style="text-align:right">市面多</span></div>' + D.sort((x, y) => gap(y, y.B[0]) - gap(x, x.B[0])).map(r => { const d = gap(r, r.B[0]); return `<div class="cr"><b>${r.t}<small>刷 ${n(r.a)} 元</small></b>${cell(r.A, '我的')}${cell(r.B[0], '市面')}<span class="df${d > .05 ? ' up' : ''}">${d > .05 ? '+' + pc(d) : d > -.05 ? '一樣' : '你的較高'}</span></div>`; }).join('');
 }

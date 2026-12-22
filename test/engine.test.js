@@ -42,8 +42,6 @@ test('機票依各銀行的航空公司名單計算', () => {
 test('電信費和 Costco', () => {
   for (const q of ['中華電信', '台哥大', '遠傳', '電話費']) for (const id of ['sport', 'dawho', 'cube', 'ts', 'j', 'u', 'costco']) assert.equal(best(id, q, 1000, 'card').v, 0, id + ' ' + q);
   assert.equal(best('ileo', '中華電信', 1000, 'card').v, 20);
-  assert.equal(best('feib', '遠傳', 1000, 'card').v, 35);
-  assert.equal(best('feib', '中華電信', 1000, 'card').v, 0, '樂家+ 中華電信明列不回饋');
   assert.equal(best('costco', 'Costco', 1000).v, 20);
   assert.equal(best('costco', 'Costco 線上', 1000).v, 30);
   assert.equal(best('costco', '好市多加油', 1000).v, 30);
@@ -210,7 +208,7 @@ test('全聯週末卡友日提醒', () => {
   const [p] = at('全聯', sat, 2000, 'px');
   assert.match(E.promoLine(p, E.byId.ts), /36 全點/);
   assert.match(E.promoLine(p, E.byId.sport), /360 福利點/);
-  assert.equal(E.promoLine(p, E.byId.feib), '', '遠東沒有參加');
+  assert.equal(E.promoLine(p, E.byId.hsbctravel), '', '滙豐沒有參加');
   assert.equal(best('cube', '全聯', 2000, 'px', { date: sat }).v, 40, '限量活動不算進金額');
 });
 
@@ -228,4 +226,14 @@ test('12/21 照官網修正的規則', () => {
   assert.deepEqual([best('sp55688', '巷口餐廳', 1000, 'card').v, best('sp55688', '巷口餐廳', 1000, 'ap').v, best('sp55688', 'foodpanda', 1000, 'ap').v], [40, 10, 40], '餐廳用行動支付不算');
   assert.equal(best('dual', 'AsiaYo', 1000).v, 50);
   assert.equal(best('kuma', '日本東橫INN', 1000, 'card').v, 85);
+});
+
+test('滙豐旅人卡三種等級', () => {
+  const v = (tier, q, pay = 'card') => best('hsbctravel', q, 9000, pay, { opts: { hsbctravel: { tier } } }).v;
+  for (const [tier, abroad, home] of [[1, 135, 135], [2, 180, 150], [3, 270, 150]]) {
+    for (const q of ['東京', '德國', '美國', 'Amazon']) assert.equal(v(tier, q), abroad, tier + q);
+    for (const q of ['巷口麵店', '全聯', '7-11', '麥當勞', '保費', 'Netflix']) assert.equal(v(tier, q), home, tier + q);
+  }
+  for (const q of ['繳稅', '中華電信', '悠遊卡', 'Costco']) assert.equal(v(3, q), 0, q);
+  assert.equal(v(3, '7-11', 'ic'), 0, 'icash Pay 綁卡沒有積分');
 });
