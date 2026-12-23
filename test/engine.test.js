@@ -52,7 +52,8 @@ test('電信費和 Costco', () => {
 });
 test('限時活動到期後不算', () => {
   const late = { date: new Date(2027, 0, 5) };
-  assert.equal(best('ts', '海底撈', 2000, 'any', late).v, 66);
+  assert.equal(best('ts', '海底撈', 2000, 'any', late).v, 200, 'Chill刷 2.0 到 2027/3/31');
+  assert.equal(best('ts', '海底撈', 2000, 'any', { date: new Date(2027, 3, 1) }).v, 66);
   assert.equal(best('u', '7-11', 500, 'any', late).v, 0);
 });
 test('已刷金額會扣掉額度', () => {
@@ -236,4 +237,31 @@ test('滙豐旅人卡三種等級', () => {
   }
   for (const q of ['繳稅', '中華電信', '悠遊卡', 'Costco']) assert.equal(v(3, q), 0, q);
   assert.equal(v(3, '7-11', 'ic'), 0, 'icash Pay 綁卡沒有積分');
+});
+
+test('台新 Chill刷 2.0（2027/1/1 到 3/31）換店家', () => {
+  const v = (q, d) => best('ts', q, 1000, 'card', { date: d }).v, dec = new Date(2026, 11, 31), jan = new Date(2027, 0, 1), mar = new Date(2027, 2, 31), apr = new Date(2027, 3, 1);
+  for (const q of ['50嵐', '得正']) assert.deepEqual([v(q, dec), v(q, jan), v(q, mar), v(q, apr)], [100, 100, 100, 3], q);
+  for (const q of ['壽司郎', '藏壽司', '起家雞', '橋村炸雞']) assert.deepEqual([v(q, dec), v(q, jan)], [33, 100], q);
+  for (const q of ['可不可', '一沐日', '路易莎']) assert.deepEqual([v(q, dec), v(q, jan)], [3, 100], q);
+  for (const q of ['茶之魔手', '八曜和茶']) assert.deepEqual([v(q, dec), v(q, jan)], [100, 3], q);
+  for (const q of ['寵物公園', '東森寵物', 'HAY', '瑪黑家居', 'Nike', 'Netflix']) assert.equal(v(q, jan), 50, q);
+  for (const q of ['PUMA', 'HOKA', 'Apple Store']) assert.equal(v(q, jan), 3, q);
+  assert.equal(v('淘寶', jan), 33, '淘寶改切數趣刷');
+  assert.equal(best('ts', '壽司郎', 1000, 'card', { date: jan, mall: true }).v, 33, '開在商場裡改切好饗刷');
+});
+
+test('12/23 照官網修正的規則', () => {
+  assert.deepEqual(['日本超商', '日本全家', 'LAWSON', '唐吉訶德', 'Suica'].map(q => best('kuma', q, 1000, 'card').v), [25, 25, 25, 85, 85], '熊本熊指定店沒有日本超商');
+  for (const q of ['日本迪士尼', '日本環球影城', 'Xpark', '海底撈']) assert.equal(best('live', q, 1000, 'card').v, 49, 'Live+ ' + q);
+  assert.equal(best('live', '東京', 1000, 'card').v, 19);
+  assert.equal(best('ctbclp', '全國加油站', 2000).v, 100);
+  assert.equal(best('ctbclp', '全國加油站', 3000, 'card').v, 113, '單筆最多算 2,250 元');
+  assert.equal(best('ctbclp', '中油', 2000).v, 20);
+  assert.equal(best('dual', 'Suica', 1000).v, 60);
+  assert.equal(best('lai', '福勝亭', 1000, 'line', { date: new Date(2026, 11, 24) }).v, 70, '三商集團');
+  assert.deepEqual([best('jko', '日月亭', 1000, 'jk').v, best('jko', '日月亭', 1000, 'card').v], [35, 25]);
+  assert.deepEqual([new Date(2026, 11, 31), new Date(2027, 0, 5), new Date(2027, 6, 1)].map(date => best('jcb', '保費', 1000, 'card', { date }).v), [0, 10, 0], '永豐 JCB 代扣保費 1%');
+  const jcb = { opts: { cube: { jcb: true } } };
+  for (const q of ['日本松本清', '大國藥妝']) assert.equal(best('cube', q, 1000, 'card', jcb).v, 35, q);
 });

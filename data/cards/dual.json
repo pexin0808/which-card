@@ -112,7 +112,7 @@
       "only": true
     },
     {
-      "stores": ["amazon", "iherb", "ebay", "selfridges", "淘寶", "taobao", "gmarket", "olive young", "oliveyoung", "mercari"],
+      "stores": ["suica", "pasmo", "icoca", "西瓜卡", "rakuten", "amazon", "iherb", "ebay", "selfridges", "淘寶", "taobao", "gmarket", "olive young", "oliveyoung", "mercari"],
       "if": {
         "task": true
       },
@@ -145,7 +145,7 @@
       "only": true
     }
   ],
-  "facts": ["國內 1%、國外 2%，沒有上限。國內回饋折抵帳單，國外回饋以外幣存進永豐外幣帳戶。", "精選通路 +4%（到 2026/12/31），每期上限 800 元，刷 20,000 元拿滿。要同時做到：永豐台幣和外幣帳戶自動扣繳、電子帳單，以及前月資產月平均 10 萬元或當月是大戶等級。", "精選通路：國外實體店（不限國家）；SUICA、PASMO、ICOCA 儲值、Rakuten、Mercari、Amazon、iHerb、eBay、淘寶、Gmarket、Olive Young 等網購；航空公司、旅行社、Booking、Agoda、Hotels、Expedia、Trip.com、Airbnb、AsiaYo、Trivago、Klook、KKday。百貨或商場裡的店、第三方支付、帳單只顯示平台名稱的不算。", "2026/7/1 後新申辦，綁 Apple Pay 或 Google Pay 再 +2%，每月上限 200 元。條文沒寫只限國外，官網標題寫海外，這裡只算國外。", "日本超商算不算一般消費，官網沒寫清楚（排除「連鎖便利商店」，沒寫只限國內），這裡先算 0。", "外幣直扣：選美元、日圓或歐元結帳，同幣別免國外手續費。刷其他幣別收約 1.5% 服務費。", "沒有回饋：全聯、超商、繳費和稅、悠遊卡自動加值、速食手搖（小額特店）、分期、Wise 等匯款平台。", "海外滿額加倍賞（到 12/31）：單月海外滿 3 萬送 500、滿 5 萬送 1,000，要搶登錄，限量。這裡沒有算。", "年費 3,000 元，電子帳單期間免年費。2027 年的回饋官網還沒公告。"],
+  "facts": ["國內 1%、國外 2%，沒有上限。國內回饋折抵帳單，國外回饋以外幣存進永豐外幣帳戶。", "精選通路 +4%（到 2026/12/31），每期上限 800 元，刷 20,000 元拿滿。要同時做到：永豐台幣和外幣帳戶自動扣繳、電子帳單，以及前月資產月平均 10 萬元或當月是大戶等級。", "精選通路：國外實體店（不限國家）；SUICA、PASMO、ICOCA 儲值、大國藥妝、Sugi 藥妝、Rakuten、Mercari、Amazon、iHerb、eBay、淘寶、Gmarket、Olive Young 等網購；航空公司、旅行社、Booking、Agoda、Hotels、Expedia、Trip.com、Airbnb、AsiaYo、Trivago、Klook、KKday。百貨或商場裡的店、第三方支付、帳單只顯示平台名稱的不算。", "2026/7/1 後新申辦，綁 Apple Pay 或 Google Pay 再 +2%，每月上限 200 元。條文沒寫只限國外，官網標題寫海外，這裡只算國外。", "日本超商算不算一般消費，官網沒寫清楚（排除「連鎖便利商店」，沒寫只限國內），這裡先算 0。", "外幣直扣：選美元、日圓或歐元結帳，同幣別免國外手續費。刷其他幣別收約 1.5% 服務費。", "沒有回饋：全聯、超商、繳費和稅、悠遊卡自動加值、速食手搖（小額特店）、分期、Wise 等匯款平台。", "海外滿額加倍賞（到 12/31）：單月海外滿 3 萬送 500、滿 5 萬送 1,000，要搶登錄，最後一次 12/16 已經結束。這裡沒有算。", "年費 3,000 元，電子帳單期間免年費。2027 年的回饋官網還沒公告，整理文章寫精選通路 +4% 到 2027/6/30。"],
   "links": [
     ["官網卡片介紹", "https://bank.sinopac.com/sinopacBT/personal/credit-card/introduction/bankcard/dual-currency-card.html"],
     ["官網活動頁", "https://bank.sinopac.com/sinopacBT/webevents/2003_dualcc/index.html"],
