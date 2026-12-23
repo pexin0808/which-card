@@ -113,7 +113,7 @@ function drawLimits() {
   const G = {};
   for (const c of mine()) for (const k in c.caps) {
     const d = c.caps[k], o = optOf(c), i = E.capInfo(c, k, { opts: S.opts, used: usedMap() }), rate = E.val(d.rate, o);
-    if (d.hide || !rate || !i.amount || (d.until && d.until < today)) continue;
+    if (d.hide || !rate || !i.amount || (d.until && d.until < today) || (d.from && d.from > today)) continue;
     const plus = (d.plus || []).map(p => ({ key: E.capInfo(c, p, {}).key, rate: E.val(c.caps[p].rate, o), amount: E.val(c.caps[p].amount, o) })), base = d.base || 0, sp = i.amount / rate;
     if ((G[d.period] ??= []).some(x => x.key === i.key)) continue;
     G[d.period].push({ key: i.key, id: c.id, d, sp, rate, base, plus, top: base + rate + plus.reduce((s, p) => s + p.rate, 0), get: sp * base + i.amount + plus.reduce((s, p) => s + p.amount, 0), used: (S.used[i.key]?.v || 0) / rate });

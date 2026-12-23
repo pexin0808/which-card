@@ -265,3 +265,13 @@ test('12/23 照官網修正的規則', () => {
   const jcb = { opts: { cube: { jcb: true } } };
   for (const q of ['日本松本清', '大國藥妝']) assert.equal(best('cube', q, 1000, 'card', jcb).v, 35, q);
 });
+
+test('12/23 補核對：台新 LINE Pay 券、Unicard 百大名單、U Bear', () => {
+  const c = { opts: { ts: { coupon: true } } }, d = (y, m, x) => ({ ...c, date: new Date(y, m, x) }), v = o => best('ts', '巷口麵店', 1000, 'line', o).v;
+  assert.deepEqual([v(d(2026, 11, 31)), v(d(2027, 0, 1)), v(d(2027, 2, 31)), v(d(2027, 3, 1))], [38, 30, 30, 23]);
+  assert.equal(best('ts', '巷口麵店', 100000, 'line', d(2027, 0, 5)).v, 2600, '2027 年券每月上限 300 點');
+  for (const q of ['中油', '秀泰生活', '環球購物中心', '紐西蘭', '五福旅遊', '特斯拉']) assert.equal(best('unicard', q, 1000, 'card').v, 35, q);
+  for (const q of ['台塑石油', '全國加油站', '漢神巨蛋', '易遊網', '瑞士', '寶雅']) assert.equal(best('unicard', q, 1000, 'card').v, 10, q);
+  for (const q of ['台亞', '福懋']) assert.deepEqual([best('unicard', q, 1000, 'card').v, best('unicard', q, 1000, 'line').v], [0, 25], q);
+  assert.equal(best('ubear', '巷口麵店', 1000, 'ic').v, 30);
+});

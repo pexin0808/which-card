@@ -35,6 +35,16 @@
       "base": 0.023,
       "until": "2026-12-31",
       "detail": "先切「Pay著刷」。12 月券 11/30 起領，每月限 25 萬張。"
+    },
+    "coupon27": {
+      "name": "LINE Pay 加碼券（要領券）",
+      "rate": 0.007,
+      "amount": 300,
+      "period": "month",
+      "base": 0.023,
+      "from": "2027-01-01",
+      "until": "2027-03-31",
+      "detail": "先切「Pay著刷」。1 月券 12/31 10:00 起領，每月限 25 萬張。"
     }
   },
   "unlimited": "切對方案 3.3% 到 10%：每期可刷到「永久額度＋30 萬元」，超過才剩 0.3%。",
@@ -302,6 +312,39 @@
       "note": "已領加碼券 +1.5%"
     },
     {
+      "cats": ["shop", "travel"],
+      "pay": ["line"],
+      "if": {
+        "coupon": true,
+        "level": 2
+      },
+      "from": "2027-01-01",
+      "until": "2027-03-31",
+      "base": 0.023,
+      "bonus": [
+        [0.007, "coupon27"]
+      ],
+      "plan": "Pay著刷",
+      "payNote": "結帳頁要有 LINE Pay",
+      "only": true
+    },
+    {
+      "notCats": ["fast", "@abroad"],
+      "pay": ["line"],
+      "if": {
+        "coupon": true,
+        "level": 2
+      },
+      "from": "2027-01-01",
+      "until": "2027-03-31",
+      "base": 0.023,
+      "bonus": [
+        [0.007, "coupon27"]
+      ],
+      "plan": "Pay著刷",
+      "note": "已領加碼券 +0.7%"
+    },
+    {
       "notCats": ["fast", "@abroad"],
       "pay": ["line"],
       "base": {
@@ -314,10 +357,11 @@
       "plan": "Pay著刷"
     }
   ],
-  "facts": ["在 Richart Life App 切方案，每天一次，當天都用同一個方案。", "Chill刷 10%，餐廳酒吧：海底撈、詹記、萬客什鍋、屋馬、茶六、新村站著吃、燒肉政宗、碳佐麻里、雞湯大叔、貳樓、樂子、臺虎精釀、ABV 等。", "Chill刷 10%，飲料咖啡：50嵐、得正、五桐號、龜記、UG TEA、叮哥茶飲、CAFE!N、%Arabica、COMPOSE COFFEE。茶之魔手、八曜和茶因品牌名稱規範從活動頁拿掉，官網寫交易照樣回饋。", "Chill刷 5%：Netflix、Disney+、饗饗、NAGOMI、World Gym、健身工廠、Anytime Fitness、Nike、Adidas、New Balance、lululemon、樂天 Kobo、讀墨、Pinkoi 等。", "2027/1/1 到 3/31 是 Chill刷 2.0，店家換一批，這裡會自動換。10% 多了壽司郎、藏壽司、起家雞、橋村炸雞、The Slice Shop，和可不可、一沐日、大茗、青山、季緣、路易莎、万茶川。5% 多了寵物公園、魚中魚、東森寵物、汪喵星球、怪獸部落、寵物好事、寵物樂園，和 HAY、瑪黑家居、眠豆腐、UR LIVING。", "Chill刷 2.0 名單沒有：茶之魔手、八曜和茶、cafe ACME、饗饗、NAGOMI、PUMA、Onitsuka Tiger、HOKA、Salomon、Apple 直營店、Studio A、STRAIGHT A、GoPro、三星和淘寶。這些 1/1 起改照其他方案算，淘寶切數趣刷還是 3.3%。", "Chill刷收 Apple Pay、實體卡、LINE Pay、台新 Pay。只算獨立店面和品牌官網。透過百貨、商場、飯店收銀，或透過外送、網購平台買的只有 0.3%。開在商場裡、但店家自己收款（簽單或刷卡通知是店名）的，照條文可以算。", "Pay著刷：台新 Pay 3.8%（7-11、全家、新光三越、康是美、IKEA、麥當勞等），LINE Pay、全盈+PAY 2.3%。LINE Pay 領到加碼券再 +1.5%，每月上限 500 點。", "LINE Pay 加碼券每月要各領一次，限 25 萬張，並綁定台新 LINE 官方帳號的個人化服務。活動到 12/31，2027 年還沒公告。", "有台新的合作網站寫 Chill刷 也能疊加 LINE Pay 券，共 11.5%。官網只寫搭配 Pay著刷，所以這裡沒有算。", "Chill刷 也有三星商城和三星智慧館街邊店（不含百貨），官網沒寫回饋率，這裡沒有算。", "好饗刷 3.3%：全台餐飲、Uber Eats、foodpanda、錢櫃、好樂迪、享溫馨、拓元、KKTIX、年代、寬宏、OPENTIX、FunNow。連鎖飲料店和速食店不算，星聚點不在名單。國內飯店只有指定集團：晶華（含捷絲旅、晶英）、雲朗（君品、雲品、翰品、兆品）、萬豪、喜來登、煙波、老爺、福華、漢來、君悅、高雄和台中勤美洲際、礁溪寒沐等，住宿券、餐券不算。其他國內飯店 0.3%；在訂房平台選到店付款，也不算玩旅刷。", "天天刷 3.3%：寶雅、屈臣氏、康是美、杏一、大樹、丁丁，高鐵、台鐵、台灣大車隊、Uber、yoxi、LINE GO，萬家福（家樂福）、LOPIA、唐吉訶德，中油直營、全國加油站、充電站。iRent、和運、格上不在名單。", "大筆刷 3.3%：新光三越、SOGO、遠百、微風、台北101、誠品、京站、夢時代、LaLaport、三井和華泰 Outlet，IKEA、特力屋、宜得利，UNIQLO、GU、ZARA、NET。美麗華、環球、台茂、大江、宏匯、CITYLINK、秀泰生活、大葉高島屋不在名單。數趣刷 3.3%：蝦皮、momo、PChome、酷澎、淘寶、Amazon、東森、博客來、Netflix、Disney+、Steam、Claude、ChatGPT。玩旅刷 3.3%：海外、訂房、航空。", "玩旅刷的航空公司：華航、長榮、星宇、虎航、國泰航空、華信、立榮、樂桃、阿聯酋、亞航、酷航、捷星、新航、日航、越捷，限官網或實體櫃檯。ANA、大韓、聯合、達美等不在名單，台幣結帳只有 0.3%，外幣結帳才算海外消費。", "每期加碼消費以永久額度加 30 萬元為限，超過才剩 0.3%。", "假日刷：國定假日不限通路 2%。每筆無條件捨去。"],
+  "facts": ["在 Richart Life App 切方案，每天一次，當天都用同一個方案。", "Chill刷 10%，餐廳酒吧：海底撈、詹記、萬客什鍋、屋馬、茶六、新村站著吃、燒肉政宗、碳佐麻里、雞湯大叔、貳樓、樂子、臺虎精釀、ABV 等。", "Chill刷 10%，飲料咖啡：50嵐、得正、五桐號、龜記、UG TEA、叮哥茶飲、CAFE!N、%Arabica、COMPOSE COFFEE。茶之魔手、八曜和茶因品牌名稱規範從活動頁拿掉，官網寫交易照樣回饋。", "Chill刷 5%：Netflix、Disney+、饗饗、NAGOMI、World Gym、健身工廠、Anytime Fitness、Nike、Adidas、New Balance、lululemon、樂天 Kobo、讀墨、Pinkoi 等。", "2027/1/1 到 3/31 是 Chill刷 2.0，店家換一批，這裡會自動換。10% 多了壽司郎、藏壽司、起家雞、橋村炸雞、The Slice Shop，和可不可、一沐日、大茗、青山、季緣、路易莎、万茶川。5% 多了寵物公園、魚中魚、東森寵物、汪喵星球、怪獸部落、寵物好事、寵物樂園，和 HAY、瑪黑家居、眠豆腐、UR LIVING。", "Chill刷 2.0 名單沒有：茶之魔手、八曜和茶、cafe ACME、饗饗、NAGOMI、PUMA、Onitsuka Tiger、HOKA、Salomon、Apple 直營店、Studio A、STRAIGHT A、GoPro、三星和淘寶。這些 1/1 起改照其他方案算，淘寶切數趣刷還是 3.3%。", "Chill刷收 Apple Pay、實體卡、LINE Pay、台新 Pay。只算獨立店面和品牌官網。透過百貨、商場、飯店收銀，或透過外送、網購平台買的只有 0.3%。開在商場裡、但店家自己收款（簽單或刷卡通知是店名）的，照條文可以算。", "Pay著刷：台新 Pay 3.8%（7-11、全家、新光三越、康是美、IKEA、麥當勞等），LINE Pay、全盈+PAY 2.3%。LINE Pay 領到加碼券，2026/12/31 前再 +1.5%，每月上限 500 點；2027/1/1 到 3/31 降為 +0.7%，每月上限 300 點，合計 3%，約刷 42,857 元拿滿。", "LINE Pay 加碼券每月要各領一次，限 25 萬張，並綁定台新 LINE 官方帳號的個人化服務。1 月券 12/31 10:00 開領，2 月券 1/29 10:00，3 月券 2/26 10:00，錯過不能補領。限台灣、台幣交易。", "有台新的合作網站寫 Chill刷 也能疊加 LINE Pay 券，共 11.5%。官網只寫搭配 Pay著刷，2027 年也一樣，所以這裡沒有算。", "保費新戶券（2027/1/1 到 3/31）：2026 年沒用台新卡繳過保費，或繳 1,000 元以下的人，首筆保費 +6%，上限 500 點，搭配假日刷最高 8%。12/29 10:00 開領，限 30 萬張。躉繳、投資型不算。這裡沒有算。", "Chill刷 也有三星商城和三星智慧館街邊店（不含百貨），官網沒寫回饋率，這裡沒有算。", "好饗刷 3.3%：全台餐飲、Uber Eats、foodpanda、錢櫃、好樂迪、享溫馨、拓元、KKTIX、年代、寬宏、OPENTIX、FunNow。連鎖飲料店和速食店不算，星聚點不在名單。國內飯店只有指定集團：晶華（含捷絲旅、晶英）、雲朗（君品、雲品、翰品、兆品）、萬豪、喜來登、煙波、老爺、福華、漢來、君悅、高雄和台中勤美洲際、礁溪寒沐等，住宿券、餐券不算。其他國內飯店 0.3%；在訂房平台選到店付款，也不算玩旅刷。", "天天刷 3.3%：寶雅、屈臣氏、康是美、杏一、大樹、丁丁，高鐵、台鐵、台灣大車隊、Uber、yoxi、LINE GO，萬家福（家樂福）、LOPIA、唐吉訶德，中油直營、全國加油站、充電站。iRent、和運、格上不在名單。", "大筆刷 3.3%：新光三越、SOGO、遠百、微風、台北101、誠品、京站、夢時代、LaLaport、三井和華泰 Outlet，IKEA、特力屋、宜得利，UNIQLO、GU、ZARA、NET。美麗華、環球、台茂、大江、宏匯、CITYLINK、秀泰生活、大葉高島屋不在名單。數趣刷 3.3%：蝦皮、momo、PChome、酷澎、淘寶、Amazon、東森、博客來、Netflix、Disney+、Steam、Claude、ChatGPT。玩旅刷 3.3%：海外、訂房、航空。", "玩旅刷的航空公司：華航、長榮、星宇、虎航、國泰航空、華信、立榮、樂桃、阿聯酋、亞航、酷航、捷星、新航、日航、越捷，限官網或實體櫃檯。ANA、大韓、聯合、達美等不在名單，台幣結帳只有 0.3%，外幣結帳才算海外消費。", "每期加碼消費以永久額度加 30 萬元為限，超過才剩 0.3%。", "假日刷：國定假日不限通路 2%。每筆無條件捨去。"],
   "links": [
     ["官網方案總覽", "https://mkp.taishinbank.com.tw/s/2025/RichartCard_2025/index.html"],
     ["官網方案與通路", "https://www.taishinbank.com.tw/TSB/personal/credit/intro/overview/future/ab46dfa7-5d88-11f1-b50f-0050568c09e3"],
+    ["LINE Pay 券和保費新戶券", "https://www.taishinbank.com.tw/TSB/personal/credit/intro/overview/future/77509a62-84c5-11f0-b432-0050568c09e3"],
     ["切換刷說明", "https://www.taishinbank.com.tw/TSB/personal/common/important-notice/TSBankImportantNotice-001508/"]
   ]
 }

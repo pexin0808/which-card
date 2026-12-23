@@ -34,11 +34,11 @@
     },
     {
       "cats": ["@domestic"],
-      "pay": ["line", "jk", "px"],
+      "pay": ["line", "jk", "px", "ic", "op"],
       "bonus": [
         [0.02, "c2"]
       ],
-      "note": "LINE Pay、街口、全支付 +2%",
+      "note": "LINE Pay、街口、全支付、icash Pay 等行動支付 +2%",
       "only": true
     },
     {
@@ -51,8 +51,9 @@
       "only": true
     }
   ],
-  "facts": ["Netflix、ChatGPT、Gemini、Steam、Nintendo、PlayStation 10%，每期上限 100 元，約刷 1,000 元就滿。", "網路消費 3%，加碼每期上限 150 元，約刷 7,500 元：LINE Pay、街口、全支付、蝦皮、momo、PChome、酷澎、淘寶、Uber Eats、foodpanda、Uber、高鐵和台鐵線上購票、訂房、機票。超商、全聯、保費、電信費、Amazon 不算。", "整理文章提到：中油Pay 加油最高 6%（到 12/31）；7-11 用 icash Pay 6%，每月 15 日 10:00 登錄，上限 200 點。這裡沒有算。", "其他消費 1%。Claude 不在指定平台名單。"],
+  "facts": ["Netflix、ChatGPT、Gemini、Steam、Nintendo、PlayStation 10%，每期上限 100 元，約刷 1,000 元就滿。", "網路消費 3%，加碼每期上限 150 元，約刷 7,500 元：LINE Pay、街口、全支付、悠遊付、全盈+PAY、icash Pay、OPEN錢包、skm pay，蝦皮、momo、PChome、酷澎、淘寶、Yahoo、露天、樂天市場，Apple、STUDIO A 官網，Uber Eats、foodpanda、Uber、高鐵和台鐵線上購票、訂房、機票。超商、全聯、保費、電信費、Amazon 不算。", "中油Pay 算網路消費 3%，整理文章寫到 12/31 最高 6%。7-11 用 icash Pay 6%（到 12/31）：要登錄，每月限 6,000 名，上限 200 點。這裡沒有算。", "其他消費 1%。Claude 不在指定平台名單。"],
   "links": [
+    ["官網網路消費清單", "https://event.esunbank.com.tw/credit/ubear/list.html"],
     ["官網", "https://www.esunbank.com/zh-tw/personal/credit-card/intro/bank-card/u-bear"],
     ["官方問答", "https://www.esunbank.com/zh-tw/about/faq/content?q=credit_card%2F141"]
   ]
