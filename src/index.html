@@ -8,12 +8,12 @@
 <header><nav class="in" aria-label="頁面"><a href="#find">查一筆</a><a href="#relay">刷滿換卡</a><a href="#mine">我的卡</a><a href="#market">市面的卡</a><a href="#compare">要不要辦</a></nav></header>
 <main>
 <section id="v-find"><div class="band"><div class="in"><h1>這筆刷哪張卡</h1>
-<form id="f" class="ask"><label for="q">店家<input id="q" value="海底撈" autocomplete="off" enterkeyhint="done"></label><label for="a">金額<input id="a" inputmode="numeric" value="2000"></label><label for="cat">類別<select id="cat"></select></label></form>
+<form id="f" class="ask"><label for="q">店家<input id="q" placeholder="輸入店名" autocomplete="off" enterkeyhint="done"></label><label for="a">金額<input id="a" inputmode="numeric" placeholder="輸入金額"></label><label for="cat">類別<select id="cat"></select></label></form>
 <div class="row" id="chips" aria-label="常用店家"></div><div class="row" id="pay" aria-label="付款方式" style="padding-top:6px"></div>
 <label class="chk" id="mallw" for="mall" hidden style="margin-top:8px"><input type="checkbox" id="mall">結帳是百貨或商場統一收銀（簽單不是店名）</label>
 <div id="duel" aria-live="polite"><div class="side" id="dA"></div><div class="side" id="dB"></div></div><p id="say" aria-live="polite"></p><div id="acts"><button type="button" class="btn ghost" id="log" hidden></button><a class="btn ghost" href="#pick" id="pkl"></a></div></div></div>
 <div class="in" id="nx"><h2>這家店刷滿後換哪張</h2><ol class="st" id="nxs"></ol><p id="nxt"></p></div>
-<div class="in lists"><div><h2>我有的卡</h2><div id="lA"></div></div><div><h2>市面前六名</h2><div id="lB"></div></div></div>
+<div class="in lists" id="ls"><div><h2>我有的卡</h2><div id="lA"></div></div><div><h2>市面前六名</h2><div id="lB"></div></div></div>
 <div id="tip"><div class="in" id="tips"></div></div>
 <div class="in sec" id="news"><h2>最近更新</h2><dl id="nl"></dl></div></section>
 <section id="v-pick" hidden><div class="band"><div class="in"><h1>選你有的卡</h1><p>點一下就選起來。只存在這台裝置，不會傳出去。</p></div></div><div class="in sec"><div id="pk"></div></div><div class="in sec" id="opw" style="padding-top:0"><h2>等級和登錄</h2><p>這些會影響回饋率，照你現在的狀況選。</p><div id="ops"></div><div class="btns"><a class="btn" href="#find">好了，去查一筆</a><button type="button" class="btn ghost" id="cp">複製設定連結</button></div><p id="cpm" style="margin-top:10px;color:var(--soft)">換手機或電腦時，打開設定連結就會帶入同樣的卡。</p></div></section>

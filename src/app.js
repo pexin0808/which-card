@@ -54,8 +54,8 @@ const line = (r, P = []) => { const pm = P.map(p => E.promoLine(p, ALL[r.id])).f
 const steps = C => { const seen = {}; return C.map(s => { const c = ALL[s.id], x = seen[s.id]; seen[s.id] = 1; const w = [s.anyPay ? '' : payText(s).replace(/^用 ?/, ''), planText(s), s.payNote].filter(Boolean).join('，') || '付款方式不限'; return `<li style="--c:${c.col}"><b>${pc(s.r * 100)}</b><em>${s.room === Infinity ? '不限' : (x ? '再刷 ' : '刷 ') + n(s.room) + ' 元'}</em><span>${c.full}<small>${esc(w)}</small></span></li>`; }).join(''); };
 
 // ---- 查一筆
-let pay = 'any', cat = E.other, miss = false, bestA = null;
-const match = () => { $('mall').checked = false; const m = E.findCat($('q').value); miss = !m && !!$('q').value.trim(); cat = m || E.other; $('cat').value = cat.id; draw(); };
+let pay = 'any', cat = E.other, miss = false, picked = false, bestA = null; // picked＝已經知道要查哪一類（有店名，或自己選了類別）
+const match = () => { $('mall').checked = false; const m = E.findCat($('q').value); picked = !!$('q').value.trim(); miss = !m && picked; cat = m || E.other; $('cat').value = picked ? cat.id : ''; draw(); };
 const side = (t, r, empty) => `<p>${t}</p>` + (r && r.v ? face(ALL[r.id], 'button', 'type="button" ' + go(r.id)) + `<p class="num">${pc(r.p)}</p><p class="how">拿回 ${n(r.v)} 元<br>${payText(r)}</p>` : `${S.owned.length ? '<p class="num">0%</p>' : ''}<p class="how">${empty}</p>`);
 function draw() {
   const a = num($('a').value), q = $('q').value, M = ids(mine()), O = ids(rest()), c = { ...ctx(q), cat };
@@ -64,7 +64,9 @@ function draw() {
   // 有「限獨立店」的方案時，才問是不是開在百貨裡
   const mallRule = cat.pays.length > 1 && M.some(id => ALL[id].rules.some(r => r.noMall && r.stores && !(r.until < today) && anyHit(r.stores, norm(q))));
   $('mallw').hidden = !mallRule || ['shop', 'delivery'].includes(cat.id); c.mall = !$('mallw').hidden && $('mall').checked;
-  if (!a) { $('say').textContent = '輸入金額就會比較。'; return; }
+  const wait = !picked || !a; // 還沒填完就收起結果，不留上一筆的
+  for (const i of ['duel', 'ls']) $(i).hidden = wait;
+  if (wait) { for (const i of ['log', 'nx', 'tip']) $(i).hidden = true; $('say').textContent = picked ? '再輸入金額，就會告訴你刷哪張。' : a ? '再輸入店家，就會告訴你刷哪張。' : '輸入店家和金額，就會告訴你刷哪張。'; return; }
   const A = E.rank(M, c, a, pay), B = E.rank(O, c, a, pay).filter(r => r.v), x = A[0] && A[0].v ? A[0] : null, y = B[0], d = (y ? y.v : 0) - (x ? x.v : 0);
   bestA = x;
   $('dA').innerHTML = side('我手上最好的', x, M.length ? '你的卡在這裡沒有回饋' : '先選你有的卡，才能比較');
@@ -187,7 +189,7 @@ function drawCompare() {
 }
 
 // ---- 固定內容、事件、換頁
-$('cat').innerHTML = cats.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
+$('cat').innerHTML = '<option value="">自動判斷</option>' + cats.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
 $('chips').innerHTML = site.chips.map(x => `<button type="button">${x}</button>`).join('');
 $('pay').innerHTML = [['any', '幫我選付款方式'], ['ap', 'Apple Pay'], ['card', '實體卡'], ['line', 'LINE Pay'], ['jk', '街口'], ['tp', '台新 Pay'], ['op', 'OPEN錢包'], ['ic', 'icash Pay'], ['px', '全支付']].map(([k, t]) => `<button type="button" data-p="${k}" aria-pressed="${k === 'any'}">${t}</button>`).join('');
 $('nl').innerHTML = site.news.map(([d, x]) => `<div><dt>${d.replace(/-/g, '/')}</dt><dd>${esc(x)}</dd></div>`).join('');
@@ -195,7 +197,7 @@ $('chg').innerHTML = site.changes.map(x => `<li>${esc(x)}</li>`).join('');
 $('ck').textContent = `規則查證日 ${site.checked.replace(/-/g, '/')}，收錄 ${cards.length} 張卡。`;
 if (site.repo) $('gh').innerHTML = `資料有錯或想加卡：<a href="${site.repo}" target="_blank" rel="noopener">到 GitHub 修改</a>`;
 $('q').addEventListener('input', match); $('a').addEventListener('input', draw); $('mall').addEventListener('input', draw);
-$('cat').addEventListener('change', () => { cat = cats.find(c => c.id === $('cat').value); $('q').value = ''; miss = false; draw(); });
+$('cat').addEventListener('change', () => { const c = cats.find(c => c.id === $('cat').value); picked = !!c; cat = c || E.other; $('q').value = ''; miss = false; draw(); });
 $('pay').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; pay = b.dataset.p; for (const x of $('pay').children) x.setAttribute('aria-pressed', x === b); draw(); });
 $('chips').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { $('q').value = b.textContent; match(); } });
 $('f').addEventListener('submit', e => { e.preventDefault(); $('q').blur(); });
