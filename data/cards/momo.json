@@ -25,9 +25,17 @@
       "only": true
     },
     {
-      "stores": ["appstore", "app store", "applecom", "apple.com", "icloud", "googleplay", "youtube", "spotify"],
+      "stores": ["appstore", "app store", "applecom", "apple.com", "icloud", "googleplay", "youtube", "spotify", "tiktok"],
       "base": 0,
       "note": "不給回饋",
+      "only": true
+    },
+    {
+      "cats": ["abroad"],
+      "stores": ["/^(歐洲|英國|法國|德國|義大利|西班牙|葡萄牙|荷蘭|比利時|奧地利|捷克|匈牙利|波蘭|希臘|丹麥|瑞典|挪威|芬蘭|冰島|愛爾蘭|克羅埃西亞|斯洛維尼亞|斯洛伐克|保加利亞|羅馬尼亞|愛沙尼亞|拉脫維亞|立陶宛|盧森堡|馬爾他|賽普勒斯|列支敦斯登|巴黎|倫敦|羅馬|米蘭|柏林|慕尼黑|維也納|布拉格|阿姆斯特丹|巴塞隆納|馬德里)$/"],
+      "both": true,
+      "base": 0,
+      "note": "歐洲實體店不給回饋",
       "only": true
     },
     {
@@ -37,7 +45,7 @@
       "only": true
     }
   ],
-  "facts": ["momo 購物網 3% mo 幣，每期上限 2,000，適用到 2027 年 1 月帳單，之後回到每期 1,000。", "站內指定品牌再 +2% 到 4%，單筆滿 300 元，不用登錄，到 12/31。這裡沒有算。", "要直接刷卡。改用第三方支付可能只剩 1%。", "其他消費 1% 現金回饋，保費 0.5%。YouTube、Spotify、Apple、Google、超商、全聯沒有回饋。分期沒有回饋。", "2027 年的規則還沒查到，這是 2026 年的。"],
+  "facts": ["momo 購物網 3% mo 幣，每期上限 2,000，適用到 2027 年 1 月帳單，之後回到每期 1,000。", "站內指定品牌再 +2% 到 4%，單筆滿 300 元，不用登錄，到 12/31。這裡沒有算。", "要直接刷卡。改用第三方支付可能只剩 1%。", "其他消費 1% 現金回饋，保費 0.5%。YouTube、Spotify、TikTok、Apple、Google、超商、全聯和歐洲實體店沒有回饋。分期沒有回饋。", "2027 年的規則還沒查到，這是 2026 年的。"],
   "links": [
     ["官網", "https://www.fubon.com/banking/Personal/credit_card/all_card/momo/momo.htm"]
   ]

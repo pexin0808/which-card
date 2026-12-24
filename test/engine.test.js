@@ -275,3 +275,46 @@ test('12/23 補核對：台新 LINE Pay 券、Unicard 百大名單、U Bear', ()
   for (const q of ['台亞', '福懋']) assert.deepEqual([best('unicard', q, 1000, 'card').v, best('unicard', q, 1000, 'line').v], [0, 25], q);
   assert.equal(best('ubear', '巷口麵店', 1000, 'ic').v, 30);
 });
+
+test('12/25 照官網修正的規則', () => {
+  const v = (id, q, pay = 'card', o) => best(id, q, 1000, pay, o).v;
+  for (const q of ['Suica', 'PASMO', 'ICOCA', '雲朗', '台灣Bolt']) assert.equal(v('ts', q), 33, q);
+  for (const q of ['肯德基', '必勝客', '摩斯']) assert.deepEqual([v('ts', q, 'line'), v('ts', q, 'line', { opts: { ts: { coupon: true } } }), v('ts', q)], [23, 38, 3], q);
+  for (const q of ['LAWSON', 'BicCamera', '韓國 GS25', '韓國 DAISO']) assert.equal(v('ts', q, 'tp'), 38, '台新 Pay+ ' + q);
+  assert.equal(v('ts', '日本全家', 'tp'), 0, '不在台新 Pay+ 列出的店');
+  assert.equal(E.findCat('韓國 DAISO').id, 'krth', '不是台灣的大創');
+  for (const q of ['東南旅遊', '雄獅旅遊', '可樂旅遊']) assert.equal(v('ubotm', q), 60, q);
+  for (const q of ['喜鴻假期', '燦星旅遊', '易飛']) assert.equal(v('ubotm', q), 10, q + ' 不在 M卡 6 家旅行社');
+  assert.deepEqual([v('ubear', '露天'), v('ubear', 'Google One'), v('ubear', '麥當勞'), v('ubear', '麥當勞', 'line')], [30, 100, 0, 0]);
+  assert.deepEqual([v('momo', '法國'), v('momo', '東京'), v('momo', 'TikTok')], [0, 10, 0]);
+});
+
+test('聯邦吉鶴 2027 年新制', () => {
+  const on = { opts: { u: { auto: true, reg: true } } }, jan = { date: new Date(2027, 0, 5) }, dec = { date: new Date(2026, 11, 31) }, jul = { date: new Date(2027, 6, 1) };
+  const v = (q, pay, d, a = 1000) => [best('u', q, a, pay, d).v, best('u', q, a, pay, { ...d, ...on }).v];
+  assert.deepEqual([v('巷口麵店', 'card', dec), v('巷口麵店', 'card', jan), v('巷口麵店', 'card', jul)], [[10, 10], [10, 20], [10, 10]], '沒勾扣繳就只有 1%');
+  assert.deepEqual([v('東京', 'card', jan), v('東京', 'ap', jan)], [[25, 35], [25, 60]]);
+  assert.deepEqual([v('日本7-11', 'card', jan), v('日本7-11', 'ap', jan)], [[55, 65], [55, 90]], '最高 9%');
+  assert.deepEqual([v('唐吉訶德', 'card', dec), v('唐吉訶德', 'card', jan)], [[55, 55], [25, 35]], '1/1 起不是熱門店');
+  assert.deepEqual([v('哈利波特影城', 'card', dec)[0], v('哈利波特影城', 'card', jan)[0]], [25, 55]);
+  for (const q of ['UNIQLO', '大創', 'LOPIA', 'icolor']) assert.deepEqual([v(q, 'card', jan), v(q, 'line', jan)], [[50, 60], [10, 20]], q);
+  assert.equal(v('東京', 'ap', jan, 30000)[1], 1650, 'Apple Pay 加碼每月上限 600 元');
+  assert.deepEqual([v('保費', 'card', jan), v('全聯', 'card', jan), v('德國', 'card', jan)], [[0, 0], [0, 0], [0, 0]]);
+});
+
+test('玉山 2027 年換名單', () => {
+  const dec = { date: new Date(2026, 11, 31) }, jan = { date: new Date(2027, 0, 5) }, apr = { date: new Date(2027, 3, 1) };
+  const v = (id, q, pay, d, a = 1000) => best(id, q, a, pay, d).v;
+  assert.deepEqual([v('unicard', '巷口麵店', 'jk', dec), v('unicard', '巷口麵店', 'jk', jan), v('unicard', '巷口麵店', 'line', jan)], [35, 10, 35], '街口移出百大');
+  assert.deepEqual([v('unicard', '屈臣氏', 'card', dec), v('unicard', '屈臣氏', 'card', jan), v('unicard', '屈臣氏', 'line', jan)], [35, 10, 35]);
+  for (const q of ['美廉社', '好樂迪', '秀泰影城']) assert.deepEqual([v('unicard', q, 'card', dec), v('unicard', q, 'card', jan)], [10, 35], q);
+  assert.deepEqual([v('kuma', '巷口麵店', 'jk', dec), v('kuma', '巷口麵店', 'jk', jan), v('kuma', '巷口麵店', 'jk', apr)], [5, 65, 5], '熊本熊綁街口 6.5% 只到 3/31');
+  assert.deepEqual([v('kuma', '日本松本清', 'card', dec, 10000), v('kuma', '日本松本清', 'card', jan, 10000), v('kuma', '日本松本清', 'card', apr, 10000)], [750, 650, 250], '上限 500 降為 400');
+  for (const q of ['7-11', '麥當勞', '福懋']) assert.equal(v('kuma', q, 'jk', jan), 0, q);
+});
+
+test('永豐幣倍卡延長到 2027/6/30', () => {
+  const at = (m, o) => best('dual', '東京', 1000, 'ap', { date: new Date(2027, m, 1), opts: { dual: o || {} } }).v;
+  assert.deepEqual([at(0), at(5), at(6)], [60, 60, 20]);
+  assert.deepEqual([at(0, { newap: true }), at(0, { newap27: true })], [60, 80], '新申辦加碼各算各的半年');
+});

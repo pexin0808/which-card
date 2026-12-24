@@ -66,7 +66,7 @@
       "only": true
     },
     {
-      "stores": ["麥當勞", "新光三越", "康是美", "大樹", "ikea", "宜家", "/^net$/", "美廉社", "燦坤", "全國電子", "神腦"],
+      "stores": ["麥當勞", "新光三越", "康是美", "大樹", "ikea", "宜家", "/^net$/", "美廉社", "燦坤", "全國電子", "神腦", "richart mart"],
       "notStores": ["萊爾富", "ok超商"],
       "pay": ["tp"],
       "base": {
@@ -77,6 +77,38 @@
         }
       },
       "plan": "Pay著刷"
+    },
+    {
+      "cats": ["jphot"],
+      "stores": ["lawson", "羅森", "biccamera"],
+      "both": true,
+      "pay": ["tp"],
+      "base": {
+        "by": "level",
+        "values": {
+          "1": 0.013,
+          "2": 0.038
+        }
+      },
+      "plan": "Pay著刷",
+      "note": "台新 Pay+ 日韓指定店，免 1.5% 國外手續費",
+      "payNote": "在台新 Pay 選「海外支付」"
+    },
+    {
+      "cats": ["krth"],
+      "stores": ["gs25", "daiso", "大創"],
+      "both": true,
+      "pay": ["tp"],
+      "base": {
+        "by": "level",
+        "values": {
+          "1": 0.013,
+          "2": 0.038
+        }
+      },
+      "plan": "Pay著刷",
+      "note": "台新 Pay+ 日韓指定店，免 1.5% 國外手續費",
+      "payNote": "在台新 Pay 選「海外支付」"
     },
     {
       "cats": ["cvs", "pxmart", "tax", "easy", "tel", "costco"],
@@ -98,7 +130,7 @@
       "only": true
     },
     {
-      "stores": ["詹記", "萬客什鍋", "海底撈", "屋馬", "茶六", "新村站著吃", "燒肉政宗", "碳佐麻里", "雞湯大叔", "gonna", "/^brun(?!ch)/", "cafeacme", "antipodean", "貳樓", "樂子", "fakesober", "draftland", "臺虎", "台虎", "/^abv/", "bartcrc", "barhome", "phowa", "moonrock", "台灣代駕", "motodomo", "50嵐", "得正", "五桐號", "龜記", "ugtea", "叮哥", "cafe!n", "arabica", "composecoffee", "茶之魔手", "八曜和茶"],
+      "stores": ["詹記", "萬客什鍋", "海底撈", "屋馬", "茶六", "新村站著吃", "燒肉政宗", "碳佐麻里", "雞湯大叔", "gonna", "/^brun(?!ch)/", "cafeacme", "antipodean", "貳樓", "樂子", "fakesober", "draftland", "臺虎", "台虎", "/^abv/", "bartcrc", "barhome", "phowa", "moonrock", "台灣代駕", "motodomo", "50嵐", "得正", "五桐號", "龜記", "ugtea", "叮哥", "cafe!n", "arabica", "composecoffee", "茶之魔手", "八曜和茶", "愛車管家"],
       "pay": ["ap", "card", "line", "tp"],
       "until": "2026-12-31",
       "noMall": true,
@@ -143,7 +175,7 @@
       "note": "限獨立店或官網，透過百貨、商場收銀的不算"
     },
     {
-      "stores": ["詹記", "萬客什鍋", "海底撈", "屋馬", "茶六", "新村站著吃", "燒肉政宗", "碳佐麻里", "雞湯大叔", "gonna", "/^brun(?!ch)/", "antipodean", "貳樓", "樂子", "thediner", "fakesober", "draftland", "臺虎", "台虎", "/^abv/", "bartcrc", "barhome", "phowa", "moonrock", "台灣代駕", "motodomo", "50嵐", "得正", "五桐號", "龜記", "ugtea", "叮哥", "可不可", "一沐日", "大茗", "/^青山/", "季緣", "路易莎", "louisa", "cafe!n", "arabica", "composecoffee", "万茶川", "萬茶川", "akimatcha", "oriimatcha", "nakamatcha", "壽司郎", "藏壽司", "起家雞", "橋村", "thesliceshop"],
+      "stores": ["詹記", "萬客什鍋", "海底撈", "屋馬", "茶六", "新村站著吃", "燒肉政宗", "碳佐麻里", "雞湯大叔", "gonna", "/^brun(?!ch)/", "antipodean", "貳樓", "樂子", "thediner", "fakesober", "draftland", "臺虎", "台虎", "/^abv/", "bartcrc", "barhome", "phowa", "moonrock", "台灣代駕", "motodomo", "50嵐", "得正", "五桐號", "龜記", "ugtea", "叮哥", "可不可", "一沐日", "大茗", "/^青山/", "季緣", "路易莎", "louisa", "cafe!n", "arabica", "composecoffee", "万茶川", "萬茶川", "akimatcha", "oriimatcha", "nakamatcha", "壽司郎", "藏壽司", "起家雞", "橋村", "thesliceshop", "愛車管家"],
       "pay": ["ap", "card", "line", "tp"],
       "from": "2027-01-01",
       "until": "2027-03-31",
@@ -202,7 +234,7 @@
       },
       "plan": "好饗刷",
       "notStores": ["星聚點"],
-      "stores": ["oncor", "sing!go", "sing go", "晶華", "晶泉", "晶英", "捷絲旅", "君品", "雲品", "翰品", "兆品", "品文旅", "萬豪", "喜來登", "萬麗", "萬怡", "然一", "寒舍", "艾美", "賦樂", "宿之酒店", "雅樂軒", "威斯汀", "萬楓", "moxy", "潔西", "煙波", "老爺", "福華", "華安", "漢來", "君悅", "洲際", "寒沐", "/^w(hotel|飯店)/"]
+      "stores": ["oncor", "sing!go", "sing go", "晶華", "晶泉", "晶英", "捷絲旅", "君品", "雲品", "翰品", "兆品", "品文旅", "萬豪", "喜來登", "萬麗", "萬怡", "然一", "寒舍", "艾美", "賦樂", "宿之酒店", "雅樂軒", "威斯汀", "萬楓", "moxy", "潔西", "煙波", "老爺", "福華", "華安", "漢來", "君悅", "洲際", "寒沐", "/^w(hotel|飯店)/", "雲朗"]
     },
     {
       "cats": ["hyper", "drug", "trans", "gas"],
@@ -216,7 +248,7 @@
         }
       },
       "plan": "天天刷",
-      "stores": ["line go", "全國特急電", "evoasis", "evalue", "uspace", "車麻吉", "autopass", "佑全", "智生活"]
+      "stores": ["line go", "全國特急電", "evoasis", "evalue", "uspace", "車麻吉", "autopass", "佑全", "智生活", "/^台灣bolt/"]
     },
     {
       "cats": ["dept", "jpbrand", "home"],
@@ -230,7 +262,7 @@
         }
       },
       "plan": "大筆刷",
-      "notStores": ["美麗華", "環球購物", "太平洋百貨", "明曜百貨", "大葉高島屋", "garden city", "大巨蛋", "bellavita", "att 4 fun", "noke", "忠泰樂生活", "宏匯", "台茂", "大江購物", "大江國際", "耐斯廣場", "新月廣場", "citylink", "秀泰生活", "/^大江$/"]
+      "notStores": ["美麗華", "環球購物", "太平洋百貨", "明曜百貨", "大葉高島屋", "garden city", "大巨蛋", "bellavita", "att 4 fun", "noke", "忠泰樂生活", "宏匯", "台茂", "大江購物", "大江國際", "耐斯廣場", "新月廣場", "citylink", "秀泰生活", "/^大江$/", "global mall"]
     },
     {
       "cats": ["shop", "app", "stream", "ai"],
@@ -257,7 +289,7 @@
         }
       },
       "plan": "玩旅刷",
-      "stores": ["/^grab/", "wowpass", "airsim"]
+      "stores": ["/^grab/", "wowpass", "airsim", "suica", "pasmo", "icoca", "西瓜卡"]
     },
     {
       "cats": ["travel"],
@@ -295,6 +327,49 @@
       "plan": "Pay著刷",
       "payNote": "結帳頁要有 LINE Pay",
       "only": true
+    },
+    {
+      "stores": ["肯德基", "必勝客", "pizzahut", "摩斯"],
+      "pay": ["line"],
+      "if": {
+        "coupon": true,
+        "level": 2
+      },
+      "until": "2026-12-31",
+      "base": 0.023,
+      "bonus": [
+        [0.015, "coupon"]
+      ],
+      "plan": "Pay著刷",
+      "note": "已領加碼券 +1.5%"
+    },
+    {
+      "stores": ["肯德基", "必勝客", "pizzahut", "摩斯"],
+      "pay": ["line"],
+      "if": {
+        "coupon": true,
+        "level": 2
+      },
+      "from": "2027-01-01",
+      "until": "2027-03-31",
+      "base": 0.023,
+      "bonus": [
+        [0.007, "coupon27"]
+      ],
+      "plan": "Pay著刷",
+      "note": "已領加碼券 +0.7%"
+    },
+    {
+      "stores": ["肯德基", "必勝客", "pizzahut", "摩斯"],
+      "pay": ["line"],
+      "base": {
+        "by": "level",
+        "values": {
+          "1": 0.013,
+          "2": 0.023
+        }
+      },
+      "plan": "Pay著刷"
     },
     {
       "notCats": ["fast", "@abroad"],
@@ -357,7 +432,7 @@
       "plan": "Pay著刷"
     }
   ],
-  "facts": ["在 Richart Life App 切方案，每天一次，當天都用同一個方案。", "Chill刷 10%，餐廳酒吧：海底撈、詹記、萬客什鍋、屋馬、茶六、新村站著吃、燒肉政宗、碳佐麻里、雞湯大叔、貳樓、樂子、臺虎精釀、ABV 等。", "Chill刷 10%，飲料咖啡：50嵐、得正、五桐號、龜記、UG TEA、叮哥茶飲、CAFE!N、%Arabica、COMPOSE COFFEE。茶之魔手、八曜和茶因品牌名稱規範從活動頁拿掉，官網寫交易照樣回饋。", "Chill刷 5%：Netflix、Disney+、饗饗、NAGOMI、World Gym、健身工廠、Anytime Fitness、Nike、Adidas、New Balance、lululemon、樂天 Kobo、讀墨、Pinkoi 等。", "2027/1/1 到 3/31 是 Chill刷 2.0，店家換一批，這裡會自動換。10% 多了壽司郎、藏壽司、起家雞、橋村炸雞、The Slice Shop，和可不可、一沐日、大茗、青山、季緣、路易莎、万茶川。5% 多了寵物公園、魚中魚、東森寵物、汪喵星球、怪獸部落、寵物好事、寵物樂園，和 HAY、瑪黑家居、眠豆腐、UR LIVING。", "Chill刷 2.0 名單沒有：茶之魔手、八曜和茶、cafe ACME、饗饗、NAGOMI、PUMA、Onitsuka Tiger、HOKA、Salomon、Apple 直營店、Studio A、STRAIGHT A、GoPro、三星和淘寶。這些 1/1 起改照其他方案算，淘寶切數趣刷還是 3.3%。", "Chill刷收 Apple Pay、實體卡、LINE Pay、台新 Pay。只算獨立店面和品牌官網。透過百貨、商場、飯店收銀，或透過外送、網購平台買的只有 0.3%。開在商場裡、但店家自己收款（簽單或刷卡通知是店名）的，照條文可以算。", "Pay著刷：台新 Pay 3.8%（7-11、全家、新光三越、康是美、IKEA、麥當勞等），LINE Pay、全盈+PAY 2.3%。LINE Pay 領到加碼券，2026/12/31 前再 +1.5%，每月上限 500 點；2027/1/1 到 3/31 降為 +0.7%，每月上限 300 點，合計 3%，約刷 42,857 元拿滿。", "LINE Pay 加碼券每月要各領一次，限 25 萬張，並綁定台新 LINE 官方帳號的個人化服務。1 月券 12/31 10:00 開領，2 月券 1/29 10:00，3 月券 2/26 10:00，錯過不能補領。限台灣、台幣交易。", "有台新的合作網站寫 Chill刷 也能疊加 LINE Pay 券，共 11.5%。官網只寫搭配 Pay著刷，2027 年也一樣，所以這裡沒有算。", "保費新戶券（2027/1/1 到 3/31）：2026 年沒用台新卡繳過保費，或繳 1,000 元以下的人，首筆保費 +6%，上限 500 點，搭配假日刷最高 8%。12/29 10:00 開領，限 30 萬張。躉繳、投資型不算。這裡沒有算。", "Chill刷 也有三星商城和三星智慧館街邊店（不含百貨），官網沒寫回饋率，這裡沒有算。", "好饗刷 3.3%：全台餐飲、Uber Eats、foodpanda、錢櫃、好樂迪、享溫馨、拓元、KKTIX、年代、寬宏、OPENTIX、FunNow。連鎖飲料店和速食店不算，星聚點不在名單。國內飯店只有指定集團：晶華（含捷絲旅、晶英）、雲朗（君品、雲品、翰品、兆品）、萬豪、喜來登、煙波、老爺、福華、漢來、君悅、高雄和台中勤美洲際、礁溪寒沐等，住宿券、餐券不算。其他國內飯店 0.3%；在訂房平台選到店付款，也不算玩旅刷。", "天天刷 3.3%：寶雅、屈臣氏、康是美、杏一、大樹、丁丁，高鐵、台鐵、台灣大車隊、Uber、yoxi、LINE GO，萬家福（家樂福）、LOPIA、唐吉訶德，中油直營、全國加油站、充電站。iRent、和運、格上不在名單。", "大筆刷 3.3%：新光三越、SOGO、遠百、微風、台北101、誠品、京站、夢時代、LaLaport、三井和華泰 Outlet，IKEA、特力屋、宜得利，UNIQLO、GU、ZARA、NET。美麗華、環球、台茂、大江、宏匯、CITYLINK、秀泰生活、大葉高島屋不在名單。數趣刷 3.3%：蝦皮、momo、PChome、酷澎、淘寶、Amazon、東森、博客來、Netflix、Disney+、Steam、Claude、ChatGPT。玩旅刷 3.3%：海外、訂房、航空。", "玩旅刷的航空公司：華航、長榮、星宇、虎航、國泰航空、華信、立榮、樂桃、阿聯酋、亞航、酷航、捷星、新航、日航、越捷，限官網或實體櫃檯。ANA、大韓、聯合、達美等不在名單，台幣結帳只有 0.3%，外幣結帳才算海外消費。", "每期加碼消費以永久額度加 30 萬元為限，超過才剩 0.3%。", "假日刷：國定假日不限通路 2%。每筆無條件捨去。"],
+  "facts": ["在 Richart Life App 切方案，每天一次，當天都用同一個方案。", "Chill刷 10%，餐廳酒吧：海底撈、詹記、萬客什鍋、屋馬、茶六、新村站著吃、燒肉政宗、碳佐麻里、雞湯大叔、貳樓、樂子、臺虎精釀、ABV 等。", "Chill刷 10%，飲料咖啡：50嵐、得正、五桐號、龜記、UG TEA、叮哥茶飲、CAFE!N、%Arabica、COMPOSE COFFEE。茶之魔手、八曜和茶因品牌名稱規範從活動頁拿掉，官網寫交易照樣回饋。", "Chill刷 5%：Netflix、Disney+、饗饗、NAGOMI、World Gym、健身工廠、Anytime Fitness、Nike、Adidas、New Balance、lululemon、樂天 Kobo、讀墨、Pinkoi 等。", "2027/1/1 到 3/31 是 Chill刷 2.0，店家換一批，這裡會自動換。10% 多了壽司郎、藏壽司、起家雞、橋村炸雞、The Slice Shop，和可不可、一沐日、大茗、青山、季緣、路易莎、万茶川。5% 多了寵物公園、魚中魚、東森寵物、汪喵星球、怪獸部落、寵物好事、寵物樂園，和 HAY、瑪黑家居、眠豆腐、UR LIVING。", "Chill刷 2.0 名單沒有：茶之魔手、八曜和茶、cafe ACME、饗饗、NAGOMI、PUMA、Onitsuka Tiger、HOKA、Salomon、Apple 直營店、Studio A、STRAIGHT A、GoPro、三星和淘寶。這些 1/1 起改照其他方案算，淘寶切數趣刷還是 3.3%。", "Chill刷收 Apple Pay、實體卡、LINE Pay、台新 Pay。只算獨立店面和品牌官網。透過百貨、商場、飯店收銀，或透過外送、網購平台買的只有 0.3%。開在商場裡、但店家自己收款（簽單或刷卡通知是店名）的，照條文可以算。", "Pay著刷：台新 Pay 3.8%（7-11、全家、新光三越、康是美、IKEA、麥當勞等），LINE Pay、全盈+PAY 2.3%。LINE Pay 領到加碼券，2026/12/31 前再 +1.5%，每月上限 500 點；2027/1/1 到 3/31 降為 +0.7%，每月上限 300 點，合計 3%，約刷 42,857 元拿滿。", "日本、韓國用台新 Pay+（海外支付）也是 3.8%，免 1.5% 國外手續費：日本 LAWSON、BIC CAMERA，韓國 GS25、DAISO 等，要切「Pay著刷」。", "肯德基、必勝客、摩斯用 LINE Pay 並切「Pay著刷」是 2.3%，加碼券可以疊加。刷台新卡另有套餐：肯德基、必勝客輸入代碼（多數到 2027/1/31），摩斯每週五在 Richart Life 領 88 折券。套餐優惠這裡沒有算。", "LINE Pay 加碼券每月要各領一次，限 25 萬張，並綁定台新 LINE 官方帳號的個人化服務。1 月券 12/31 10:00 開領，2 月券 1/29 10:00，3 月券 2/26 10:00，錯過不能補領。限台灣、台幣交易。", "有台新的合作網站寫 Chill刷 也能疊加 LINE Pay 券，共 11.5%。官網只寫搭配 Pay著刷，2027 年也一樣，所以這裡沒有算。", "保費新戶券（2027/1/1 到 3/31）：2026 年沒用台新卡繳過保費，或繳 1,000 元以下的人，首筆保費 +6%，上限 500 點，搭配假日刷最高 8%。12/29 10:00 開領，限 30 萬張。躉繳、投資型不算。這裡沒有算。", "Chill刷 也有三星商城和三星智慧館街邊店（不含百貨），官網沒寫回饋率，這裡沒有算。", "好饗刷 3.3%：全台餐飲、Uber Eats、foodpanda、錢櫃、好樂迪、享溫馨、拓元、KKTIX、年代、寬宏、OPENTIX、FunNow。連鎖飲料店和速食店不算，星聚點不在名單。國內飯店只有指定集團：晶華（含捷絲旅、晶英）、雲朗（君品、雲品、翰品、兆品）、萬豪、喜來登、煙波、老爺、福華、漢來、君悅、高雄和台中勤美洲際、礁溪寒沐等，住宿券、餐券不算。其他國內飯店 0.3%；在訂房平台選到店付款，也不算玩旅刷。", "天天刷 3.3%：寶雅、屈臣氏、康是美、杏一、大樹、丁丁，高鐵、台鐵、台灣大車隊、Uber、yoxi、LINE GO，萬家福（家樂福）、LOPIA、唐吉訶德，中油直營、全國加油站、充電站。iRent、和運、格上不在名單。", "大筆刷 3.3%：新光三越、SOGO、遠百、微風、台北101、誠品、京站、夢時代、LaLaport、三井和華泰 Outlet，IKEA、特力屋、宜得利，UNIQLO、GU、ZARA、NET。美麗華、環球、台茂、大江、宏匯、CITYLINK、秀泰生活、大葉高島屋不在名單。數趣刷 3.3%：蝦皮、momo、PChome、酷澎、淘寶、Amazon、東森、博客來、Netflix、Disney+、Steam、Claude、ChatGPT。玩旅刷 3.3%：海外、訂房、航空、Suica 等日本交通卡儲值。", "玩旅刷的航空公司：華航、長榮、星宇、虎航、國泰航空、華信、立榮、樂桃、阿聯酋、亞航、酷航、捷星、新航、日航、越捷，限官網或實體櫃檯。ANA、大韓、聯合、達美等不在名單，台幣結帳只有 0.3%，外幣結帳才算海外消費。", "每期加碼消費以永久額度加 30 萬元為限，超過才剩 0.3%。", "假日刷：國定假日不限通路 2%。每筆無條件捨去。"],
   "links": [
     ["官網方案總覽", "https://mkp.taishinbank.com.tw/s/2025/RichartCard_2025/index.html"],
     ["官網方案與通路", "https://www.taishinbank.com.tw/TSB/personal/credit/intro/overview/future/ab46dfa7-5d88-11f1-b50f-0050568c09e3"],

@@ -59,7 +59,7 @@
     {
       "cats": ["travel"],
       "stores": ["台鐵", "臺鐵", "國光客運", "統聯", "和欣", "葛瑪蘭", "uber", "line go", "linego", "yoxi", "大車隊", "大都會", "和運", "格上", "聯邦租車", "klook", "kkday", "funnow", "萬達通", "eztravel", "易遊網", "asiayo", "山富", "五福旅遊", "東南旅遊", "鳳凰旅遊", "康福"],
-      "notStores": ["uber eats", "ubereats", "高鐵"],
+      "notStores": ["uber eats", "ubereats", "高鐵", "喜鴻", "燦星", "易飛", "ezfly", "加利利", "行健旅遊", "理想旅遊", "長汎"],
       "pay": ["card"],
       "until": "2026-12-31",
       "bonus": [
