@@ -318,3 +318,12 @@ test('永豐幣倍卡延長到 2027/6/30', () => {
   assert.deepEqual([at(0), at(5), at(6)], [60, 60, 20]);
   assert.deepEqual([at(0, { newap: true }), at(0, { newap27: true })], [60, 80], '新申辦加碼各算各的半年');
 });
+
+test('只輸入國外店名，不會當成國內店', () => {
+  const jan = { date: new Date(2027, 0, 12) };
+  assert.deepEqual(['樂天世界', '吉卜力公園', 'Sugi藥妝', '杉藥局', '康是美藥妝'].map(q => E.findCat(q).id), ['krth', 'jp', 'jp', 'jp', 'drug']);
+  for (const q of ['樂天世界', '吉卜力公園']) assert.equal(best('live', q, 1000, 'card').v, 49, q);
+  assert.equal(best('dual', 'Sugi藥妝', 1000, 'card').v, 60);
+  assert.deepEqual([best('kuma', '吉卜力公園', 1000, 'card').v, best('kuma', '吉卜力公園', 1000, 'card', jan).v], [25, 85], '1/1 起才是熊本熊指定店');
+  assert.equal(best('ts', 'skm pay', 1000, 'card').v, 33);
+});

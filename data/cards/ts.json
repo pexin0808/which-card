@@ -252,7 +252,7 @@
     },
     {
       "cats": ["dept", "jpbrand", "home"],
-      "stores": ["lululemon", "zara", "/^net$/", "巨城", "三創", "南紡", "中友", "華泰", "skmpark", "dream plaza"],
+      "stores": ["lululemon", "zara", "/^net$/", "巨城", "三創", "南紡", "中友", "華泰", "skmpark", "skm pay", "dream plaza"],
       "pay": ["ap", "card"],
       "base": {
         "by": "level",
