@@ -92,7 +92,8 @@
       "note": "沒用 Apple Pay，少了 3%。運動達標 +1%"
     }
   ],
-  "facts": ["每月前 5,000 元 5%，5,001 到 10,000 元 4%，之後 1%。按日曆月計算。", "組成：基本 1%，運動達標 +1%（上限 50 點），指定支付或通路 +3%（上限 300 點）。", "只認 Apple Pay、Google Pay、Samsung Pay、Garmin Pay。LINE Pay 不算。", "刷實體卡也有加碼的店：屈臣氏、康是美、寶雅、杏一、大樹、丁丁、新高橋藥局、World Gym、健身工廠、Anytime Fitness、Curves、超核心、摩曼頓、喬山街邊店、台北和新北市運動中心、App Store、Google Play、Steam、PlayStation、Nintendo、DAZN。開在百貨、商場裡，帳單看不出店名的不算。", "超商、全聯、小額支付平台的店通常沒有回饋。", "1 點折 1 元，每 100 點折抵一次，次次月入帳。", "基本 1% 要設電子帳單，沒設只有 0.3%。", "永豐 2026/12/9 公告：2027/1/1 起停止受理新申辦。已經有卡的人，官網寫指定支付和通路的加碼到 2027/6/30，店家名單一樣。每月上限 50 點和 300 點官網頁面沒寫，整理文章說照舊。"],
+  "facts": ["每月前 5,000 元 5%，5,001 到 10,000 元 4%，之後 1%。按日曆月計算。", "組成：基本 1%，運動達標 +1%（上限 50 點），指定支付或通路 +3%（上限 300 點）。", "只認 Apple Pay、Google Pay、Samsung Pay、Garmin Pay。LINE Pay 不算。", "刷實體卡也有加碼的店：屈臣氏、康是美、寶雅、杏一、大樹、丁丁、新高橋藥局、World Gym、健身工廠、Anytime Fitness、Curves、超核心、摩曼頓、喬山街邊店、台北和新北市運動中心、App Store、Google Play、Steam、PlayStation、Nintendo、DAZN。開在百貨、商場裡，帳單看不出店名的不算。", "運動達標看大咖 DACARD App：每 10 天至少開一次，當月數據最晚次月 5 日前上傳，沒上傳就拿不到。",
+    "超商、全聯、小額支付平台的店通常沒有回饋。", "1 點折 1 元，每 100 點折抵一次，次次月入帳。", "基本 1% 要設電子帳單，沒設只有 0.3%。", "永豐 2026/12/9 公告：2027/1/1 起停止受理新申辦。已經有卡的人，官網寫指定支付和通路的加碼到 2027/6/30，店家名單一樣。每月上限 50 點和 300 點寫在官網活動頁，2027 年的頁面沒有再寫上限，整理文章說照舊。"],
   "links": [
     ["官網回饋規則", "https://bank.sinopac.com/sinopacBT/personal/credit-card/introduction/bankcard/sportcard.html"],
     ["活動頁", "https://bank.sinopac.com/sinopacBT/webevents/2008_SportCard2/index.html"],
