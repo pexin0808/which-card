@@ -327,3 +327,20 @@ test('只輸入國外店名，不會當成國內店', () => {
   assert.deepEqual([best('kuma', '吉卜力公園', 1000, 'card').v, best('kuma', '吉卜力公園', 1000, 'card', jan).v], [25, 85], '1/1 起才是熊本熊指定店');
   assert.equal(best('ts', 'skm pay', 1000, 'card').v, 33);
 });
+
+test('12/28 照官網核對的規則：吉鶴 2027 年名單、餐廳現折、星展小額支付', () => {
+  const dec = { date: new Date(2026, 11, 29) }, jan = { date: new Date(2027, 0, 5) }, jul = { date: new Date(2027, 6, 6) };
+  const v = (id, q, o = dec, a = 1000, pay = 'card') => best(id, q, a, pay, o).v;
+  for (const q of ['松本清', '三友藥妝', "Tomod's", '日藥本舖', '思夢樂', 'GU', 'GLOBAL WORK', 'niko and']) assert.deepEqual([v('u', q), v('u', q, jan)], [50, 50], q);
+  for (const q of ['札幌藥妝', '蔦屋']) assert.deepEqual([v('u', q), v('u', q, jan)], [50, 10], q + ' 不在 2027 年名單');
+  assert.equal(v('u', 'UNIQLO', jan, 20000), 700, '名店加碼每月上限 500 元');
+  for (const o of [dec, jan]) assert.equal(v('u', 'Suica', o, 1000, 'ap'), 0, '日本交通卡儲值不算一般消費');
+  assert.deepEqual([v('u', '屋馬', jan), v('u', '屋馬', jan, 2000), v('u', '勝博殿', jan), v('u', '東京油組', jan, 500), v('u', '勝博殿', jul)], [10, 220, 110, 55, 10]);
+  assert.equal(v('u', '勝博殿', { date: new Date(2027, 0, 9) }), 10, '週六沒有現折');
+  assert.equal(v('u', '日本橋海鮮丼', { date: new Date(2027, 0, 8) }), 10, '只到週四');
+  assert.equal(E.findCat('東京油組総本店').id, 'dining', '不是日本的店');
+  assert.deepEqual([v('eco', '麥當勞'), v('eco', '保費'), v('eco', '7-11', dec, 1000, 'jk')], [0, 10, 10]);
+  assert.deepEqual([v('aov', '星巴克'), v('aov', '麥當勞'), v('aov', '巷口麵店')], [0, 90, 10]);
+  assert.deepEqual([v('aov', '法國', dec, 10000), v('aov', '法國', dec, 20000), v('aov', '東京', dec, 20000)], [500, 500, 700], '歐洲沒有基本 1%');
+  assert.equal(best('ts', '漢神洲際', 1000, 'card').plan, '大筆刷', '是百貨，不是洲際酒店');
+});
