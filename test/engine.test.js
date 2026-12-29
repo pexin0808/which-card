@@ -54,7 +54,9 @@ test('限時活動到期後不算', () => {
   const late = { date: new Date(2027, 0, 5) };
   assert.equal(best('ts', '海底撈', 2000, 'any', late).v, 200, 'Chill刷 2.0 到 2027/3/31');
   assert.equal(best('ts', '海底撈', 2000, 'any', { date: new Date(2027, 3, 1) }).v, 66);
-  assert.equal(best('u', '7-11', 500, 'any', late).v, 0);
+  assert.equal(best('u', '7-11', 500, 'any', late).v, 50, '聯邦 OPEN錢包活動延長到 2027/6/30');
+  assert.equal(best('u', '7-11', 140, 'any', late).v, 0, '2027 年要單筆滿 150 元');
+  assert.equal(best('u', '7-11', 500, 'any', { date: new Date(2027, 6, 1) }).v, 0);
 });
 test('已刷金額會扣掉額度', () => {
   const C = E.chain(['sport', 'dawho', 'ts'], ctx('巷口餐廳', { used: { 'sport.run': 50, 'sport.pay': 240 } }));
@@ -343,4 +345,25 @@ test('12/28 照官網核對的規則：吉鶴 2027 年名單、餐廳現折、�
   assert.deepEqual([v('aov', '星巴克'), v('aov', '麥當勞'), v('aov', '巷口麵店')], [0, 90, 10]);
   assert.deepEqual([v('aov', '法國', dec, 10000), v('aov', '法國', dec, 20000), v('aov', '東京', dec, 20000)], [500, 500, 700], '歐洲沒有基本 1%');
   assert.equal(best('ts', '漢神洲際', 1000, 'card').plan, '大筆刷', '是百貨，不是洲際酒店');
+});
+
+test('12/29 照官網比對修正', () => {
+  const at = (id, q, a, pay, date, opts = {}) => best(id, q, a, pay, { date, opts: { [id]: opts } }).v;
+  const even = new Date(2027, 0, 6), odd = new Date(2027, 0, 5), dec = new Date(2026, 11, 30), auto = { auto: true };
+  // 賴點卡 2027：LINE Pay +1% 要扣繳並登錄，偶數日 +5% 每月上限 100 點
+  assert.deepEqual([at('lai', '海底撈', 1000, 'line', even), at('lai', '海底撈', 1000, 'line', even, auto), at('lai', '海底撈', 1000, 'line', odd, auto)], [60, 70, 20]);
+  assert.equal(at('lai', '海底撈', 3000, 'line', even), 130, '偶數日加碼上限 100 點');
+  assert.equal(at('lai', '巷口麵店', 60000, 'line', odd, auto), 1200, 'LINE Pay +1% 上限 600 點');
+  for (const q of ['爭鮮', '路易莎', '50嵐', '迪卡儂']) assert.deepEqual([at('lai', q, 1000, 'line', dec), at('lai', q, 1000, 'line', even)], [70, 10], q);
+  assert.equal(at('lai', '特力屋', 1000, 'line', even), 60);
+  // M卡 2027
+  for (const q of ['台鐵', 'Bolt', '加利利旅遊', '旅天下', 'Agoda']) assert.equal(at('ubotm', q, 1000, 'card', odd), 60, q);
+  for (const q of ['高鐵', '喜鴻假期', 'Uber Eats']) assert.equal(at('ubotm', q, 1000, 'card', odd), 10, q);
+  assert.deepEqual([at('ubotm', 'Amazon', 1000, 'card', dec), at('ubotm', 'Amazon', 1000, 'card', odd), at('ubotm', '德國', 1000, 'card', odd)], [15, 30, 30]);
+  for (const id of ['u', 'lai', 'linebank', 'ubotm']) assert.equal(at(id, '7-11', 2000, 'op', odd), 100, id);
+  // 漏掉的店
+  for (const q of ['六福村', '小人國', '劍湖山', 'eBay']) assert.equal(at('live', q, 1000, 'card', dec), 49, q);
+  for (const q of ['bb.q CHICKEN', '平安京茶事']) assert.equal(at('ts', q, 1000, 'card', odd), 100, q);
+  assert.deepEqual([at('unicard', '小米', 1000, 'card', dec), at('unicard', '小米粥', 1000, 'card', dec)], [35, 10]);
+  assert.equal(at('dual', '歐特儀松山機場停車', 1000, 'card', odd), 50);
 });

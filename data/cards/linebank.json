@@ -7,6 +7,15 @@
   "need": "無",
   "base": 0.01,
   "caps": {
+    "@ubot-op27": {
+      "name": "7-11 OPEN錢包",
+      "rate": 0.1,
+      "amount": 100,
+      "period": "month",
+      "base": 0,
+      "until": "2027-06-30",
+      "detail": "單筆滿 150 元。聯邦的卡共用，全行每月 50 萬點，用完會提早結束。"
+    },
     "@ubot-op": {
       "name": "7-11 OPEN錢包",
       "rate": 0.1,
@@ -25,6 +34,19 @@
     }
   },
   "rules": [
+    {
+      "stores": ["/^(711|7eleven|小七|統一超商)/"],
+      "pay": ["op"],
+      "from": "2027-01-01",
+      "until": "2027-06-30",
+      "base": 0,
+      "bonus": [
+        [0.1, "@ubot-op27", 150]
+      ],
+      "note": "OPEN錢包綁聯邦卡 10%",
+      "payNote": "單筆滿 150 元",
+      "only": true
+    },
     {
       "stores": ["/^711/", "/^7eleven/", "/^小七/", "/^統一超商/"],
       "pay": ["op"],
@@ -71,8 +93,9 @@
       "only": true
     }
   ],
-  "facts": ["指定通路 4%：momo、PChome、蝦皮、淘寶、酷澎、拓元、KKTIX、Netflix、Disney+、Spotify、KKBOX、Steam、PlayStation、Nintendo 等。", "加碼每月上限 300 元，約刷 10,000 元。YouTube、App Store、Google Play 不在名單。", "7-11 用 OPEN錢包綁卡 10%，單筆滿 100 元，每月上限 100 點，到 12/31。聯邦的卡共用同一個上限，12 月名額已滿。", "萊爾富最高現折 10%。小北百貨 8%、美廉社 5%：每月 20 日 11:00 登錄，限 5,000 名，合計每月上限 150 元。都到 12/31。", "Uber Eats、foodpanda 登錄後 3%，每月限 6,000 名，上限 200 元，到 12/31。", "國內 1%、國外 2.5%、保費 1%，都無上限。歐洲部分國家的實體店沒有回饋。"],
+  "facts": ["指定通路 4%：momo、PChome、蝦皮、淘寶、酷澎、拓元、KKTIX、Netflix、Disney+、Spotify、KKBOX、Steam、PlayStation、Nintendo 等。", "加碼每月上限 300 元，約刷 10,000 元。YouTube、App Store、Google Play 不在名單。", "7-11 用 OPEN錢包綁卡 10%，單筆滿 100 元，每月上限 100 點，到 12/31。聯邦的卡共用同一個上限，12 月名額已滿。", "萊爾富最高現折 10%。小北百貨 8%、美廉社 5%：每月 20 日 11:00 登錄，限 5,000 名，合計每月上限 150 元。都到 12/31。", "Uber Eats、foodpanda 登錄後 3%，每月限 6,000 名，上限 200 元，到 12/31。", "國內 1%、國外 2.5%、保費 1%，都無上限。歐洲部分國家的實體店沒有回饋。", "2027/1/1 到 6/30：7-11 門市用 OPEN錢包綁這張卡 10%，單筆滿 150 元，每月上限 100 點，全行每月 50 萬點，用完就沒有。聯邦的卡共用上限。", "2027/1/1 到 6/30 要每月登錄的活動，這裡沒有算：外送、影音、遊戲、AI 訂閱（Uber Eats、foodpanda、Netflix、Disney+、YouTube、Spotify、Steam、ChatGPT、Claude 等）單筆滿 159 元 5%，每月上限 100 元，當月一般消費滿 8,000 元升為 10%，上限 300 元；美廉社、小北百貨、樂家康超市 6%，合計每月上限 100 元，限 8,000 名。第三方支付不算訂閱活動。", "2027/1/1 到 6/30：萊爾富門市刷卡、Apple Pay 或 HiPay 現折 5%，沒有上限，不用登錄。LINE Pay、街口不算。這裡沒有算。"],
   "links": [
-    ["官網", "https://activity.ubot.com.tw/LINEBankCard/index.htm"]
+    ["官網", "https://activity.ubot.com.tw/LINEBankCard/index.htm"],
+    ["7-11 OPEN錢包活動（2027）", "https://activity.ubot.com.tw/aws_act/2027/2027q1opwallet/index.htm"]
   ]
 }
