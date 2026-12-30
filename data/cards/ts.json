@@ -130,7 +130,7 @@
       "only": true
     },
     {
-      "stores": ["詹記", "萬客什鍋", "海底撈", "屋馬", "茶六", "新村站著吃", "燒肉政宗", "碳佐麻里", "雞湯大叔", "gonna", "/^brun(?!ch)/", "cafeacme", "antipodean", "貳樓", "樂子", "fakesober", "draftland", "臺虎", "台虎", "/^abv/", "bartcrc", "barhome", "phowa", "moonrock", "台灣代駕", "motodomo", "50嵐", "得正", "五桐號", "龜記", "ugtea", "叮哥", "cafe!n", "arabica", "composecoffee", "茶之魔手", "八曜和茶", "愛車管家"],
+      "stores": ["詹記", "萬客什鍋", "海底撈", "屋馬", "茶六", "新村站著吃", "燒肉政宗", "碳佐麻里", "雞湯大叔", "gonna", "/^brun(?!ch)/", "/^不然/", "cafeacme", "antipodean", "貳樓", "樂子", "fakesober", "draftland", "臺虎", "台虎", "/^abv/", "bartcrc", "barhome", "phowa", "moonrock", "台灣代駕", "motodomo", "50嵐", "得正", "五桐號", "龜記", "ugtea", "叮哥", "cafe!n", "arabica", "composecoffee", "茶之魔手", "八曜和茶", "愛車管家"],
       "pay": ["ap", "card", "line", "tp"],
       "until": "2026-12-31",
       "noMall": true,
@@ -175,7 +175,7 @@
       "note": "限獨立店或官網，透過百貨、商場收銀的不算"
     },
     {
-      "stores": ["詹記", "萬客什鍋", "海底撈", "屋馬", "茶六", "新村站著吃", "燒肉政宗", "碳佐麻里", "雞湯大叔", "gonna", "/^brun(?!ch)/", "antipodean", "貳樓", "樂子", "thediner", "fakesober", "draftland", "臺虎", "台虎", "/^abv/", "bartcrc", "barhome", "phowa", "moonrock", "台灣代駕", "motodomo", "50嵐", "得正", "五桐號", "龜記", "ugtea", "叮哥", "可不可", "一沐日", "大茗", "/^青山/", "季緣", "路易莎", "louisa", "cafe!n", "arabica", "composecoffee", "万茶川", "萬茶川", "akimatcha", "oriimatcha", "nakamatcha", "壽司郎", "藏壽司", "起家雞", "橋村", "thesliceshop", "bb.q", "bbqchicken", "平安京", "愛車管家"],
+      "stores": ["詹記", "萬客什鍋", "海底撈", "屋馬", "茶六", "新村站著吃", "燒肉政宗", "碳佐麻里", "雞湯大叔", "gonna", "/^brun(?!ch)/", "/^不然/", "antipodean", "貳樓", "樂子", "thediner", "fakesober", "draftland", "臺虎", "台虎", "/^abv/", "bartcrc", "barhome", "phowa", "moonrock", "台灣代駕", "motodomo", "50嵐", "得正", "五桐號", "龜記", "ugtea", "叮哥", "可不可", "一沐日", "大茗", "/^青山/", "季緣", "路易莎", "louisa", "cafe!n", "arabica", "composecoffee", "万茶川", "萬茶川", "akimatcha", "oriimatcha", "nakamatcha", "壽司郎", "藏壽司", "起家雞", "橋村", "thesliceshop", "bb.q", "bbqchicken", "平安京", "愛車管家"],
       "pay": ["ap", "card", "line", "tp"],
       "from": "2027-01-01",
       "until": "2027-03-31",

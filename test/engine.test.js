@@ -367,3 +367,12 @@ test('12/29 照官網比對修正', () => {
   assert.deepEqual([at('unicard', '小米', 1000, 'card', dec), at('unicard', '小米粥', 1000, 'card', dec)], [35, 10]);
   assert.equal(at('dual', '歐特儀松山機場停車', 1000, 'card', odd), 50);
 });
+
+test('12/30 照官網補上漏掉的店', () => {
+  const at = (id, q, a, pay, date) => best(id, q, a, pay, { date }).v, dec = new Date(2026, 11, 31), jan = new Date(2027, 0, 5);
+  for (const d of [dec, jan]) assert.deepEqual([at('ts', '不然', 1000, 'card', d), at('ts', 'Brun', 1000, 'card', d), at('ts', '早午餐 brunch', 1000, 'card', d) < 100], [100, 100, true]);
+  assert.deepEqual([at('jko', '日月商場', 1000, 'jk', jan), at('jko', '日月商場', 1000, 'card', jan)], [35, 25]);
+  // 官網百大名單有的百貨、旅行社
+  for (const q of ['統一時代百貨', '環球購物中心', '秀泰生活', '漢神百貨', '漢神洲際', '大巨蛋', '喜鴻', '加利利']) assert.equal(at('unicard', q, 1000, 'card', jan), 35, q);
+  assert.equal(at('unicard', '漢神巨蛋', 1000, 'card', jan), 10);
+});
