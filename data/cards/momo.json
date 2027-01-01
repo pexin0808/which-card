@@ -12,14 +12,34 @@
       "name": "momo 購物網",
       "rate": 0.02,
       "amount": 1333,
-      "period": "bill"
+      "period": "bill",
+      "until": "2027-01-31"
+    },
+    "c127": {
+      "base": 0.01,
+      "name": "momo 購物網",
+      "rate": 0.02,
+      "amount": 667,
+      "period": "bill",
+      "from": "2027-02-01",
+      "detail": "每期 mo 幣上限回到 1,000。"
     }
   },
   "rules": [
     {
       "stores": ["/momo(?!paradise)/"],
+      "until": "2027-01-31",
       "bonus": [
         [0.02, "c1"]
+      ],
+      "note": "momo 通路 3%",
+      "only": true
+    },
+    {
+      "stores": ["/momo(?!paradise)/"],
+      "from": "2027-02-01",
+      "bonus": [
+        [0.02, "c127"]
       ],
       "note": "momo 通路 3%",
       "only": true
@@ -45,8 +65,14 @@
       "only": true
     }
   ],
-  "facts": ["momo 購物網 3% mo 幣，每期上限 2,000，適用到 2027 年 1 月帳單，之後回到每期 1,000。", "站內指定品牌再 +2% 到 4%，單筆滿 300 元，不用登錄，到 12/31。這裡沒有算。", "要直接刷卡。改用第三方支付可能只剩 1%。", "其他消費 1% 現金回饋，保費 0.5%。YouTube、Spotify、TikTok、Apple、Google、超商、全聯和歐洲實體店沒有回饋。分期沒有回饋。", "2027 年的規則還沒查到，這是 2026 年的。"],
+  "facts": [
+    "momo 購物網 3% mo 幣，每期上限 2,000，約刷 66,666 元，適用到 2027 年 1 月結帳的帳單（官網已核對）。之後回到每期 1,000，約刷 33,333 元，這裡從 2/1 起換。1 月結帳日之後的消費就算下一期了。",
+    "要直接刷卡。改用第三方支付可能只剩 1%。",
+    "其他消費 1% 現金回饋，保費 0.5%。YouTube、Spotify、TikTok、Apple、Google、超商、全聯和歐洲實體店沒有回饋。分期沒有回饋。",
+    "2027 年的新規則還沒查到，其他數字是 2026 年的。"
+  ],
   "links": [
-    ["官網", "https://www.fubon.com/banking/Personal/credit_card/all_card/momo/momo.htm"]
+    ["官網", "https://www.fubon.com/banking/Personal/credit_card/all_card/momo/momo.htm"],
+    ["momo 上限 2,000 的公告", "https://www.momoshop.com.tw/edm/cmmedm.jsp?lpn=O8gnXFtB9GL&n=1"]
   ]
 }

@@ -131,19 +131,16 @@ test('國外的店不會算成台灣的店，歐洲實體店依各卡規定', ()
   for (const id of ['aov', 'eco']) assert.deepEqual([best(id, '香港', 1000, 'card').v, best(id, '美國', 1000, 'card').v], [10, 50], id);
 });
 
-test('吉鶴日本超商：Apple Pay 的登錄和帳單滿額加碼', () => {
+test('吉鶴日本超商：Apple Pay 的登錄加碼', () => {
   const u = o => ({ opts: { u: o } });
   assert.equal(best('u', '日本超商', 2000, 'card').v, 110, '實體卡：日幣 2.5% + 熱門店 3%');
   assert.equal(best('u', '日本超商', 2000, 'any', u({ reg: true })).v, 140);
-  assert.equal(best('u', '日本超商', 2000, 'any', u({ bill: true })).v, 130, '帳單滿 3 萬的 1% 不用登錄');
-  assert.equal(best('u', '日本超商', 2000, 'any', u({ reg: true, bill: true })).v, 160);
-  assert.equal(best('u', '日本超商', 2000, 'card', u({ reg: true, bill: true })).v, 110, '刷實體卡沒有行動支付加碼');
+  assert.equal(best('u', '日本超商', 2000, 'card', u({ reg: true })).v, 110, '刷實體卡沒有行動支付加碼');
 });
 
 test('永豐幣倍卡和聯邦 M 卡', () => {
   assert.equal(best('dual', '東京', 10000).v, 600, '國外 2% + 精選通路 4%');
   assert.equal(best('dual', '東京', 10000, 'any', { opts: { dual: { task: false } } }).v, 200);
-  assert.equal(best('dual', '東京', 10000, 'ap', { opts: { dual: { newap: true } } }).v, 800);
   assert.equal(best('dual', '日本超商', 1000).v, 0, '官網排除連鎖超商，先算 0');
   assert.equal(best('dual', '巷口麵店', 1000).v, 10);
   assert.equal(best('dual', '全聯', 1000).v, 0);
@@ -318,7 +315,7 @@ test('玉山 2027 年換名單', () => {
 test('永豐幣倍卡延長到 2027/6/30', () => {
   const at = (m, o) => best('dual', '東京', 1000, 'ap', { date: new Date(2027, m, 1), opts: { dual: o || {} } }).v;
   assert.deepEqual([at(0), at(5), at(6)], [60, 60, 20]);
-  assert.deepEqual([at(0, { newap: true }), at(0, { newap27: true })], [60, 80], '新申辦加碼各算各的半年');
+  assert.deepEqual([at(0, { newap27: true }), at(6, { newap27: true })], [80, 20], '新申辦加碼到 6/30');
 });
 
 test('只輸入國外店名，不會當成國內店', () => {
@@ -375,4 +372,25 @@ test('12/30 照官網補上漏掉的店', () => {
   // 官網百大名單有的百貨、旅行社
   for (const q of ['統一時代百貨', '環球購物中心', '秀泰生活', '漢神百貨', '漢神洲際', '大巨蛋', '喜鴻', '加利利']) assert.equal(at('unicard', q, 1000, 'card', jan), 35, q);
   assert.equal(at('unicard', '漢神巨蛋', 1000, 'card', jan), 10);
+});
+
+test('2027 年第一季新規則（1/1 核對）', () => {
+  const at = (id, q, a, pay, date, opts = {}) => best(id, q, a, pay, { date, opts: { [id]: opts } }).v;
+  const dec = new Date(2026, 11, 31), jan = new Date(2027, 0, 1), feb = new Date(2027, 1, 1), apr = new Date(2027, 3, 1), jun = new Date(2027, 5, 30);
+  // 中信 uniopen：國外實體 11% 降為 6%，統一集團上限 500 降為 300，icash Pay +4% 降為 +3%
+  assert.deepEqual([at('uniopen', '東京', 5000, 'card', dec), at('uniopen', '東京', 5000, 'card', jan), at('uniopen', '東京', 5000, 'card', jun)], [550, 300, 300]);
+  assert.deepEqual([at('uniopen', '東京', 20000, 'card', dec), at('uniopen', '東京', 20000, 'card', jan)], [1100, 1000], '加碼上限 500 降為 400');
+  assert.deepEqual([at('uniopen', '康是美', 30000, 'card', dec), at('uniopen', '康是美', 30000, 'card', jan)], [800, 600], '統一集團加碼上限 500 降為 300');
+  assert.deepEqual([at('uniopen', '7-11', 1000, 'ic', dec), at('uniopen', '7-11', 1000, 'ic', jan), at('uniopen', '7-11', 100, 'ic', jan)], [70, 60, 3], 'icash Pay 單筆滿 199 元才加碼');
+  // 富邦 J：登錄加碼到 3/31，澳洲、紐西蘭沒有回饋
+  assert.deepEqual([jan, apr].map(d => at('j', '東京', 10000, 'card', d, { reg: true })), [600, 300]);
+  assert.deepEqual([at('j', '澳洲', 1000, 'card', jan), at('j', '紐西蘭', 1000, 'card', jan), at('j', '美國', 1000, 'card', jan)], [0, 0, 10]);
+  // 富邦 momo：每期上限 2,000 mo 幣只到 1 月結帳的帳單
+  assert.deepEqual([at('momo', 'momo', 100000, 'card', jan), at('momo', 'momo', 100000, 'card', feb)], [2333, 1667]);
+  // 街口聯名卡：Apple 媒體服務要綁街口支付付款才有 1%
+  assert.deepEqual([at('jko', 'App Store', 1000, 'card', jan), at('jko', 'App Store', 1000, 'jk', jan)], [0, 10]);
+  // 官網名單有、原本漏掉的店
+  for (const q of ['永樂酒店', '了了礁溪', '寶桑町屋']) assert.equal(best('ts', q, 1000, 'card', { date: jan }).plan, '好饗刷', q);
+  for (const q of ['Brisé', '海上', '如嬌']) assert.equal(at('cube', q, 1000, 'card', jan, { birthday: true }), 100, q);
+  assert.ok(at('cube', '海上樂園', 1000, 'card', jan, { birthday: true }) < 100);
 });
